@@ -2560,7 +2560,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 .jcBox,#evidence{background:white;border:1px solid #dbe5f0;border-radius:16px;padding:18px;margin:15px 0}.jcBox h2,#evidence h2{margin:5px 0}.jcScroll{overflow-x:auto;margin:12px 0}.jcBody{min-width:790px}.jcBody svg{display:block;width:100%}.jcColumns{display:grid;grid-template-columns:repeat(5,1fr)}.jcColumns>div{padding:8px 5px}.jcColumns>div:nth-child(3){background:#e4f7f0;border-radius:0 0 10px 10px}.jcColumns h3{text-align:center;font-size:14px;margin-bottom:8px}.jcItem{display:block;width:100%;font-size:13px;padding:8px 4px;margin:4px 0;background:#f6f9ff;border:1px solid #e2eaf5}.jcItem:hover,.jcItem[aria-pressed=true],#focusToggle[aria-pressed=true]{color:white;background:#007661}.jcShort{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin:14px 0}.jcFacts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}.jcFacts b{display:block;color:#10396c}#evidence{scroll-margin:100px;border-left:4px solid #007661}#evidence a{color:#195ba1;font-size:14px}.jcBox summary{cursor:pointer;font-weight:600}.jcBox p{margin-top:8px}.jcTools{display:flex;gap:8px;flex-wrap:wrap}#jcMode{background:#10396c;color:white}.tabs[hidden]{display:none}@media(max-width:650px){.jcFacts{grid-template-columns:1fr}.jcBox,#evidence{padding:12px}.jcTools{width:100%}.jcTools select{flex:1;min-width:0}}
 .sections,.switch{display:flex;gap:6px;flex-wrap:wrap}.sections{margin-bottom:22px;border-bottom:1px solid #dce6f4;padding-bottom:10px}.sections a{font-size:14px;text-align:center;font-weight:600;text-decoration:none;color:#365781;padding:9px 14px;border-radius:9px}.sections a[aria-current=page],.switch button[aria-pressed=true]{background:#10396c;color:white}.sections a:hover{box-shadow:inset 0 0 0 1px #9bb9dc}.intro{margin:14px 0}.stocklist{border-radius:15px;overflow:hidden;background:white;border:1px solid #dbe5f0}.stock+.stock{border-top:1px solid #e5edf6}.stock summary{display:grid;grid-template-columns:30px 2.4fr 42px 1fr 1fr 1.3fr;align-items:center;gap:10px;cursor:pointer;padding:13px 18px;font-size:14px}.stock summary:hover,.stock[open] summary{background:#edf5ff}.stock small{display:block;font-weight:400}.num{color:#2267ab;font-size:16px}.stat{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.stat:last-child:before{content:'＋ ';color:#137761}.stock[open] .stat:last-child:before{content:'− '}.notes{padding:0 20px 20px}.notes p{margin-bottom:8px}.notes a,.jcBox a{font-size:13px;color:#18528e}.notes .row{margin-top:14px}@media(max-width:760px){.sections{display:grid;grid-template-columns:1fr 1fr}.sections a,.switch button{font-size:13px;padding:9px 6px}.stock summary{grid-template-columns:1fr 1fr 1.3fr;padding:12px;gap:6px;font-size:13px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock .pill{justify-self:end}.num{display:none}.stat{text-align:left}.stock small{font-size:11px}}
 .switch a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid #dae5f6;padding:9px 14px;border-radius:10px;background:white;color:#16457b}.switch a[aria-current=true]{background:#10396c;color:white}.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:15px 0}.legend div{padding:10px;background:white;border-radius:10px;border-top:3px solid #88a8d3;font-size:13px}.legend small{display:block}.legend div:nth-child(3),.j3{background:#dcf6ec;color:#00624a;border-color:#118262}.j5{background:#fdf1de;color:#92500c}.pickrow{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start}.pickrow+.pickrow{border-top:1px solid #e0e9f5}.star{border:0;font-size:24px;padding:13px 0}.star[aria-pressed=true]{color:#ae6700}.stock summary{grid-template-columns:24px 2fr .64fr 1.15fr 1fr .6fr;padding:14px 10px}.stock summary span:nth-child(2){grid-column:auto;grid-row:auto}.stock summary span{min-width:0}.stock summary small{margin-top:3px}.notes{min-width:0;overflow-wrap:anywhere}.notes table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}.notes td,.notes th{text-align:right;padding:8px;border-bottom:1px solid #deebf6}.notes td:first-child,.notes th:first-child{text-align:left}.notes .jcScroll{max-width:100%}#notice{margin:12px;color:#8a4a00}.stock summary::-webkit-details-marker{display:none}@media(max-width:780px){.legend{grid-template-columns:repeat(2,1fr)}.legend div:nth-child(3){grid-column:1/-1}.pickrow{grid-template-columns:33px minmax(0,1fr)}.stock summary{grid-template-columns:.7fr 1.25fr 1fr;gap:11px 4px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock summary span:last-child{grid-row:1;grid-column:3;text-align:right}.num{display:none}.notes{padding:0 8px 15px}.stock summary .pill{padding:3px 5px}.switch a{font-size:12px;padding:8px}.jcBody{min-width:730px}.jcColumns h3{font-size:12px}}.jcItem.companyLabel{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.3;padding:9px 4px;overflow-wrap:anywhere}.companyLabel small{font-size:11px;letter-spacing:.55px;color:inherit;opacity:.85}.companyLabel strong{font-size:13px}#evidence h2 .pill{display:inline-block;vertical-align:middle}
-.wv,.wmetrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.wv button,.wv select,.wscroll input,#wtime{font:inherit;border:1px solid #cadbec;border-radius:9px;padding:8px;background:white;color:#163b68}.wv button[aria-pressed=true],.wv button:last-child:nth-child(3){background:#143f70;color:white}.wlist article{border:1px solid #dae6ef;border-radius:14px;background:white;margin:10px 0;padding:16px}.wlist small{display:block;color:#516784;margin:6px 0}.wlist summary,.wv button,.wstar,.lead summary{cursor:pointer}.wstar{float:right;border:0;background:none;font-size:23px;color:#a06700}.wmetrics{font-size:14px;gap:8px 20px;font-variant-numeric:tabular-nums;margin-bottom:0}.wmetrics strong{background:#e7efff;color:#214c88;border-radius:8px;padding:5px 9px}.wlist p,.lead details p{font-size:14px;line-height:1.6}.wscroll{overflow:auto;margin:16px 0}.wscroll td,.wscroll th{padding:6px;text-align:left}.wscroll input{width:98px}</style></head>
+.wv,.wmetrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.wv button,.wv select,.wscroll input,#wtime{font:inherit;border:1px solid #cadbec;border-radius:9px;padding:8px;background:white;color:#163b68}.wv button[aria-pressed=true],.wv button:last-child:nth-child(3){background:#143f70;color:white}.wlist article{border:1px solid #dae6ef;border-radius:14px;background:white;margin:10px 0;padding:16px}.wlist small{display:block;color:#516784;margin:6px 0}.wlist summary,.wv button,.wstar,.lead summary{cursor:pointer}.wstar{float:right;border:0;background:none;font-size:23px;color:#a06700}.wmetrics{font-size:14px;gap:8px 20px;font-variant-numeric:tabular-nums;margin-bottom:0}.wmetrics strong{background:#e7efff;color:#214c88;border-radius:8px;padding:5px 9px}.wlist p,.lead details p{font-size:14px;line-height:1.6}.wscroll{overflow:auto;margin:16px 0}.wscroll td,.wscroll th{padding:6px;text-align:left}.wscroll input{width:98px}.sd{display:grid;gap:16px;font-variant-numeric:tabular-nums}.sd section,.sh{background:white;border:1px solid #dae4f1;padding:18px;border-radius:16px;min-width:0}.sd .sh{background:#102e55;color:white;padding:24px}.sd .sh p,.sh .key,.sh small{color:#c0d6ef}.sh h2{font-size:clamp(23px,4vw,33px);color:white;margin:10px 0}.sd p{font-size:14px;line-height:1.55;margin:8px 0}.sd progress{width:100%;height:9px;accent-color:#169887}.sm{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}.sd small{display:block;font-size:12px;margin:4px 0}.sm b{font-size:19px}.se,.sb{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}.sb{align-items:center;font-size:14px}.sb b{min-width:165px}.sb progress{flex:1;min-width:55px}.se label{font-size:12px;flex:1;min-width:118px}.sd select,.sd input{display:block;max-width:100%;margin-top:5px;padding:9px;border:1px solid #cfddeb;border-radius:8px;background:#f8fbff;color:#183758;font:inherit;font-size:14px}.sd input[type=checkbox]{width:auto;display:inline;margin-right:6px}.sd button{border:0;background:#174879;color:white;border-radius:8px;cursor:pointer;padding:11px}.sd [data-op=exit]{background:#9a3f39}.sd strong{color:#95411f}.sd details{border-top:1px solid #e4ebf4;margin-top:12px}.sd summary{display:grid;grid-template-columns:2fr .85fr 1fr 1fr 1fr 1fr;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:12px 0 4px}.sd summary b:only-child{grid-column:1/-1}.sd em{background:#edf4fc;border-radius:8px;color:#254979;padding:8px;font-style:normal;text-align:center}.sd summary span small{color:#5c7089}@media(max-width:820px){.sd summary,.sm{grid-template-columns:1fr 1fr}.sd section,.sd .sh{padding:12px}.sd summary span{overflow-wrap:anywhere}}.sd select{width:auto}.sd .se input[type=number]{width:100%}.sd .se label{min-width:120px}.sd summary{list-style:none}.sd details>summary:only-child{display:block}.sd .se select{width:100%}</style></head>
 <body>
 <header><nav aria-label="Main">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect fill="#0d3677" width="36" height="36" rx="10"/><path d="M18 7Q22.5 11 18 15Q13.5 11 18 7Z" fill="white"/><path d="M18 29Q13.5 25 18 21Q22.5 25 18 29Z" fill="white"/><path d="M7 18Q11 13.5 15 18Q11 22.5 7 18Z" fill="white"/><path d="M29 18Q25 22.5 21 18Q25 13.5 29 18Z" fill="white"/><circle cx="18" cy="18" r="3.2" fill="white"/></svg>
@@ -2571,7 +2571,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 <input type="search" autocomplete="off" aria-label="Search Dhanvarsha" placeholder="Search all themes and companies…">
 <output aria-live="polite"></output>
 </form></header>
-<main><div class="top"><div><div class="key">Sunrise sectors · Quarterly review</div><h1>Sector research</h1></div><div class="jcTools"><select aria-label="Financial quarter"><option>Q1 · Apr–Jun 2026</option><option>Q2 · Jul–Sep 2026</option><option>Q3 · Oct–Dec 2026</option><option selected>Q4 · Jan–Mar 2027</option></select></div></div><div class="sections" role="navigation" aria-label="Research pages"><a href="#">Sector cards</a><a href="#jcurve">J-curve</a><a href="#ipo">IPO Watchlist</a><a href="#sunrise">Sunrise Top 10</a></div><div class="tabs"></div><section id="panel"></section><footer>Research priorities · Company inclusion does not establish production volumes, valuation or price strength.</footer></main>
+<main><div class="top"><div><div class="key">Sunrise sectors · Quarterly review</div><h1>Sector research</h1></div><div class="jcTools"><select aria-label="Financial quarter"><option>Q1 · Apr–Jun 2026</option><option>Q2 · Jul–Sep 2026</option><option>Q3 · Oct–Dec 2026</option><option selected>Q4 · Jan–Mar 2027</option></select></div></div><div class="sections" role="navigation" aria-label="Research pages"><a href="#">Sector cards</a><a href="#jcurve">J-curve</a><a href="#ipo">IPO Watchlist</a><a href="#sunrise">Sunrise Top 10</a><a href="#satellite">Satellite Portfolio</a></div><div class="tabs"></div><section id="panel"></section><footer>Research priorities · Company inclusion does not establish production volumes, valuation or price strength.</footer></main>
 <script>
 const $=s=>document.querySelector(s),panel=$('#panel'),tabs=$('.tabs'),q=$('select'),form=$('form'),input=$('input'),toggle=$('nav button');
 const historyRows=${JSON.stringify(history).replaceAll('<','\\u003c')};
@@ -2592,7 +2592,7 @@ function drawIPO(){
 
 const signed=n=>(n>0?'+':'')+n.toFixed(1);
 let curve=location.hash==='#jcurve'||location.hash==='#company',pick=-1,focusOnly=false;
-const paths=['','jcurve','company','ipo','sunrise'];
+const paths=['','jcurve','company','ipo','sunrise','satellite'];
 let dvPage=paths.includes(location.hash.slice(1))?location.hash.slice(1):'';
 function route(target){
  dvPage=target;curve=target==='jcurve'||target==='company';detail=pick=-1;focusOnly=false;input.value='';
@@ -2665,6 +2665,151 @@ function weeklyStar(t){
  if(a.has(t))a.delete(t);else if(a.size<6)a.add(t);else return alert('Six saved. Remove one star first.');
  localStorage.setItem('dv.week.stars',JSON.stringify([...a]));draw()
 }
+// Satellite simulator. Immutable weekly inputs stay in D1. Private paper fills stay on this device.
+const satKey='dv.paper.v1',satWeek=pvmWeeks.find(w=>w.date==='2026-12-31');
+const satRows=satWeek?.rows||[],satFind=t=>satRows.find(x=>x.t===t);
+const satParent=t=>t==='MTARTECH'?'Defence':satMap(satFind(t).theme);
+function satMap(s){
+ for(const [key,title] of [['Defence','Defence'],['Bearings','Precision engineering'],['Castings','Precision engineering'],['Drive','Electric mobility'],['Gas','Gas infrastructure'],['PCB','Electronics'],['Semiconductor','Semiconductors'],['Cooling','Data centres'],['Storage','Energy storage']])if(s.includes(key))return title;
+ return 'Other'
+}
+const satSum=(a,f)=>a.reduce((n,x)=>n+f(x),0),satUp=n=>Math.ceil(n*100-1e-7)/100;
+const satCash=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const satDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date());
+const satGap=(d,b)=>(Date.parse(d)-Date.parse(b))/86400000;
+function satFill(s,t,p,d,old,technical=0,fees=0,method=''){
+ const qty=Math.floor(s.cap/100/p),n=(old?.n||0)+1,q=(old?.q||0)+qty,cost=(old?.cost||0)+qty*p;
+ const floor=satUp((cost+fees-(n<=2?Math.min(4500,s.cap*.0009,cost*.09):0))/q);
+ const sl=Math.max(old?.sl||0,floor,satUp(technical));
+ return {t,n,q,cost,sl,fees,mark:p,last:p,date:d,anchor:Math.max(p,old?.anchor||0),stale:old?.stale||0,review:old?.review||d,method:old?.method||method,qty,floor}
+}
+function satSeed(cap){
+ const s={cap,hold:[],log:[],market:null};
+ for(const t of ['SANSERA','HARSHA','SEDEMAC']){
+  const p=satFind(t).close,x=satFill(s,t,p,'2027-01-01');
+  if(x.qty){s.hold.push(x);s.log.push('Demo T1 · '+t+' · '+x.q+' × '+satCash(p))}
+ }
+ return s
+}
+function satRead(){try{return JSON.parse(localStorage.getItem(satKey))||satSeed(5000000)}catch{return satSeed(5000000)}}
+let sat=satWeek?satRead():null;
+function satSave(s){
+ try{
+  if(satRaw!==localStorage.getItem(satKey))return alert('Another tab changed the portfolio. Reload before saving.');
+  localStorage.setItem(satKey,JSON.stringify(s));satRaw=localStorage.getItem(satKey);
+ }catch{return alert('Local storage unavailable. Changes were not saved.')}
+ sat=s;draw()
+}
+let satRaw;try{satRaw=localStorage.getItem(satKey)}catch{}
+const satCost=x=>x.cost,satRisk=x=>Math.max(0,x.cost+x.fees-x.q*x.sl);
+const satAlloc=(s,parent)=>satSum(s.hold.filter(x=>!parent||satParent(x.t)===parent),satCost);
+function satMarket(m){
+ if(!m||m.date!==satDate())return 'Awaiting current data';
+ if(!(m.close>m.ema&&m.ema>m.prev))return 'Down or mixed trend';
+ return m.breadth>50?'Uptrend':'Weak breadth'
+}
+function satBlock(s,x,d,technical,pvm){
+ const o=s.hold.find(h=>h.t===x.t),delta=x.cost-(o?.cost||0);
+ if(satMarket(s.market)!=='Uptrend'||d!==s.market.date)return 'Market gate closed';
+ if(new Date(d).getUTCDay()!==5)return 'Friday entries only';
+ if(!pvm)return 'Confirm the refreshed PVM checks';
+ if(!o&&s.hold.length>=10)return 'Ten positions already open';
+ if(x.n>5)return 'Fully grown';
+ if(o&&(satGap(d,o.date)<7||x.last<=o.last))return 'Wait a week and require a higher price';
+ if(o&&o.review!==d)return 'Record this Friday’s holding review first';
+ if(o&&o.stale>=5)return 'Resolve stagnation before adding';
+ if(!o&&satSum(s.hold,z=>z.n)>=30)return 'Tranche limit';
+ if(satSum(s.hold,z=>z.n)>=30||satSum(s.hold.filter(z=>satParent(z.t)===satParent(x.t)),z=>z.n)>=15)return 'Tranche limit';
+ if(!x.qty||x.cost>s.cap*.05+.001)return 'Company limit or insufficient tranche';
+ if(satAlloc(s)+delta>s.cap*.3+.001)return 'Satellite limit';
+ if(satAlloc(s,satParent(x.t))+delta>s.cap*.15+.001)return 'Parent theme limit';
+ if(!(technical>=x.floor&&technical<x.last&&x.sl<x.last))return 'Support must allow a stop from '+satCash(x.floor)+' to below entry';
+ if(x.n>=4&&!x.method)return 'Select a trailing method';
+ if(s.log.some(l=>l.startsWith(d+' · EXIT · '+x.t+' ·')))return 'No same-day re-entry';
+ return ''
+}
+function satReview(x,d,p,trail,breakout,low){
+ const y={...x,mark:p};
+ if(low<=x.sl||p<=x.sl)return {exit:'Protective stop'};
+ if(new Date(d).getUTCDay()===5&&d>x.review){
+  y.stale=breakout&&p>x.anchor?0:x.stale+1;
+  if(y.stale===0)y.anchor=p;
+  y.review=d;
+  if(y.stale>=6)return {exit:'Six stagnant reviews'};
+  if(y.n>=4&&trail>0)y.sl=Math.max(x.sl,satUp(trail));
+  if(p<=y.sl)return {exit:'Trailing stop'}
+ }
+ return y
+}
+const satNum=k=>Number($('#sd'+k).value),satVal=k=>$('#sd'+k).value;
+function satInput(k,label,v='',kind='number'){
+ return '<label>'+label+'<input id="sd'+k+'" type="'+kind+'" step="any" min="0" value="'+v+'"></label>'
+}
+function satSetMarket(){
+ const m={date:satVal('day'),close:satNum('close'),ema:satNum('ema'),prev:satNum('prev'),breadth:satNum('breadth')};
+ if(m.date!==satDate()||![m.close,m.ema,m.prev].every(v=>v>0&&Number.isFinite(v))||!satVal('breadth')||m.breadth<0||m.breadth>100)return alert('Enter today’s complete index and breadth readings.');
+ satSave({...sat,market:m,log:[...sat.log,m.date+' · '+satMarket(m)+' · breadth '+m.breadth+'%']})
+}
+function satSector(){
+ const theme=satVal('parent'),r=satNum('sector'),b=satNum('bench');
+ if(!satVal('sector')||!satVal('bench')||!Number.isFinite(r-b)||Math.min(r,b)<-100)return alert('Supply both 4-week returns.');
+ satSave({...sat,indices:{...sat.indices,[theme]:{r,b,date:satDate()}}})
+}
+function satReset(){
+ const c=satNum('cap');
+ if(!Number.isSafeInteger(c)||c<600000||c>1000000000)return alert('Enter whole rupees from 6 lakh to 100 crore.');
+ if(confirm('Start a fresh three-stock demo at '+satCash(c)+'? This replaces the local paper history.'))satSave(satSeed(c))
+}
+function satAct(i,op){
+ const d=satDate(),s=structuredClone(sat),x=s.hold[i],t=x?.t||satVal('ticker'),p=satNum('p'+i);
+ const msg=$('#sdmsg'+i),fail=m=>{msg.textContent=m};
+ if(!(p>0&&Number.isFinite(p)))return fail('Enter a valid paper price.');
+ function exit(reason){
+  if(!confirm(reason+' · Record a full paper exit of '+x.q+' '+t+' at '+satCash(p)+'?'))return;
+  s.hold.splice(i,1);s.log.push(d+' · EXIT · '+t+' · '+reason+' · '+x.q+' × '+satCash(p)+' · Gross P&L '+satCash(x.q*p-x.cost));satSave(s)
+ }
+ if(op==='exit')return exit('Manual exit');
+ if(op==='review'){
+  const l=satNum('low'+i),v=satNum('trail'+i);
+  if(!(l>0&&l<=p))return fail('Enter the lowest price since the last review, up to the current price.');
+  const y=satReview(x,d,p,v,$('#sdbr'+i).checked,l);
+  if(y.exit)return exit(y.exit);
+  if(y.review!==x.review&&x.n>=4&&!(v>0))return fail('Enter the selected trailing level.');
+  if(y.stale===5&&x.stale!==5&&confirm('Week five. Exit the entire holding now? Cancel records a hold through week six.'))return exit('Week five');
+  s.hold[i]=y;s.log.push(d+' · Review · '+t+' · '+satCash(p)+' · SL '+satCash(y.sl)+' · stagnant '+y.stale);return satSave(s)
+ }
+ const tech=satNum('tech'+i),fees=satNum('fee'+i);
+ if(!t||!Number.isFinite(fees)||fees<(x?.fees||0))return fail('Check symbol and costs.');
+ const y=satFill(s,t,p,d,x,tech,fees,satVal('method'+i));
+ const block=satBlock(s,y,d,tech,$('#sdpvm'+i).checked);
+ if(block)return fail(block);
+ if(!confirm(t+' · T'+y.n+' · '+y.qty+' × '+satCash(p)+' · common stop '+satCash(y.sl)+' · residual risk '+satCash(satRisk(y))+' · Save paper fill?'))return;
+ if(x)s.hold[i]=y;else s.hold.push(y);
+ s.log.push(d+' · T'+y.n+' · '+t+' · '+y.qty+' × '+satCash(p)+' · SL '+satCash(y.sl)+' · '+satParent(t));satSave(s)
+}
+function satEditor(i,x){
+ const field=(id,label,v)=>satInput(id+i,label,v),check=(id,label)=>'<label class="tick"><input type="checkbox" id="sd'+id+i+'">'+label+'</label>',btn=(op,label)=>'<button data-op="'+op+'" onclick="satAct('+i+',this.dataset.op)">'+label+'</button>';
+ const method=x?.method||'<label>Trail from T4<select id="sdmethod'+i+'"><option value="">Choose</option><option>Weekly EMA9</option><option>Weekly EMA11</option><option>ATR trail</option></select></label>';
+ return '<div class="se">'+field('p','Paper price ₹')+(x?field('low','Low since review ₹')+(x.n>=4?field('trail',x.method+' level ₹'):'')+check('br','Confirmed breakout above last progress price')+btn('review','Review holding')+btn('exit','Exit 100%'):'')+'</div>'+(x?.n===5?'<p>Core review due · Keep trailing until transferred or exited.</p>':'<div class="se">'+field('tech',x?.n>=3?'Proposed trailing SL ₹':'Technical SL ₹')+field('fee','Total round-trip costs ₹',x?.fees||0)+(x?.method?'<input type="hidden" id="sdmethod'+i+'" value="'+method+'">':method)+check('pvm','Friday PVM confirmed at this price')+btn('buy',x?'Preview add':'Preview T1')+'</div>')+'<strong role="status" id="sdmsg'+i+'"></strong>'
+}
+function drawSatellite(){
+ if(!sat){panel.textContent='Demo snapshot unavailable';return}
+ const s=sat,h=s.hold,c=s.cap,a=satAlloc(s),f=satCash,m=s.market||{},gate=satMarket(m),open=gate==='Uptrend',used=satSum(h,x=>x.n);
+ const metric=(k,v,w)=>'<div><small>'+k+'</small><b>'+v+'</b><small>'+w+'</small></div>';
+ const themes=[...new Set(h.map(x=>satParent(x.t)))].sort();
+ const rows=h.map((x,i)=>{
+ const action=x.stale===5?'Exit decision':x.stale===4?'Review':x.n===5?'Core review due':x.n>=4?'Ride':'Hold';
+ return '<details><summary><span><b>'+satFind(x.t).name+'</b><small>'+satParent(x.t)+' · '+x.t+'</small></span><span>T'+x.n+' / 5<small>'+x.q+' shares</small></span><span>'+f(x.cost)+'<small>Avg '+f(x.cost/x.q)+'</small></span><span>'+f(x.sl)+'<small>Common SL</small></span><span>'+f(satRisk(x))+'<small>Planned risk</small></span><em>'+action+' ▾</em></summary><p>Last mark '+f(x.mark)+' · Last weekly review '+x.review+' · '+x.stale+' stagnant weeks · Progress reference '+f(x.anchor)+' · Profit protected '+f(Math.max(0,(x.sl*x.q)-x.cost-x.fees))+' · Giveback to stop '+f(Math.max(0,x.mark-x.sl)*x.q)+'</p>'+satEditor(i,x)+'</details>'
+ }).join('');
+ const candidates=satRows.filter(r=>!h.some(x=>x.t===r.t)).sort((a,b)=>a.name.localeCompare(b.name));
+ panel.innerHTML='<div class="sd"><div class="sh"><div class="key">PAPER PORTFOLIO · '+f(c)+' BASE · '+satDate()+' IST</div><h2>'+f(c*.3-a)+' available</h2><p>'+f(a)+' invested at cost of '+f(c*.3)+' satellite budget</p><progress max="30" value="'+(100*a/c)+'"></progress><div class="sm">'+metric('Positions',h.length+' / 10',h.filter(x=>x.n===5).length+' of 6 fully grown')+metric('Tranches',used+' / 30',f(c*.01)+' per tranche')+metric('Planned capital risk',f(satSum(h,satRisk)),'Before gaps and slippage')+metric('Market gate',open?'Uptrend':'Paused',gate)+'</div></div>'+
+ '<p>Demo seeded from 31 Dec 2026 closes for the 1 Jan Friday review. Simulated entries only. No live feed, broker orders or automatic stops. Changes stay in this browser.</p>'+
+ '<section><h3>Market direction &amp; breadth</h3><p>'+(open?'Uptrend · Review existing winners first.':'New positions and adds paused. Reviews and exits remain available.')+' Manual readings · Nifty 500 above a rising 10-week EMA and breadth above 50% required.</p><div class="se">'+satInput('day','As of (IST)',m.date||satDate(),'date')+satInput('close','Nifty 500',m.close)+satInput('ema','10W EMA',m.ema)+satInput('prev','Prior 10W EMA',m.prev)+satInput('breadth','% above 50D SMA',m.breadth)+'<button onclick="satSetMarket()">Check market</button></div></section>'+
+ '<section><h3>Parent themes · 15% ceiling each</h3>'+themes.map(t=>'<div class="sb"><b>'+t+'</b><progress max="15" value="'+(100*satAlloc(s,t)/c)+'"></progress><span>'+f(satAlloc(s,t))+' / '+f(.15*c)+'</span></div>').join('')+'<p>Related defence segments share one limit. MTAR is grouped with Defence for this demo. </p><details><summary><b>Theme index strength · manual</b></summary><p>Compare the same four weeks for a sector index (for example Nifty India Defence) and Nifty 500. Positive spreads highlight themes for individual stock review.</p><div class="se"><select id="sdparent" aria-label="Parent theme">'+[...new Set(satRows.map(r=>satParent(r.t)))].sort().map(t=>'<option>'+t+'</option>').join('')+'</select>'+satInput('sector','Index return %')+satInput('bench','Nifty 500 return %')+'<button onclick="satSector()">Compare</button></div>'+Object.entries(s.indices||{}).sort(([,x],[,y])=>y.r-y.b-x.r+x.b).map(([t,z])=>'<p>'+t+' · '+(z.r>z.b?'Leading':'Not leading')+' · '+(z.r-z.b).toFixed(2)+' pp · '+z.date+'</p>').join('')+'</details></section>'+
+ '<section><h3>Holdings · review before adding</h3>'+rows+'<details><summary><b>＋ New paper position</b></summary><select id="sdticker" aria-label="New stock">'+candidates.map(r=>'<option value="'+r.t+'">'+r.name+' · '+satParent(r.t)+'</option>').join('')+'</select>'+satEditor(-1)+'</details></section>'+
+ '<section><details><summary><b>Rules &amp; demo settings</b></summary><p>Friday only · One higher-priced tranche per stock per week. Check price, relative volume and momentum in Friday review before confirming. The demo uses whole shares and cash left over stays unused. Technical stops must fit the risk budget. T1 and T2 risk up to 9% of one tranche capped at ₹4,500 per company. T3 protects combined cost including entered charges. T4 and T5 use your supplied weekly EMA9, EMA11 or ATR stop, never below the prior stop or breakeven.</p><p>Record one completed review each Friday. A confirmed breakout above the last progress reference resets stagnation. Four stagnant reviews flag review, five prompt a decision, six trigger full exit. Missed observations are not inferred. A breached stop takes precedence. Use the simulated fill price for exits. Resetting replaces this browser’s demo.</p><div class="se">'+satInput('cap','Capital in rupees',c)+'<button onclick="satReset()">Reset demo</button></div></details><details><summary><b>Paper activity · '+s.log.length+'</b></summary>'+s.log.slice().reverse().map(l=>'<p>'+l+'</p>').join('')+'</details></section></div>'
+}
+
 function drawWeekly(rows){
  const w=activeWeek();if(!w)return drawSun(rows);
  const weeks=pvmWeeks.filter(v=>v.quarter===w.quarter);
@@ -2783,11 +2928,11 @@ function draw(){
  sources=current()?.sources||[];
  const rows=quarters[q.selectedIndex].map(([g,...a],i)=>({a,i,g}));
  document.querySelectorAll('.sections a').forEach((a,i)=>a.setAttribute('aria-current',paths[i]===(dvPage==='company'?'jcurve':dvPage)?'page':'false'));
- const watch=dvPage==='ipo'||dvPage==='sunrise';
+ const watch=dvPage==='satellite'||dvPage==='ipo'||dvPage==='sunrise';
  tabs.hidden=curve||watch;
 
  $('main h1').textContent=dvPage==='ipo'?'IPO Watchlist':dvPage==='sunrise'?'Sunrise Watchlist':dvPage==='company'?'Company J-curve':curve?'Sector J-curve':'Sector research';
- if(dvPage==='ipo')return drawIPO();
+ q.hidden=dvPage==='satellite';$('main .top .key').textContent=q.hidden?'Dhanvarsha · Weekly review':'Sunrise sectors · Quarterly review';if(q.hidden){$('main h1').textContent='Satellite Portfolio';return drawSatellite()}if(dvPage==='ipo')return drawIPO();
  if(dvPage==='sunrise'&&detail<0)return drawWeekly(rows);
  if(dvPage==='company'&&detail<0)return drawCompanies();
  if(curve&&detail<0)return drawCurve(rows);
