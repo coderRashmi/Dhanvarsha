@@ -1,0 +1,9 @@
+name = "dhanvarsha-staging"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dhanvarsha-staging"
+database_id = "c768610f-114b-4c1e-b0c1-172bb7dd4ab2"
