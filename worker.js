@@ -2418,7 +2418,119 @@ const release={
 // Dhanvarsha — The Satellite
 const escapeText = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
-function page(settings,history) {
+// PVM v1, observation only. Publish a new ISO Thursday + quarter and frozen inputs each week.
+// c = 14 weekly closes oldest first including Thursday. h = highest high of 13 completed weeks.
+// base = previous EMA10, EMA21, Wilder gain and loss (14). vol = ten prior comparable
+// four-session share volumes then current. days = current daily volumes. a = FY24..26
+// EBIT, tax %, equity, debt, liquid investments. q overrides quarterly series for exceptions.
+// For partial windows h is a lower bound and limit a conservative closing price ceiling.
+// Only trusted releases can populate D1. No public data mutation or broker endpoints.
+function pvmSignal(d,price,rv){
+ const [fast,slow,g,l]=d.base,chg=price-d.c.at(-2);
+ const avg=(v,n)=>v+2*(price-v)/(n+1);
+ const e10=avg(fast,10),e21=avg(slow,21);
+ const ratio=(a,b)=>a+b?100*a/(a+b):50;
+ const r0=ratio(g,l),rsi=ratio(13*g+Math.max(0,chg),13*l+Math.max(0,-chg));
+ const p=price>=.95*d.h&&price>e10&&e10>e21&&e10>fast&&e21>slow;
+ return {e10,e21,r0,rsi,rv,ret:100*(price/d.c[0]-1),flags:[p,rv>=1.5,rsi>60&&rsi>r0]};
+}
+function pvmEconomics(h,a){
+ const out={};
+ if(h&&[2,3,6,7].every(i=>h[i])){
+  const base=h[2][0]+h[3][0];
+  if(base>0)out.e1=100*((h[6][0]+h[7][0])/base-1);
+  out.e2=h[6][1]+h[7][1]-h[2][1]-h[3][1];
+ }
+ for(const i of [1,2]){
+  const [x,y]=[i-1,i].map(j=>a.map(row=>row[j]));
+  if(![x,y].every(z=>z.every(Number.isFinite)&&z[1]>=0&&z[1]<=100))continue;
+  const cap=z=>z[2]+z[3]-z[4],net=z=>z[0]*(1-z[1]/100);
+  const diff=cap(y)-cap(x);
+  if(cap(x)>0&&diff>=.05*cap(x))out[i===1?'prior':'e3']=100*(net(y)-net(x))/diff;
+ }
+ return out;
+}
+function scanWeek(w,b){
+ const rows=[];
+ for(const x of b.all){
+  const t=x.ticker;
+  if(!x.timing&&!(x.stage===4&&w.exceptions.includes(t)))continue;
+  const d=w.inputs[t];
+  const row={t,name:x.name,theme:b.rows.filter(r=>r[4].some(c=>c[0]===t)&&[1,2].includes(b.reviews[r[1]]?.[0])).map(r=>r[1]).join(' / ')||x.theme,stage:x.stage};
+  rows.push(row);
+  if(!d)continue;
+  Object.assign(row,pvmEconomics(d.q||b.history[t],d.a),{close:d.c.at(-1),high:d.h});
+  if(!d.base){
+   if((row.close??d.limit??Infinity)<.95*d.h)row.flags=[false,null,null];
+   continue;
+  }
+  if(d.c.length!==14||d.vol.length!==11||d.days.length!==4||d.vol.at(-1)!==d.days.reduce((a,z)=>a+z,0))throw Error('Invalid PVM input '+t);
+  const mean=d.vol.slice(0,10).reduce((a,z)=>a+z,0)/10;
+  if(mean>0&&row.close>0)Object.assign(row,pvmSignal(d,row.close,d.vol[10]/mean),{peak:100*Math.max(...d.days)/d.vol[10]});
+ }
+ const top=rows.filter(x=>x.flags?.every(Boolean)).sort((a,b)=>b.ret-a.ret||a.t.localeCompare(b.t)).slice(0,10);
+ top.forEach((x,i)=>x.rank=i+1);
+ return {...w,rows,top:top.map(x=>x.t)};
+}
+const weekRelease={date:'2026-12-31',quarter:'2027Q4',version:'pvm-1',exceptions:['ZENTEC'],inputs:{"SEDEMAC":{"c":[3432.8,3229.8,3246.9,3035.2,3119.1,3105.3,3129.1,3074.7,3257.6,3344.4,3405.4,3638.1,3665.9,3754.7],"h":3806.8,"a":[[441.06,825.9,1573],[18.34,30.5,31.03],[1615,3034,4492],[956.34,643.5,724.4],[73.14,254.1,99.9]],"base":[3360.701535747247,3150.103385997339,82.38306370570119,30.728078329397672],"vol":[553679,413335,734776,199642,252557,438741,641637,287744,547265,594351,857554],"days":[130479,493371,144881,88823]},
+"INDNIPPON":{"c":[1076.5],"h":1358.3,"a":[[521.3,733.5,1007],[21.75,20.06,23.81],[6233,7112,8213],[29.4,21.1,19],[1994,1693,1678]],"source":"https://stockanalysis.com/quote/nse/INDNIPPON/history/","limit":null,"ref":null},
+"SONACOMS":{"c":[805,783.3,800,752.85,890.5,908.5,919,892.5,879,958.5,982.6,984.2,973.95,1034],"h":1013.4,"a":[[6823,7125,7935],[22.87,24.88,25.24],[28001,56447,61322],[4121,2022,4423],[3058,26293,12289]],"base":[921.1237889691192,855.1500947460316,19.308237228936633,7.778422977877504],"vol":[7221794,30769860,13401628,5451725,5928483,10744144,11011964,5488118,9284376,5158531,13411158],"days":[4006749,2067793,5605082,1731534]},
+"UNOMINDA":{"c":[1111,1108,1108,1057,1082.5,1316.7,1388,1380,1354,1409,1436,1377,1335,1420],"h":1475.7,"a":[[10590,12554,15450],[22.41,21.89,20.56],[52650,61134,72605],[17063,24729,27401],[2684,2071,3607]],"base":[1328.1381900073704,1273.7627606406495,27.258223765365962,21.85188075200384],"vol":[1490141,2018672,10766542,6368091,4921257,2627647,5083854,2514755,3490156,2182774,4899147],"days":[1366821,1349586,1513725,669015]},
+"MINDACORP":{"c":[667.35,636.3,649.85,600.65,632.45,708.25,736.15,749.3,711.55,707.3,723.8,829.4,815.9,816.2],"h":835.1,"a":[[3515,3728,4939],[26.8,27.4,22.88],[19806,22022,26585],[5352,16095,14715],[4578,881,1384]],"base":[741.4608762051251,708.188905150738,18.13105332360653,9.060701142527432],"vol":[1032565,1139854,3348622,973672,1204900,740375,997106,975669,11584822,1184876,1304555],"days":[175097,278435,594439,256584]},
+"GREAVESCOT":{"c":[225.98,207.22,204.3,183.52,199.4,206.61,225.97,268.31,322.69,345.15,342.35,379.35,371.15,361.95],"h":399.7,"a":[[71,331.6,1311],[null,108.66,69.29],[16742,15853,15140],[807.5,812.4,3944],[4782,5463,6228]],"base":[306.5693495525317,265.06950026022633,13.133374942956095,4.131074475971963],"vol":[3554405,6320058,5840897,9427158,57103292,90501655,28207294,10744856,15218206,12224299,5659403],"days":[1767989,1255990,1508579,1126845]},
+"TVSMOTOR":{"c":[4021,3866.8,4095.1,3980.2,4195.2,4479.6,4495,4590,4526.5,4375,4480,4350.3,4240,4328.1],"h":4636.1,"a":[[46150,56609,70928],[34.26,32.96,33.91],[75111,94423,107129],[260057,286087,327910],[25439,46390,44655]],"base":[4337.220033125244,4223.273955549541,64.34413995450281,59.36497951303121],"vol":[2319534,4350089,2618171,3487402,4261589,2395673,4628280,2607221,4359133,1943348,3466119],"days":[323188,642245,1794590,706096]},
+"BAJAJ_AUTO":{"c":[10045,9778,10405,10072,10350,10910,10850,10765,10485,10027,10450,10351,10385,10840],"h":11270,"a":[[98204,115397,144431],[23.23,28.35,24.2],[289624,351888,402204],[17859,92551,226650],[63394,92012,108031]],"base":[10479.782794157227,10564.36783824427,132.33989740697578,145.17103030580526],"vol":[743084,1763919,1649343,1438430,1233025,1668458,2153412,1596530,1770912,802839,1648554],"days":[209970,319064,569798,549722]},
+"M&M":{"c":[2860,2796.2,2920.9,2861.2,2840.3,3267.8,3333,3545,3450,3385,3480,3462,3442,3480.3],"h":3570,"a":[[222433,266461,340315],[23.21,26.24,26.06],[775093,890980,1094910],[1090029,1295212,1371686],[250778,418725,513404]],"base":[3344.081787428958,3266.139400333783,53.588331552509096,40.89640709463509],"vol":[8621841,6816069,17745369,12480396,10159420,9519662,9772235,6131707,7983554,4963868,5635539],"days":[1206599,1221857,1749806,1457277]},
+"AEGISLOG":{"c":[1401.1,1388.9,1366.7,1247.2,1096.7,1173.3,1224.4,1184.8,1297.9,1399.5,1398.2,1468.6,1576.6,1660.6],"h":1593.5,"a":[[7877,9529,12866],[21.95,20.37,22.79],[44619,57215,87843],[26654,46060,41499],[15263,28076,44139]],"base":[1376.3999592646333,1298.6573718420996,47.51722887531902,23.126502103132943],"vol":[2227572,6344288,16680095,5042344,2050557,3016900,5450640,1928480,2357404,4505394,4333693],"days":[949856,808939,1752708,822190]},
+"AEGISVOPAK":{"c":[290.75,284.8,276,242.7,220.95,264.75,285.93,290.33,284.47,301.3,312.2,312.35,318.9,311.75],"h":332.85,"a":[[2892,4311,4958],[28.49,15.28,15.88],[9972,14939,44185],[32729,40178,37309],[1056,7213,3024]],"base":[295.7208065211461,282.22246373112137,8.381375723767079,5.256090007037164],"vol":[3385995,3443127,2461466,5209386,1909365,1169170,3863971,3851308,2310516,7974469,3284405],"days":[1656301,442637,623912,561555]},
+"PETRONET":{"c":[285.5,291.5,293,286.3,289.5,314.5,324.05,329.15,322.35,345,345,340.05,339.9,336.95],"h":353.4,"a":[[44745,47776,46996],[25.05,25.35,25.15],[174101,198775,222848],[30081,26566,23415],[17234,7811,18593]],"base":[326.5038330786415,311.584179706433,4.589184119957146,2.073009522555576],"vol":[9470649,8666761,19014651,22129782,9331528,7938929,15280654,13152334,11298132,7692821,13020384],"days":[1420017,1684173,6981707,2934487]},
+"LINDEINDIA":{"c":[6247.5,5996,6184.5,5723.5,5651.5,6759.5,6850.5,6572,6983,6588.5,6402,6252,6126.5,5858],"h":7099,"a":[[5035,5506,6795],[25.01,25.86,25.16],[34684,38199,42665],[206.9,423.71,789.16],[9788,1454,1104]],"base":[6390.771243882585,6461.451116535651,109.34060668539087,135.42418950948263],"vol":[70126,58489,284865,118455,92109,324088,74138,99427,36285,68983,116756],"days":[25948,5311,65459,20038]},
+"INOXINDIA":{"c":[2168.3,2056.9,1987.7,1863.8,1860.2,1927.4,1961.9,2120.7,2139.3,2310.2,2339,2675.4,2686.8,2658.8],"h":2783.9,"a":[[2346,2604,2999],[23.96,24.39,24.57],[6491,8737,11176],[161.46,432.49,810.4],[2515,2863,3129]],"base":[2310.7814111934813,2139.600604468732,65.68607886965285,17.87957924715656],"vol":[705796,400487,543638,392073,5031235,546927,864586,800440,5051252,1648014,673646],"days":[130094,103764,291037,148751]},
+"ASTRAMICRO":{"c":[1624.5,1652.9,1625.2,1485,1514.7,1606.6,1703.5,1642.7,1666.9,1727.5,1784.4,1795.6,1892.5,1870.7],"h":1903.1,"a":[[1671,2346,2905],[23.86,24.65,26],[9662,10985,13146],[2376,4235,2877],[1263,883.39,2425]],"base":[1732.639889584855,1666.1622108187153,38.823686396506936,18.49987890679292],"vol":[1178224,1209216,938897,4097632,1324327,720339,1542544,2331535,1693913,4217404,2045045],"days":[568886,517985,697303,260871]},
+"DATAPATTNS":{"c":[4251.3,4084.8,4072,3792.2,3800,3704,4268,4215,4336.9,4409.9,4693,5095,5225.6,5075],"h":5390,"a":[[2055,2611,3510],[24.98,24.9,25.35],[13242,15082,17360],[35,61.7,52.7],[6549,4529,4227]],"base":[4586.352596988535,4400.401545306581,132.80536559338756,62.084729053368655],"vol":[1215903,2791764,1796435,6992815,1195882,2633945,2866919,9062542,7318723,4777438,2682166],"days":[775771,581149,684475,640771]},
+"TONBO":{"c":[1756.5],"h":2047,"a":[[992.44,1134,734.29],[27.51,26.7,27.27],[2301,4901,5532],[1054,880.51,1248],[1157,1019,386.32]],"source":"https://marketscreen.in/data/ohlcv/TONBO/adjusted/","limit":null,"ref":null},
+"CENTUM":{"c":[4701.7,4076.7,4026.2,3826.7,3993,4203.2,4481.1,4374.5,3991.5,4184.8,4316.1,5264.5,5343.4,5095.5],"h":5472.2,"a":[[498.99,838.25,1272],[134.97,24.17,12.31],[1967,3943,3251],[2419,1873,1235],[481.21,677.64,379.12]],"base":[4555.680438533159,4235.615790534888,169.9283376117578,72.94327766176609],"vol":[261977,191678,296663,261730,328336,484897,210441,2242975,875843,556562,279427],"days":[63157,64182,90581,61507]},
+"PARAS":{"c":[1276,1267.9,1298.9,1177.2,1249.7,1249.1,1293.3,1249.5,1302.6,1533.5,1530.6,1487.4,1577,1481.7],"h":1662,"a":[[380.06,831.11,1039],[25.77,26.45,23.98],[4433,6366,7252],[658.04,240.23,270.55],[29.82,344.72,253.51]],"base":[1420.1645121382924,1335.1054540379614,43.00018360613641,21.11175156806762],"vol":[2652191,6037202,2641687,1929005,1187703,2206405,6775450,11100379,5327905,10493632,2988441],"days":[709049,704486,892518,682388]},
+"IDEAFORGE":{"c":[735,668.6,730.55,646.55,628.5,684.05,708.4,692.9,789.2,892.95,922.5,862.3,904.5,820.5],"h":950.9,"a":[[341.74,-820.51,-382.54],[25.87,null,null],[6606,6087,5990],[144.91,164.73,837.11],[3609,1816,1069]],"base":[816.6274100915077,780.9251304133877,28.47210455842777,17.9466766730591],"vol":[829652,1239405,2700041,1315024,794440,2089504,3317099,2587481,2269568,2456681,1737095],"days":[915612,308322,339323,173838]},
+"CYIENT":{"c":[1104.6,1158.8,1194.5,1233,1134.9,1132,1104.9,1155.5,1156.9,1332.1,1438.4,1471.3,1474.2,1433.9],"h":1543,"a":[[10361,8761,6600],[23.48,25.91,28.16],[45569,57604,61633],[8091,5148,4640],[5664,12370,16679]],"base":[1299.5067298373754,1186.7856789818807,34.88797744370989,10.481335401479415],"vol":[21113120,4413785,1383090,1846801,1392621,1170060,7484696,3957856,2203318,2406091,5130218],"days":[2765785,1405346,626904,332183]},
+"KAYNES":{"c":[3399,3264,3281,3187.9,3131,3263,3430,2910,2725,2747,2696.6,2624.9,2709,2311],"h":3707.2,"a":[[2291,3671,4722],[20.85,21.04,27.84],[24885,28442,47625],[3225,9030,9129],[15194,10467,7957]],"base":[2910.107155337737,3132.13946536431,54.0008307584418,93.44838922528784],"vol":[2359659,5253518,1608931,2194590,17323730,5034091,6356307,2806481,1946894,4180453,8229704],"days":[673089,1359067,4817003,1380545]},
+"AMBER":{"c":[6500,6445,6668,6004.5,5865,6354,6772,6740.5,6769,6750,6804.5,6515,6342,6100],"h":7195,"a":[[3057,5429,6367],[27.11,32.12,32.69],[21162,23103,58016],[15389,20588,27016],[7977,10443,13270]],"base":[6606.829934443856,6777.491164371725,103.11669460640324,140.73096875051155],"vol":[542362,723120,715234,3868244,2684175,1011108,630141,1162798,596702,466845,489360],"days":[120195,96861,135047,137257]},
+"BCCFUBA":{"c":[null],"h":328.8,"a":[[37.79,58.32,99.52],[null,28.5,28.16],[null,null,null],[null,null,null],[null,null,null]],"source":"https://stockanalysis.com/quote/bom/517246/history/","limit":232,"ref":"https://rupeezy.in/stocks/bcc-fuba-india-ltd","bom":"517246"},
+"AEROFLEX":{"c":[521.35,520.5,525.8,451.3,536.4,504.5,507.4,473.05,484.65,505.5,469.4,501.15,531.1,499.4],"h":613.7,"a":[[560.27,679.63,736.85],[27.1,24.93,25.05],[2931,3424,4473],[1.21,5.84,88.94],[1057,267.5,696.5]],"base":[501.4630905517554,486.4942918796335,16.286805419035463,11.743076201684142],"vol":[11008545,43436863,18761486,7296774,4729963,5032877,4843163,3808621,3456787,20482841,4450306],"days":[1378803,874813,1300119,896571]},
+"ASMTEC":{"c":[6852.35],"h":7748.8,"a":[[-25.06,399.11,877.83],[null,26.56,27.77],[1360,1651,3070],[824.13,862.58,1277],[836.52,245.71,958.56]],"source":"https://stockanalysis.com/quote/bom/526433/history/","limit":null,"ref":null,"bom":"526433"},
+"MILLWORKS":{"c":[null],"h":1100,"a":[[26.84,77.05,491.31],[17.85,29.61,26.18],[23.3,241.18,824.82],[45.66,94.29,170.18],[0.38,6.18,13.52]],"source":"https://stockanalysis.com/quote/bom/544826/history/","limit":715.4,"ref":"https://www.plenitude.co.in/pages/millworks-share-price","bom":"544826"},
+"UNIMECH":{"c":[1773,1734.8,1791.3,1560.1,1579.4,1809.4,1937.8,1782.2,1848.9,1902.7,1896.2,2006.9,2001.7,1935.9],"h":2126,"a":[[748.78,824.44,488.54],[24.01,18.04,20.92],[1086,6689,7374],[298.96,843.04,1267],[311.27,5133,5910]],"base":[1859.9698023440092,1701.8580769243674,51.296612706521884,22.65575631591751],"vol":[885936,1522299,891032,1235468,555766,481092,561287,708753,1098388,695815,440101],"days":[82175,75105,196930,85891]},
+"MTARTECH":{"c":[7797,7781.5,7054.5,6460,6838,5720.5,6056.5,5614.5,5800.5,7019,7118.5,7177.5,7366.5,7188],"h":8186.5,"a":[[895.39,885.99,1362],[23.17,26.11,25.46],[6763,7289,8226],[1909,1936,4511],[306.73,22.89,2185]],"base":[6816.997555471921,6700.694445767472,236.72880197820993,173.02766234786432],"vol":[797691,1086649,1715618,1311253,657144,792034,3487795,1002749,923617,568517,682665],"days":[99582,99413,391793,91877]},
+"HAPPYFORGE":{"c":[2003.7,1922.6,1866,1762,1748.2,1863.7,1955.8,1801.4,1794.7,1911.7,1862.6,1849.8,1789.6,1734.3],"h":2107,"a":[[3231,3300,3823],[25.09,25.62,24.96],[16125,18495,21281],[1433,2280,3296],[1217,1400,4056]],"base":[1856.018690848369,1838.6707938205052,34.40204138345907,35.594102112558424],"vol":[269713,418268,676411,1545126,3670762,579471,941688,959347,764088,696014,756981],"days":[87340,80519,141081,448041]},
+"CRAFTSMAN":{"c":[10266,10183,10960,10488,10271,10575,11077,11723,12005,12164,13606,13348,13258,14001],"h":13830,"a":[[6047,4878,7968],[24.14,25.51,28.13],[17517,28567,32641],[17574,23596,36235],[727.4,1204,1582]],"base":[12211.257992384437,11354.140211327252,292.3353700990139,121.39892841324999],"vol":[181416,400204,157743,129973,163216,214339,187174,77294,213074,120703,218443],"days":[17310,22904,137722,40507]},
+"BHARATFORG":{"c":[1875,1816.9,1835,1711.2,1720,1738.8,1750.5,1750,1771,1804,1902,1914.4,1840.9,1829.4],"h":2049,"a":[[17249,18485,19473],[36.75,37.27,34.66],[71653,92206,95568],[79475,67072,73086],[27017,20984,23855]],"base":[1839.5838368581287,1865.4601955878566,23.841230536374304,25.440597051991585],"vol":[3383581,5105128,7992408,5221761,5458720,4183247,6557228,16543241,3947785,2655930,6436825],"days":[1124558,753087,3942728,616452]},
+"PTCIL":{"c":[22025,24535,24680,23455,23945,24415,24365,24120,25460,27625,24950,26570,25465,25670],"h":27890,"a":[[573.25,548.01,930.83],[22.04,22.05,20],[6456,13867,15071],[1819,608.34,2613],[1879,3923,2037]],"base":[25061.821428833344,23541.86902032635,603.871430252685,405.8492856608658],"vol":[139393,64604,47038,69358,73949,97089,129810,300568,128451,98714,98213],"days":[12698,10392,60295,14828]},
+"INVPRECQ":{"c":[1374.8],"h":1594.25,"a":[[174.94,143.89,223.75],[32.1,27.69,30.43],[null,null,null],[null,null,null],[null,null,null]],"source":"https://stockanalysis.com/quote/bom/504786/history/","limit":null,"ref":null,"bom":"504786"},
+"SANSERA":{"c":[4276.6,4124.7,4120.7,3978,4111.6,4414.3,4708.4,4798.4,4742.2,5100.1,5404.1,5263.6,5393.2,5486.9],"h":5500,"a":[[3309,3410,4273],[26.82,25.72,24.36],[13633,27676,31075],[8907,4056,5901],[602.38,4266,3956]],"base":[4901.555577126506,4432.4410048637,133.4234539305796,42.66648655366753],"vol":[891082,641719,734274,1290679,676447,469506,946305,825207,1466137,697711,1832614],"days":[74789,74619,1385387,297819]},
+"PACEDIGITK":{"c":[167.35,165.13,162.52,138.25,139.65,161.58,157.65,165.36,168.22,164.25,164.37,170.47,168.48,155.57],"h":182,"a":[[3975,4819,4663],[25.06,27.3,28.46],[5672,12090,22522],[4937,1615,9810],[957.49,783.54,3149]],"base":[164.91325338806257,167.33662979053062,3.2472727932866223,3.346833092886783],"vol":[3292462,2951856,11618917,1834253,19279673,4263303,1650443,4074998,6997578,3789331,2401931],"days":[916334,252230,533875,699492]},
+"KABRAEXTRU":{"c":[765.3,795.9,808.75,678.85,695.15,755.1,704.85,720.2,712.3,813.55,797.2,775.65,773.65,756.5],"h":888.7,"a":[[453.43,359.97,4.08],[23.75,19.11,null],[4519,4624,4415],[855.68,1284,1452],[838.36,636.92,280.01]],"base":[750.1454930117974,674.2600636524629,25.687812768001493,14.846959925415616],"vol":[457893,197552,184678,125531,123180,158025,207070,231727,146091,167346,69195],"days":[24455,10698,24255,9787]},
+"HARSHA":{"c":[474.5,441.95,445.45,404.45,414.15,460.95,461,442.6,425.75,429,429.15,445.8,509.8,528.65],"h":520,"a":[[1326,1347,1950],[26.08,34.18,27.9],[11753,12541,14017],[1767,2005,3722],[2929,3349,2897]],"base":[450.7797982335895,440.3765932385226,11.854642279515096,6.223322336638669],"vol":[290206,244730,802763,229616,344420,306730,174311,156477,337317,22931243,9079482],"days":[7412090,755950,460965,450477]},
+"NRBBEARING":{"c":[542.6,524.95,490.2,439.2,447.75,445.7,426.05,427.45,436.7,478.2,502.8,531.55,512.95,525.65],"h":559.9,"a":[[1362,1542,1775],[23.54,27.36,25.01],[8760,9365,9830],[1784,1872,1539],[793,881.4,666.5]],"base":[484.43099453301335,465.6836751529489,12.307672112788909,7.781970612734392],"vol":[1923810,908671,2482266,1083498,813189,887501,3739809,2036597,1630576,878636,1324513],"days":[515297,254235,287361,267620]},
+"ROLEXRINGS":{"c":[196.36,169.14,173.14,155.03,162.54,212.16,213.34,193.81,188.9,185.41,199.39,204.11,189.25,189.97],"h":220,"a":[[2303,2006,1935],[25.59,16.22,25.85],[8982,10721,12136],[180.65,141.48,null],[1363,3290,3674]],"base":[190.92048810886587,181.5483155960784,5.911729433405666,4.993790570300839],"vol":[5382568,7192863,32342850,12724380,5566197,4596480,7517247,13045983,12046533,6239155,7568307],"days":[1723565,1462397,2371549,2010796]},
+"ZENTEC":{"c":[1576.1,1528.8,1655.6,1493.8,1588.4,1720.3,1743.7,1680.9,1793.2,1934.4,1993.9,1860.1,1895.8,1827.8],"h":2124,"a":[[1733,3606,2229],[30.43,26.29,26.54],[4663,17359,19491],[60.34,777.04,185.17],[367.09,8394,7125]],"base":[1814.9847728693876,1758.7916960204855,48.55771306363773,36.33440771013526],"vol":[953678,815277,6577822,981388,767028,1468037,3950658,9642589,1659444,2683863,1068421],"days":[209123,208984,350285,300029],"q":[null,null,[174,64],[178,65],null,null,[142,38],[345,131]]}}};
+async function weeklyArchive(db,history){
+ const w=weekRelease;
+ const read=async()=> (await db.prepare('SELECT week,snapshot FROM dv_pvm_week WHERE week<=? ORDER BY week DESC').bind(w.date).all()).results;
+ let rows;
+ try{rows=await read()}catch(e){
+  if(!/no such table/i.test(String(e)+String(e.cause)))throw e;
+  await db.prepare('CREATE TABLE IF NOT EXISTS dv_pvm_week(week TEXT PRIMARY KEY,quarter TEXT NOT NULL,version TEXT NOT NULL,snapshot TEXT NOT NULL CHECK(json_valid(snapshot)),saved_at TEXT DEFAULT CURRENT_TIMESTAMP)').run();
+  rows=await read();
+ }
+ if(!rows.some(r=>r.week===w.date)){
+  const result=scanWeek(w,history.find(b=>b.id===w.quarter));
+  await db.prepare('INSERT OR IGNORE INTO dv_pvm_week(week,quarter,version,snapshot) VALUES (?,?,?,?)').bind(w.date,w.quarter,w.version,JSON.stringify(result)).run();
+  rows=await read();
+ }
+ if(!rows.some(r=>r.week===w.date))throw Error('Weekly snapshot missing');
+ return rows.map(r=>JSON.parse(r.snapshot));
+}
+function page(settings,history,weeks) {
   const name = escapeText(settings.name);
   const tagline = escapeText(settings.tagline);
   return `<!doctype html>
@@ -2447,7 +2559,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 .jcBox,#evidence{background:white;border:1px solid #dbe5f0;border-radius:16px;padding:18px;margin:15px 0}.jcBox h2,#evidence h2{margin:5px 0}.jcScroll{overflow-x:auto;margin:12px 0}.jcBody{min-width:790px}.jcBody svg{display:block;width:100%}.jcColumns{display:grid;grid-template-columns:repeat(5,1fr)}.jcColumns>div{padding:8px 5px}.jcColumns>div:nth-child(3){background:#e4f7f0;border-radius:0 0 10px 10px}.jcColumns h3{text-align:center;font-size:14px;margin-bottom:8px}.jcItem{display:block;width:100%;font-size:13px;padding:8px 4px;margin:4px 0;background:#f6f9ff;border:1px solid #e2eaf5}.jcItem:hover,.jcItem[aria-pressed=true],#focusToggle[aria-pressed=true]{color:white;background:#007661}.jcShort{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin:14px 0}.jcFacts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}.jcFacts b{display:block;color:#10396c}#evidence{scroll-margin:100px;border-left:4px solid #007661}#evidence a{color:#195ba1;font-size:14px}.jcBox summary{cursor:pointer;font-weight:600}.jcBox p{margin-top:8px}.jcTools{display:flex;gap:8px;flex-wrap:wrap}#jcMode{background:#10396c;color:white}.tabs[hidden]{display:none}@media(max-width:650px){.jcFacts{grid-template-columns:1fr}.jcBox,#evidence{padding:12px}.jcTools{width:100%}.jcTools select{flex:1;min-width:0}}
 .sections,.switch{display:flex;gap:6px;flex-wrap:wrap}.sections{margin-bottom:22px;border-bottom:1px solid #dce6f4;padding-bottom:10px}.sections a{font-size:14px;text-align:center;font-weight:600;text-decoration:none;color:#365781;padding:9px 14px;border-radius:9px}.sections a[aria-current=page],.switch button[aria-pressed=true]{background:#10396c;color:white}.sections a:hover{box-shadow:inset 0 0 0 1px #9bb9dc}.intro{margin:14px 0}.stocklist{border-radius:15px;overflow:hidden;background:white;border:1px solid #dbe5f0}.stock+.stock{border-top:1px solid #e5edf6}.stock summary{display:grid;grid-template-columns:30px 2.4fr 42px 1fr 1fr 1.3fr;align-items:center;gap:10px;cursor:pointer;padding:13px 18px;font-size:14px}.stock summary:hover,.stock[open] summary{background:#edf5ff}.stock small{display:block;font-weight:400}.num{color:#2267ab;font-size:16px}.stat{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.stat:last-child:before{content:'＋ ';color:#137761}.stock[open] .stat:last-child:before{content:'− '}.notes{padding:0 20px 20px}.notes p{margin-bottom:8px}.notes a,.jcBox a{font-size:13px;color:#18528e}.notes .row{margin-top:14px}@media(max-width:760px){.sections{display:grid;grid-template-columns:1fr 1fr}.sections a,.switch button{font-size:13px;padding:9px 6px}.stock summary{grid-template-columns:1fr 1fr 1.3fr;padding:12px;gap:6px;font-size:13px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock .pill{justify-self:end}.num{display:none}.stat{text-align:left}.stock small{font-size:11px}}
 .switch a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid #dae5f6;padding:9px 14px;border-radius:10px;background:white;color:#16457b}.switch a[aria-current=true]{background:#10396c;color:white}.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:15px 0}.legend div{padding:10px;background:white;border-radius:10px;border-top:3px solid #88a8d3;font-size:13px}.legend small{display:block}.legend div:nth-child(3),.j3{background:#dcf6ec;color:#00624a;border-color:#118262}.j5{background:#fdf1de;color:#92500c}.pickrow{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start}.pickrow+.pickrow{border-top:1px solid #e0e9f5}.star{border:0;font-size:24px;padding:13px 0}.star[aria-pressed=true]{color:#ae6700}.stock summary{grid-template-columns:24px 2fr .64fr 1.15fr 1fr .6fr;padding:14px 10px}.stock summary span:nth-child(2){grid-column:auto;grid-row:auto}.stock summary span{min-width:0}.stock summary small{margin-top:3px}.notes{min-width:0;overflow-wrap:anywhere}.notes table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}.notes td,.notes th{text-align:right;padding:8px;border-bottom:1px solid #deebf6}.notes td:first-child,.notes th:first-child{text-align:left}.notes .jcScroll{max-width:100%}#notice{margin:12px;color:#8a4a00}.stock summary::-webkit-details-marker{display:none}@media(max-width:780px){.legend{grid-template-columns:repeat(2,1fr)}.legend div:nth-child(3){grid-column:1/-1}.pickrow{grid-template-columns:33px minmax(0,1fr)}.stock summary{grid-template-columns:.7fr 1.25fr 1fr;gap:11px 4px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock summary span:last-child{grid-row:1;grid-column:3;text-align:right}.num{display:none}.notes{padding:0 8px 15px}.stock summary .pill{padding:3px 5px}.switch a{font-size:12px;padding:8px}.jcBody{min-width:730px}.jcColumns h3{font-size:12px}}.jcItem.companyLabel{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.3;padding:9px 4px;overflow-wrap:anywhere}.companyLabel small{font-size:11px;letter-spacing:.55px;color:inherit;opacity:.85}.companyLabel strong{font-size:13px}#evidence h2 .pill{display:inline-block;vertical-align:middle}
-</style></head>
+.wv,.wmetrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.wv button,.wv select,.wscroll input,#wtime{font:inherit;border:1px solid #cadbec;border-radius:9px;padding:8px;background:white;color:#163b68}.wv button[aria-pressed=true],.wv button:last-child:nth-child(3){background:#143f70;color:white}.wlist article{border:1px solid #dae6ef;border-radius:14px;background:white;margin:10px 0;padding:16px}.wlist small{display:block;color:#516784;margin:6px 0}.wlist summary,.wv button,.wstar,.lead summary{cursor:pointer}.wstar{float:right;border:0;background:none;font-size:23px;color:#a06700}.wmetrics{font-size:14px;gap:8px 20px;font-variant-numeric:tabular-nums;margin-bottom:0}.wmetrics strong{background:#e7efff;color:#214c88;border-radius:8px;padding:5px 9px}.wlist p,.lead details p{font-size:14px;line-height:1.6}.wscroll{overflow:auto;margin:16px 0}.wscroll td,.wscroll th{padding:6px;text-align:left}.wscroll input{width:98px}</style></head>
 <body>
 <header><nav aria-label="Main">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect fill="#0d3677" width="36" height="36" rx="10"/><path d="M18 7Q22.5 11 18 15Q13.5 11 18 7Z" fill="white"/><path d="M18 29Q13.5 25 18 21Q22.5 25 18 29Z" fill="white"/><path d="M7 18Q11 13.5 15 18Q11 22.5 7 18Z" fill="white"/><path d="M29 18Q25 22.5 21 18Q25 13.5 29 18Z" fill="white"/><circle cx="18" cy="18" r="3.2" fill="white"/></svg>
@@ -2462,6 +2574,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 <script>
 const $=s=>document.querySelector(s),panel=$('#panel'),tabs=$('.tabs'),q=$('select'),form=$('form'),input=$('input'),toggle=$('nav button');
 const historyRows=${JSON.stringify(history).replaceAll('<','\\u003c')};
+const pvmWeeks=${JSON.stringify(weeks).replaceAll('<','\\u003c')};
 const book=[null,null,null,...historyRows];
 q.length=3;
 historyRows.forEach(r=>q.add(new Option(r.label,r.id)));
@@ -2530,6 +2643,67 @@ function detailHTML(x){
  '<div class="row"><button onclick="openTheme('+x.i+')">Explore sector →</button>'+link(url,'Quarterly results')+(t==='MTARTECH'?link('https://mtar.in/wp-content/uploads/2026/10/MTAR-Presentation-Q2FY27.pdf#page=12','Issuer EBITDA'):'')+'</div></div>';
 }
 const rules='<details class="jcBox"><summary>How eight quarters separate a jump from acceleration</summary><p>Compare four quarters with the same periods a year earlier. The arrows show the previous and latest report stages. Earlier marks are reconstructed from the available window. Profit growth is omitted when the base is zero or negative.</p><p>J1 is a proxy for investment and means non-positive operating profit. J2 flags a recovery or first gain. J3 requires a full window, three consecutive year-on-year gains in both sales and positive operating profit, two successive increases in the profit growth rate and expanding margins in both recent comparisons, latest by at least 0.5 percentage points. The previous stage uses the comparisons available at the time. J4 is repeated growth without that acceleration. J5 flags two slowdowns or stalled sales or profit. These are earnings signals, not proof of investment or maturity.</p><p>Confirmed means a direct product or service. Emerging means an order or qualification. Watch means current exposure is uncertain. Neither the earnings stage nor the evidence label changes the six-point ranking.</p></details>';
+function pvmSignal(d,price,rv){
+ const [fast,slow,g,l]=d.base,chg=price-d.c.at(-2);
+ const avg=(v,n)=>v+2*(price-v)/(n+1);
+ const e10=avg(fast,10),e21=avg(slow,21);
+ const ratio=(a,b)=>a+b?100*a/(a+b):50;
+ const r0=ratio(g,l),rsi=ratio(13*g+Math.max(0,chg),13*l+Math.max(0,-chg));
+ const p=price>=.95*d.h&&price>e10&&e10>e21&&e10>fast&&e21>slow;
+ return {e10,e21,r0,rsi,rv,ret:100*(price/d.c[0]-1),flags:[p,rv>=1.5,rsi>60&&rsi>r0]};
+}
+let wkTab=0,wkIndex=0;
+function weeklyView(i){wkTab=i;input.value='';draw()}
+const wkFmt=(v,s='')=>Number.isFinite(v)?v.toFixed(2)+s:'—';
+const activeWeek=()=>pvmWeeks.filter(w=>w.quarter===current()?.id)[wkIndex]||pvmWeeks.find(w=>w.quarter===current()?.id);
+function weeklyStars(){
+ try{return JSON.parse(localStorage.getItem('dv.week.stars')||'[]')}catch{return []}
+}
+function weeklyStar(t){
+ const a=new Set(weeklyStars());
+ if(a.has(t))a.delete(t);else if(a.size<6)a.add(t);else return alert('Six saved. Remove one star first.');
+ localStorage.setItem('dv.week.stars',JSON.stringify([...a]));draw()
+}
+function drawWeekly(rows){
+ const w=activeWeek();if(!w)return drawSun(rows);
+ const weeks=pvmWeeks.filter(v=>v.quarter===w.quarter);
+ const head='<div class="wv">'+['Thursday · '+w.top.length,'Friday review','Universe · '+w.rows.length,'Quarterly Top 10'].map((s,i)=>'<button aria-pressed="'+(wkTab===i)+'" onclick="weeklyView('+i+')">'+s+'</button>').join('')+'</div>';
+ if(wkTab===3){drawSun(rows);panel.insertAdjacentHTML('afterbegin',head);return}
+ const a=w.rows.slice().sort((a,b)=>(a.rank||99)-(b.rank||99)||a.t.localeCompare(b.t));
+ const stamp=weeks.length===1?w.date:'<select aria-label="Week" onchange="wkIndex=this.selectedIndex;draw()">'+weeks.map(v=>'<option '+(v===w?'selected':'')+'>'+v.date+'</option>').join('')+'</select>';
+ const banner=head+'<div class="lead"><div class="key">'+stamp+' · Thursday close · '+w.version+'</div>';
+ if(wkTab===1){
+ const dt=new Date(Date.parse(w.date)+86400000).toISOString().slice(0,10);
+ panel.innerHTML=banner+'<h2>Friday · '+dt+' · 14:45–15:30 IST</h2><p>Manual review only. Enter a single time-matched snapshot for all qualifiers. Use cumulative weekly volume divided by its average at the same time over ten prior weeks. Add optional wildcards with a daily high more than 5% above Thursday close.</p><label>Snapshot time (IST) <input type="time" id="wtime" min="14:45" max="15:30"></label><div class="wscroll"><table><thead><tr><th>Symbol</th><th>Thu ₹</th><th>13W high</th><th>Price</th><th>Day high</th><th>RVOL ×</th></tr></thead><tbody id="wbody"></tbody></table></div><div class="wv"><select aria-label="Wildcard" id="wwild"><option value="">Choose wildcard</option>'+a.filter(x=>!x.rank&&x.rv).map(x=>'<option>'+x.t+'</option>').join('')+'</select><button onclick="addWild()">Add</button><button onclick="reviewWeek()">Check snapshot</button></div><p id="wresult">Pending · No live feed. Inputs clear when you leave this view.</p></div>';
+ $('#wbody').innerHTML=a.filter(x=>x.rank).map(wRow).join('');
+ panel.oninput=()=>{if($('#wresult'))$('#wresult').textContent='Pending · Recheck snapshot'};return}
+ panel.oninput=null;
+ const f=wkFmt,stars=weeklyStars();
+ const list=a.filter(x=>(wkTab===2||x.rank)&&matches(x.name+' '+x.t+' '+x.theme));
+ panel.innerHTML=banner+'<h2>'+w.top.length+' of '+a.length+' passed all three checks</h2><p>J2 and J3 themes plus reviewed exceptions · '+a.filter(x=>x.rv!=null).length+' full readings · '+a.filter(x=>x.rv==null).length+' partial. Ranked by 13-week return. Open a name for evidence.</p><details><summary>How the screen works</summary><p>Price within 5% of or above the prior 13-week high and above rising weekly EMA10 &gt; rising EMA21. Volume ≥ 1.5× the ten-week average for the first four sessions. Weekly Wilder RSI(14) above 60 and rising vs last week. Thursday is provisional. A dash means unavailable.</p><p>E1 sales growth and E2 additional operating profit compare Apr–Sep 2026 with Apr–Sep 2025. E3 estimates incremental ROIC from the change in after-tax EBIT divided by additional invested capital (equity + debt − liquid investments), only for capital growth ≥ 5%. Evidence does not affect rank.</p></details></div><div class="wlist">'+(list.map(x=>{
+ const partial=x.rv==null;
+ return '<article><button class="wstar" aria-label="Star '+x.t+'" aria-pressed="'+stars.includes(x.t)+'" onclick="weeklyStar(this.dataset.t)" data-t="'+x.t+'">'+(stars.includes(x.t)?'★':'☆')+'</button><details><summary><b>'+(x.rank?'#'+x.rank+' · ':'')+x.name+'</b> · '+x.t+'<small>'+x.theme+' · J'+x.stage+'</small><span class="wmetrics"><strong>'+(partial?'Partial':x.close>x.high?'Above high':x.close>=.95*x.high?'Near high':'Below range')+'</strong><span>₹'+f(x.close)+'</span><span>Vol '+f(x.rv,'×')+'</span><span>RSI '+f(x.rsi)+'</span><span>13W '+f(x.ret,'%')+'</span></span></summary><p>'+['Price','Volume','Momentum'].map((s,i)=>s+' '+(x.flags?.[i]==null?'—':x.flags[i]?'✓':'✕')).join(' · ')+'</p><p>'+(partial?'Incomplete window. Available price evidence only.':'Prior high ₹'+f(x.high)+' · EMA10 ₹'+f(x.e10)+' · EMA21 ₹'+f(x.e21)+' · Previous RSI '+f(x.r0)+' · Largest session '+f(x.peak,'%')+' of volume')+'</p><p>E1 sales '+f(x.e1,'%')+' · E2 operating profit Δ '+f(x.e2,' Cr')+' · E3 incremental ROIC '+f(x.prior,'%')+' → '+f(x.e3,'%')+' (FY25 → FY26)</p></details></article>'
+ }).join('')||'No matches')+'</div>'
+}
+function wRow(x){return '<tr data-id="'+x.t+'"><th>'+x.t+'</th><td>'+x.close+'</td><td>'+x.high+'</td>'+['price','high','RVOL'].map(k=>'<td><input type="number" step="any" aria-label="'+x.t+' '+k+'"></td>').join('')+'</tr>'}
+function addWild(){
+ const t=$('#wwild').value;if(!t)return;
+ $('#wbody').insertAdjacentHTML('beforeend',wRow(activeWeek().rows.find(x=>x.t===t)));
+ $('#wwild').selectedOptions[0].remove();$('#wwild').selectedIndex=0;$('#wresult').textContent='Pending'
+}
+function reviewWeek(){
+ const w=activeWeek(),time=$('#wtime').value,res=$('#wresult'),out=[];
+ if(!time||time<'14:45'||time>'15:30')return res.textContent='Use 14:45–15:30 IST';
+ for(const tr of document.querySelectorAll('#wbody tr')){
+  const x=w.rows.find(x=>x.t===tr.dataset.id);
+  const [p,h,v]=Array.from(tr.querySelectorAll('input'),z=>z.valueAsNumber);
+  if(!(p>0&&h>=p&&v>0))return res.textContent='Pending · Check '+x.t;
+  const s=pvmSignal(w.inputs[x.t],p,v);
+  if(p>x.close&&(x.rank||h>1.05*x.close)&&s.flags.every(Boolean))out.push({t:x.t,ret:s.ret,above:p>x.high});
+ }
+ res.textContent=time+' IST · Review only · '+(out.sort((a,b)=>b.ret-a.ret||a.t.localeCompare(b.t)).slice(0,2).map(x=>x.t+(x.above?' above high':' near high')).join(' · ')||'No confirmations')
+}
+
 function drawSun(rows){
  const b=current();if(!b){panel.innerHTML='<p class="lead">No results saved for this quarter.</p>';return}
  const all=b.all,eligible=all.filter(x=>x.timing),missing=eligible.filter(x=>!x.m),ranked=eligible.filter(x=>x.ok);
@@ -2613,7 +2787,7 @@ function draw(){
 
  $('main h1').textContent=dvPage==='ipo'?'IPO Watchlist':dvPage==='sunrise'?'Sunrise Watchlist':dvPage==='company'?'Company J-curve':curve?'Sector J-curve':'Sector research';
  if(dvPage==='ipo')return drawIPO();
- if(dvPage==='sunrise'&&detail<0)return drawSun(rows);
+ if(dvPage==='sunrise'&&detail<0)return drawWeekly(rows);
  if(dvPage==='company'&&detail<0)return drawCompanies();
  if(curve&&detail<0)return drawCurve(rows);
  tabs.innerHTML=groups.map((g,i)=>'<button aria-pressed="'+(group===i)+'" class="'+(group===i?'active':'')+'" onclick="go('+i+')">'+g+' · '+rows.filter(r=>r.g===i).length+'</button>').join('');
@@ -2634,7 +2808,8 @@ export default {
     if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
     const settings = await env.DB.prepare('SELECT name, tagline FROM site_settings WHERE id = 1').first();
     if (!settings) return new Response('Setup incomplete',{status:503});
-    return new Response(request.method === 'HEAD' ? null : page(settings,await archive(env.DB)),{headers:{
+    const history=await archive(env.DB);const weeks=await weeklyArchive(env.DB,history);
+    return new Response(request.method === 'HEAD' ? null : page(settings,history,weeks),{headers:{
       'Content-Type':'text/html; charset=utf-8',
       'Cache-Control':'no-store',
       'X-Robots-Tag':'noindex, nofollow',
