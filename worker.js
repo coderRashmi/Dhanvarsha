@@ -28,6 +28,7 @@ output:not(:empty){margin-top:10px}
 main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,33px);letter-spacing:-1px;line-height:1.2}h2{font-size:19px;line-height:1.26;letter-spacing:-.4px}p,small{color:#526982;font-size:14px}small{font-size:12px}button,select{font:600 14px system-ui;cursor:pointer;color:#16457b;background:white;border:1px solid #d7e3f0;padding:10px 15px;border-radius:10px}.top,.row,.tabs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top{margin:0 0 19px}.tabs{justify-content:flex-start;margin:18px 0 22px;gap:6px}.tabs button.active{background:#10396c;color:white;border-color:#10396c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(307px,100%),1fr));gap:15px}.card{display:flex;flex-direction:column;align-items:stretch;gap:13px;text-align:left;padding:20px;background:white;border:1px solid #dbe5f0;border-radius:16px;box-shadow:0 3px 10px #193e7005;color:#112b52;min-width:0}button.card:hover{border-color:#3e77c3;box-shadow:0 5px 15px #16487c12}button.card{font-weight:400;line-height:1.5}.pill{background:#e9f2ff;color:#144b91;padding:4px 9px;border-radius:6px;font:bold 11px system-ui;letter-spacing:.4px}.primary{background:linear-gradient(135deg,#102e59,#1556a0);color:white;border:0}.primary p,.primary small,.primary .foot{color:#e2eeff}.primary .pill{background:#ffffff21;color:white}.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #a4bbd644;padding-top:12px;color:#215795;font-size:13px}.key{font-size:11px;letter-spacing:1.1px;font-weight:750;color:#3868a1;text-transform:uppercase}.lead{padding:18px 20px;border-left:4px solid #246aca;background:#e7f1ff;border-radius:0 12px 12px 0;margin:17px 0 21px}.lead p{color:#163e71;margin-top:4px}.card b{font-size:12px;display:block;margin-bottom:3px;color:#1d497a}.card a{color:#225faa}footer{margin:23px 0;color:#53677d;font-size:13px}.back{margin-bottom:18px}select{max-width:100%}@media(max-width:600px){main{padding:20px 14px}.tabs button{padding:8px 11px}.card{padding:17px}} 
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.tabs button{padding:13px 4px;white-space:nowrap}.tabs button:hover:not(.active){border-color:#3763ba;background:#edf4ff}@media(max-width:780px){.tabs{display:flex}.tabs button{flex:auto;padding:10px 12px}}header nav{flex-wrap:nowrap} .card{overflow-wrap:anywhere}
 .jcBox,#evidence{background:white;border:1px solid #dbe5f0;border-radius:16px;padding:18px;margin:15px 0}.jcBox h2,#evidence h2{margin:5px 0}.jcScroll{overflow-x:auto;margin:12px 0}.jcBody{min-width:790px}.jcBody svg{display:block;width:100%}.jcColumns{display:grid;grid-template-columns:repeat(5,1fr)}.jcColumns>div{padding:8px 5px}.jcColumns>div:nth-child(3){background:#e4f7f0;border-radius:0 0 10px 10px}.jcColumns h3{text-align:center;font-size:14px;margin-bottom:8px}.jcItem{display:block;width:100%;font-size:13px;padding:8px 4px;margin:4px 0;background:#f6f9ff;border:1px solid #e2eaf5}.jcItem:hover,.jcItem[aria-pressed=true],#focusToggle[aria-pressed=true]{color:white;background:#007661}.jcShort{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin:14px 0}.jcFacts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}.jcFacts b{display:block;color:#10396c}#evidence{scroll-margin:100px;border-left:4px solid #007661}#evidence a{color:#195ba1;font-size:14px}.jcBox summary{cursor:pointer;font-weight:600}.jcBox p{margin-top:8px}.jcTools{display:flex;gap:8px;flex-wrap:wrap}#jcMode{background:#10396c;color:white}.tabs[hidden]{display:none}@media(max-width:650px){.jcFacts{grid-template-columns:1fr}.jcBox,#evidence{padding:12px}.jcTools{width:100%}.jcTools select{flex:1;min-width:0}}
+.sections,.switch{display:flex;gap:6px;flex-wrap:wrap}.sections{margin-bottom:22px;border-bottom:1px solid #dce6f4;padding-bottom:10px}.sections a{font-size:14px;text-align:center;font-weight:600;text-decoration:none;color:#365781;padding:9px 14px;border-radius:9px}.sections a[aria-current=page],.switch button[aria-pressed=true]{background:#10396c;color:white}.sections a:hover{box-shadow:inset 0 0 0 1px #9bb9dc}.intro{margin:14px 0}.stocklist{border-radius:15px;overflow:hidden;background:white;border:1px solid #dbe5f0}.stock+.stock{border-top:1px solid #e5edf6}.stock summary{display:grid;grid-template-columns:30px 2.4fr 42px 1fr 1fr 1.3fr;align-items:center;gap:10px;cursor:pointer;padding:13px 18px;font-size:14px}.stock summary:hover,.stock[open] summary{background:#edf5ff}.stock small{display:block;font-weight:400}.num{color:#2267ab;font-size:16px}.stat{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.stat:last-child:before{content:'＋ ';color:#137761}.stock[open] .stat:last-child:before{content:'− '}.notes{padding:0 20px 20px}.notes p{margin-bottom:8px}.notes a,.jcBox a{font-size:13px;color:#18528e}.notes .row{margin-top:14px}@media(max-width:760px){.sections{display:grid;grid-template-columns:1fr 1fr}.sections a,.switch button{font-size:13px;padding:9px 6px}.stock summary{grid-template-columns:1fr 1fr 1.3fr;padding:12px;gap:6px;font-size:13px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock .pill{justify-self:end}.num{display:none}.stat{text-align:left}.stock small{font-size:11px}}
 </style></head>
 <body>
 <header><nav aria-label="Main">
@@ -39,7 +40,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 <input type="search" autocomplete="off" aria-label="Search Dhanvarsha" placeholder="Search all themes and companies…">
 <output aria-live="polite"></output>
 </form></header>
-<main><div class="top"><div><div class="key">Sunrise sectors · FY 2026–27</div><h1>Sector research</h1></div><div class="jcTools"><button id="jcMode" onclick="mode(!curve)">J-curve</button><select aria-label="Financial quarter"><option>Q1 · Apr–Jun 2026</option><option>Q2 · Jul–Sep 2026</option><option>Q3 · Oct–Dec 2026</option><option selected>Q4 · Jan–Mar 2027</option></select></div></div><div class="tabs"></div><section id="panel"></section><footer>Research priorities · Priorities reflect the December review. Company inclusion does not establish production volumes, valuation or price strength.</footer></main>
+<main><div class="top"><div><div class="key">Sunrise sectors · FY 2026–27</div><h1>Sector research</h1></div><div class="jcTools"><select aria-label="Financial quarter"><option>Q1 · Apr–Jun 2026</option><option>Q2 · Jul–Sep 2026</option><option>Q3 · Oct–Dec 2026</option><option selected>Q4 · Jan–Mar 2027</option></select></div></div><div class="sections" role="navigation" aria-label="Research pages"><a href="#">Sector cards</a><a href="#jcurve">J-curve</a><a href="#ipo">IPO Watchlist</a><a href="#sunrise">Sunrise Top 10</a></div><div class="tabs"></div><section id="panel"></section><footer>Research priorities · Priorities reflect the December review. Company inclusion does not establish production volumes, valuation or price strength.</footer></main>
 <script>
 // FY27 rows: category index, theme, description, question, companies
 const quarters = [[], [], [], [
@@ -211,12 +212,133 @@ const reviews=[{},{},{},{
   "https://groww.in/investor-relations"
  ]
 }];
-let curve=location.hash==='#jcurve', pick=-1,focusOnly=false;
-function mode(on){
- curve=on;detail=-1;pick=-1;focusOnly=false;input.value='';
- history.replaceState(null,'',location.pathname+location.search+(on?'#jcurve':''));
- draw();window.scrollTo(0,0)
+
+// Quarterly research snapshots. Store evidence, never the computed winners.
+const pipeline=[[],[],[],[
+ ['INOX Air Products','Industrial gases','DRHP filed','SEBI published an addendum to the draft prospectus in December 2026.','Watch for the RHP, issue dates and price band.','SEBI · Addendum','https://www.sebi.gov.in/filings/public-issues/dec-2026/inox-air-products-limited-addendum-to-drhp_106339.html'],
+ ['Chara Technologies','Intelligent Electric Drive Systems','Private watch','Electric motor technology for mobility and industrial applications. No IPO filing verified.','Look for an issuer announcement or a public filing.','Company profile','https://www.chara.co.in/about-us']
+]];
+const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
+const matches=s=>s.toLowerCase().includes(input.value.trim().toLowerCase());
+function drawIPO(){
+ const list=(pipeline[q.selectedIndex]||[]).slice(0,10);
+ const cards=list.filter(r=>matches(r.slice(0,5).join(' '))).map(([name,sector,status,fact,next,label,url])=>
+ '<article class="card"><div class="row"><span class="pill">'+status+'</span><small>'+sector+'</small></div><h2>'+name+'</h2><p>'+fact+'</p><p><b>Next milestone</b>'+next+'</p><div class="foot">'+link(url,label)+'</div></article>').join('');
+ panel.innerHTML='<div class="lead"><div class="key">Future opportunities · '+list.length+' / 10</div><p>'+(list.length?'December 2026 review · Private watch means no public issue has been confirmed.':'No IPO research saved for this quarter.')+'</p></div><div class="grid">'+(cards|| (list.length?'<p>No matches in this watchlist.</p>':''))+'</div>';
 }
+
+// The original research basket is frozen. Never use it as a scoring input.
+const founding=[[],[],[],['AEGISLOG','ASTRAMICRO','AEROFLEX','SEDEMAC','IDEAFORGE','ASMTEC','HARSHA','FLUOROCHEM','NEOGEN','MACPOWER']];
+// For each FY quarter attach the most recent complete comparable results.
+// Screener code, prior Q1 sales & operating profit, prior Q2 pair, current Q1 and Q2 pairs (₹ crore).
+// MTAR uses issuer operating EBITDA and previous Q1 derived from H1 less Q2.
+const snapshots=[null,null,null,{period:'Sep 2026',data:{"SEDEMAC":["SEDEMAC",217,43,286,61,310,59,401,76],
+"SONACOMS":["SONACOMS",854,206,1138,284,1301,293,1536,346],
+"UNOMINDA":["UNOMINDA",4489,543,4814,552,5557,572,6655,733],
+"MINDACORP":["MINDACORP",1386,156,1535,178,1846,212,2189,257],
+"GREAVESCOT":["GREAVESCOT",745,57,815,52,974,56,1176,73],
+"TVSMOTOR":["TVSMOTOR",12210,1803,14051,2110,16296,2343,19474,2721],
+"BAJAJ_AUTO":["BAJAJ-AUTO",13133,2793,15735,2829,21689,4528,25126,4896],
+"M&M":["M&M",45529,8412,46106,8940,58188,10827,57553,10221],
+"AEGISLOG":["AEGISLOG",1719,240,2294,291,2357,714,2213,434],
+"AEGISVOPAK":["AEGISVOPAK",208,155,232,173,234,179,271,212],
+"PETRONET":["PETRONET",11880,1159,11009,1117,5558,1535,7202,1662],
+"LINDEINDIA":["LINDEINDIA",571,197,644,282,694,201,723,232],
+"INOXINDIA":["INOXINDIA",340,76,358,78,371,76,456,89],
+"ASTRAMICRO":["ASTRAMICRO",200,41,215,48,177,33,263,88],
+"DATAPATTNS":["DATAPATTNS",99,32,307,68,116,31,133,31],
+"TONBO":["TONBO",69,15,9,-3,36,-13,183,44],
+"CENTUM":["CENTUM",179,28,277,20,204,24,312,40],
+"PARAS":["PARAS",93,22,106,30,128,32,151,45],
+"IDEAFORGE":["IDEAFORGE",12.78,-19.08,40.76,-11.28,68.59,2.33,91.29,16.96],
+"CYIENT":["CYIENT",1712,228,1781,214,2076,263,2235,309],
+"KAYNES":["KAYNES",673,113,912,147,946,138,953,120],
+"AMBER":["AMBER",3449,250,1647,84,3888,312,2627,98],
+"BCCFUBA":["517246",15.5,2.48,17.01,2.63,25.27,5.9,29.58,5.81],
+"AEROFLEX":["AEROFLEX",84,15,111,26,145,33,207,50],
+"ASMTEC":["526433",123,26,154,30,199,46,268,59],
+"UNIMECH":["UNIMECH",63,20,62,19,108,39,123,49],
+"HAPPYFORGE":["HAPPYFORGE",354,101,377,116,449,141,501,153],
+"CRAFTSMAN":["CRAFTSMAN",1784,265,2002,302,2432,384,2945,392],
+"BHARATFORG":["BHARATFORG",3909,670,4032,724,4640,698,4870,762],
+"PTCIL":["PTCIL",97,9,125,26,192,49,224,56],
+"INVPRECQ":["INVPRECQ",44.09,6.4,44.09,7.33,53.38,11.06,58,12.7],
+"SANSERA":["SANSERA",766,131,825,142,1021,196,1091,210],
+"PACEDIGITK":["PACEDIGITK",367,80,533,94,555,86,808,159],
+"KABRAEXTRU":["KABRAEXTRU",85.97,-2.97,134.6,8.97,124.49,6.2,220.96,17.39],
+"HARSHA":["HARSHA",365,55,378,54,457,67,440,75],
+"NRBBEARING":["NRBBEARING",310,51,325,54,370,64,386,67],
+"ROLEXRINGS":["ROLEXRINGS",292,62,271,55,304,69,389,94],
+"MACPOWER":["MACPOWER",61,8,86,14,95,15,120,20],
+"JYOTICNC":["JYOTICNC",410,100,508,125,508,109,602,131],
+"NEOGEN":["NEOGEN",186.73,31.51,208.66,29.96,250.29,48.23,295.96,45.32],
+"FLUOROCHEM":["FLUOROCHEM",1281,344,1210,364,1588,426,1760,473],
+"INDNIPPON":["INDNIPPON",225,23,273,30,304,32,347,33],
+"MTARTECH":["MTARTECH",156.6,28.4,135.6,17,360.7,85.1,406.8,99.2]}}];
+function measure(raw){
+ if(!raw||raw.length!==9||!raw.slice(1).every(Number.isFinite))return null;
+ const [code,a,b,c,d,e,f,g,h]=raw;
+ if(Math.min(a,c,e,g)<=0)return null;
+ const growth=100*(g/c-1), spread=100*(h/g-d/c),half=f+h,old=b+d;
+ const checks=[g>c,h>0&&h>d,spread>=0.5,half>0&&half>old];
+ return {code,growth,spread,checks,pass:checks.filter(Boolean).length,old,half,d,h};
+}
+function rankUniverse(rows,period,data){
+ const map=new Map();
+ for(const {a,i} of rows){
+  const v=period[a[0]],stage=v?v[0]+1:0;
+  const timing=stage===3?2:stage===2?1:0;
+  for(const [ticker,name,model,role,scope] of a[3]){
+   if(map.has(ticker)&&map.get(ticker).timing>=timing)continue;
+   const m=measure(data[ticker]),ok=!!(timing&&m&&m.checks[1]&&m.pass>=3);
+   map.set(ticker,{ticker,name,theme:a[0],scope:scope||role,i,v,stage,timing,m,ok,score:ok?timing+m.pass:0});
+  }
+ }
+ const all=[...map.values()];
+ const ranked=all.filter(x=>x.ok).sort((a,b)=>b.score-a.score||b.m.pass-a.m.pass||b.m.spread-a.m.spread||b.m.growth-a.m.growth||a.ticker.localeCompare(b.ticker));
+ return {map,all,ranked,top:ranked.slice(0,10)};
+}
+
+const signed=n=>(n>0?'+':'')+n.toFixed(1);
+let curve=location.hash==='#jcurve',pick=-1,focusOnly=false;
+const paths=['','jcurve','ipo','sunrise'];
+let dvPage=paths.includes(location.hash.slice(1))?location.hash.slice(1):'', auto=false;
+function route(target){
+ dvPage=target;curve=target==='jcurve';detail=pick=-1;focusOnly=false;input.value='';
+ draw();window.scrollTo(0,0);
+}
+window.onhashchange=()=>route(paths.includes(location.hash.slice(1))?location.hash.slice(1):'');
+function openTheme(i){group=quarters[q.selectedIndex][i][0];input.value='';view(i)}
+function drawSun(rows){
+ const k=q.selectedIndex,s=snapshots[k];
+ if(!s){panel.innerHTML='<p class="lead">No results snapshot saved for this quarter.</p>';return}
+ const {map,all,ranked,top}=rankUniverse(rows,reviews[k]||{},s.data);
+ const seeds=(founding[k]||[]).map(t=>map.get(t)).filter(Boolean);
+ const automatic=auto||!seeds.length, list=automatic?top:seeds;
+ const eligible=all.filter(x=>x.timing), missing=eligible.filter(x=>!x.m);
+ const reason=x=>!x.timing?'Outside J2–J3':!x.m?'Missing results':!x.ok?'Earnings checks missed':'Screen #'+(ranked.indexOf(x)+1);
+ const entry=(x,i)=>{
+  const {ticker,name,theme,stage,m,v,scope}=x;
+  const url=ticker==='MTARTECH'?'https://mtar.in/wp-content/uploads/2026/10/MTAR-Presentation-Q2FY27.pdf#page=12':m?'https://www.screener.in/company/'+encodeURIComponent(m.code)+'/'+(ticker==='MACPOWER'?'':'consolidated/')+'#quarters':'';
+  return '<details class="stock"><summary><span class="num">'+(automatic?String(i+1).padStart(2,'0'):'☆')+'</span><span><strong>'+name+'</strong><small>'+ticker+' · '+(v?v[1]:theme)+'</small></span><span class="pill">'+(stage?'J'+stage:'Unplaced')+'</span><span class="stat">'+(m?signed(m.growth)+'%':'—')+'<small>Sales YoY</small></span><span class="stat">'+(m?signed(m.spread)+' pp':'—')+'<small>Margin YoY</small></span><span class="stat">'+(automatic?x.score+' / 6':reason(x))+'<small>'+(automatic?'Screen score':'Quarterly test')+'</small></span></summary>'+
+  '<div class="notes"><div class="jcFacts"><p><b>'+theme+'</b>'+scope+'</p><p><b>Sector check</b>'+(v?v[3]:'Awaiting review')+'</p></div>'+
+  (m?'<p><b>'+m.pass+' / 4 earnings checks</b> · Operating profit in ₹ crore, YoY · Sep quarter '+m.d+' → '+m.h+' · Two quarters '+Number(m.old.toFixed(2))+' → '+Number(m.half.toFixed(2))+'</p><p>'+m.checks.map((ok,j)=>(ok?'✓ ':'× ')+['Sales growth','Positive and rising operating profit','Margin gain ≥ 0.5 pp','Positive and rising two-quarter profit'][j]).join(' · ')+'</p>':'')+
+  '<div class="row"><button onclick="openTheme('+x.i+')">Explore sector →</button>'+(url?link(url,'Financials'):'')+(v?link(v[4],'Sector evidence'):'')+'</div></div></details>';
+ };
+ const shown=list.map((x,i)=>matches([x.name,x.theme,x.ticker,x.v?.[1]].join(' '))?entry(x,i):'').join('');
+ panel.innerHTML='<div class="row"><div class="switch">'+(seeds.length?'<button aria-pressed="'+!automatic+'" onclick="auto=false;draw()">Founding 10</button>':'')+'<button aria-pressed="'+automatic+'" onclick="auto=true;draw()">Quarterly Top 10</button></div><small>'+list.length+' / 10 · Results through '+s.period+'</small></div>'+
+ '<p class="intro">'+(automatic?'Ranked across all categories. Company-wide results can reflect other businesses. Verify the contribution of the theme.':'Version 1 · Original research choices, unranked. Open any row to inspect its earnings checks.')+'</p>'+
+ '<div class="stocklist">'+(shown||'<p class="lead">'+(list.length?'No matches.':'No companies qualify this quarter.')+'</p>')+'</div>'+
+ '<details class="jcBox"><summary>Selection rules · '+ranked.length+' qualify from '+eligible.length+' J2–J3 companies</summary><p>'+all.length+' distinct businesses. Only approaching (J2, 1 point) and inflection (J3, 2 points) qualify. Each ticker appears once at its strongest eligible stage.</p><p>One point each for higher sales, positive and rising operating profit, operating margin up at least 0.5 percentage points, and positive and rising two-quarter operating profit. All changes compare with a year earlier. Require the quarterly profit test and at least three checks. Ties favour more checks, then margin improvement, sales growth and ticker. Keep up to ten.</p><p>Rounded Screener figures or issuer results. Sector stages are indicative. This screen does not test valuation, cash flow or the source of earnings growth. Recalculated from saved quarterly inputs, without live data feeds.</p>'+
+ (missing.length?'<p>Missing comparable figures · '+missing.map(x=>x.name).join(', ')+'</p>':'')+'</details>'+
+ (seeds.length?'<details class="jcBox"><summary>Why Macpower CNC in version 1?</summary><p>September 2026 sales grew 40.4% YoY at Macpower versus 18.5% at Jyoti CNC. Macpower’s EPS rose 43.8% while Jyoti’s fell from ₹3.76 to ₹3.19. Macpower reports standalone figures and Jyoti reports consolidated figures. Both remain outside the J2–J3 screen while CNC is scaling.</p><p>'+link('https://macpowercnc.com/wp-content/uploads/2026/10/Q2H1FY27-Conference-Call-dated-27102026-Transcript.pdf#page=3','Macpower')+' · '+link('https://nsearchives.nseindia.com/corporate/JYOTICNC_NSE_03112026120618_Submission_Investor_Presentation.pdf#page=12','Jyoti CNC')+'</p></details>':'');
+}
+
+
+
+
+
+
 function inspectTheme(i){
  pick=i;draw();document.getElementById('evidence').scrollIntoView({block:'nearest'});
 }
@@ -256,18 +378,22 @@ function closeSearch(){input.value='';form.hidden=true;toggle.setAttribute('aria
 toggle.onclick=()=>{if(!form.hidden)return closeSearch();form.hidden=false;toggle.setAttribute('aria-expanded','true');input.focus()};
 document.onkeydown=e=>{if(e.key==='Escape'&&!form.hidden){e.preventDefault();closeSearch()}};
 form.onsubmit=e=>e.preventDefault();input.oninput=()=>{detail=-1;draw()};q.onchange=()=>{pick=-1;focusOnly=false;go(group)};
-$('.brand').onclick=e=>{e.preventDefault();group=0;mode(false)};
+$('.brand').onclick=e=>{group=0;route('')};
 function draw(){
  const rows=quarters[q.selectedIndex].map(([g,...a],i)=>({a,i,g}));
- tabs.hidden=curve;
- $('#jcMode').textContent=curve?'Sector cards':'J-curve';
- $('main h1').textContent=curve?'Sector J-curve':'Sector research';
+ document.querySelectorAll('.sections a').forEach((a,i)=>a.setAttribute('aria-current',paths[i]===dvPage?'page':'false'));
+ const watch=dvPage==='ipo'||dvPage==='sunrise';
+ tabs.hidden=curve||watch;
+
+ $('main h1').textContent=dvPage==='ipo'?'IPO Watchlist':dvPage==='sunrise'?'Sunrise Watchlist':curve?'Sector J-curve':'Sector research';
+ if(dvPage==='ipo')return drawIPO();
+ if(dvPage==='sunrise'&&detail<0)return drawSun(rows);
  if(curve&&detail<0)return drawCurve(rows);
  tabs.innerHTML=groups.map((g,i)=>'<button aria-pressed="'+(group===i)+'" class="'+(group===i?'active':'')+'" onclick="go('+i+')">'+g+' · '+rows.filter(r=>r.g===i).length+'</button>').join('');
  const term=input.value.trim().toLowerCase();
  if(detail>=0){
  const [name,desc,question,companies]=rows[detail].a;
- panel.innerHTML='<button class="back" onclick="view(-1)">← Back to '+(curve?'J-curve':'themes')+'</button><div class="key">'+groups[rows[detail].g]+' · '+companies.length+' companies'+(detail<2?' · Priority 0'+(detail+1):'')+'</div><h1>'+name+'</h1><div class="lead"><span class="key">Research question</span><p>'+question+'</p></div><div class="grid">'+companies.map(([ticker,n,model,scope,role,ref])=>'<article class="card"><div class="row"><span class="pill">'+ticker+'</span><small>'+model+'</small></div><h2>'+n+'</h2><p><b>Business model</b>'+(role?scope:model)+'</p><p><b>'+(role?'How it participates':'Exposure to verify')+'</b>'+(role||scope)+'</p>'+(ref?'<div class="foot"><a href="'+sources[ref]+'" target="_blank" rel="noopener noreferrer">Company disclosure ↗</a></div>':'')+'</article>').join('')+'</div>';return}
+ panel.innerHTML='<button class="back" onclick="view(-1)">← Back to '+(dvPage==='sunrise'?'watchlist':curve?'J-curve':'themes')+'</button><div class="key">'+groups[rows[detail].g]+' · '+companies.length+' companies'+(detail<2?' · Priority 0'+(detail+1):'')+'</div><h1>'+name+'</h1><div class="lead"><span class="key">Research question</span><p>'+question+'</p></div><div class="grid">'+companies.map(([ticker,n,model,scope,role,ref])=>'<article class="card"><div class="row"><span class="pill">'+ticker+'</span><small>'+model+'</small></div><h2>'+n+'</h2><p><b>Business model</b>'+(role?scope:model)+'</p><p><b>'+(role?'How it participates':'Exposure to verify')+'</b>'+(role||scope)+'</p>'+(ref?'<div class="foot"><a href="'+sources[ref]+'" target="_blank" rel="noopener noreferrer">Company disclosure ↗</a></div>':'')+'</article>').join('')+'</div>';return}
  const list=rows.filter(r=>term?r.a.flat(3).join(" ").toLowerCase().includes(term):r.g===group);
  const count=new Set(list.flatMap(r=>r.a[3].map(c=>c[0]))).size;
  panel.innerHTML='<div class="top"><p>'+(term?'Across categories':groups[group])+' · '+list.length+' themes · '+count+' distinct companies</p><small>'+(q.selectedIndex===3?'Researched Oct–Dec 2026':'')+'</small></div>'+(list.length?'<div class="grid">'+list.map(({a:[name,desc,question,c],i,g})=>'<button class="card '+(i===0?'primary':'')+'" onclick="view('+i+')"><div class="row"><span class="pill">'+(i<2?'PRIORITY 0'+(i+1):groups[g].toUpperCase())+'</span><small>'+c.length+' companies</small></div><h2>'+name+'</h2><p>'+desc+'</p><div class="foot"><span>Explore companies</span><span>→</span></div></button>').join('')+'</div>':'<div class="lead">'+(term?'No matching themes.':'No research added for this selection yet.')+'</div>');
