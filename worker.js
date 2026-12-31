@@ -2545,6 +2545,7 @@ header{background:white;border-bottom:1px solid #dce6f4;position:sticky;top:0}
 nav,form{max-width:1120px;margin:auto;padding:16px 24px}
 nav{display:flex;align-items:center;gap:12px}
 .brand{font:700 26px Georgia,serif;letter-spacing:-.8px;color:#102f60;text-decoration:none}
+.philosophy{display:block;margin-top:3px;font:italic 400 clamp(13px,1.3vw,16px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#315887;text-wrap:balance}
 .tagline{font:400 13px Georgia,serif;letter-spacing:0;color:#4b6381}
 nav button{margin-left:auto;cursor:pointer;padding:7px;border-radius:50%;width:40px;height:40px;flex:none;display:grid;place-items:center;background:none;border:1px solid #ccd9ed;color:#3a5a8a}
 nav button:hover,button[aria-expanded=true]{background:#e5eeff;border-color:#3763ba;color:#1250a6}
@@ -2563,7 +2564,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 <body>
 <header><nav aria-label="Main">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect fill="#0d3677" width="36" height="36" rx="10"/><path d="M18 7Q22.5 11 18 15Q13.5 11 18 7Z" fill="white"/><path d="M18 29Q13.5 25 18 21Q22.5 25 18 29Z" fill="white"/><path d="M7 18Q11 13.5 15 18Q11 22.5 7 18Z" fill="white"/><path d="M29 18Q25 22.5 21 18Q25 13.5 29 18Z" fill="white"/><circle cx="18" cy="18" r="3.2" fill="white"/></svg>
-<a class="brand" href="#">${name}<span class="tagline"> — ${tagline}</span></a>
+<a class="brand" href="#">${name}<span class="tagline"> — ${tagline}</span><span class="philosophy">Today’s satellite, tomorrow’s core.</span></a>
 <button type="button" aria-label="Search" aria-expanded="false" aria-controls="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
 </nav>
 <form id="search" role="search" hidden>
