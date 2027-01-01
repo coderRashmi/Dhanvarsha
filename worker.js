@@ -3193,6 +3193,2724 @@ function withIT(b){
   reviews:{...b.reviews,...reviews},history:{...b.history,...it.history},
   earnings:{...b.earnings,...it.earnings},codes:{...b.codes,...codes},proof:{...b.proof,...proof}};
 }
+
+// Healthcare research snapshot, independent of archived Top 10 and weekly positions.
+const healthcare=[
+ {
+  "meta": [
+   "US generics · Complex launches",
+   "US generics",
+   "4",
+   "Senores commercialised three additional strengths in Q2 FY27. Check exclusivity and the number of competing launches.",
+   "ANDA filings tie each ingredient to a qualified source. A supply change can delay launches.",
+   "Verify new launch gross profit after US price erosion.",
+   "GAGGGG",
+   "43232",
+   "Regulatory files protect entry, but concentrated buyers can switch generic suppliers."
+  ],
+  "pulse": [
+   30,
+   31,
+   25
+  ],
+  "score": 29.3,
+  "up": 7,
+  "n": 14,
+  "hits": 1,
+  "doc": "https://ambit.co/public/Senores%20Pharmaceuticals%20Limited%20-%20Draft%20Red%20Herring%20Prospectus.pdf#page=21",
+  "src": "https://senorespharma.com/wp-content/uploads/2026/10/Investor-Presentation-for-Q2-and-H1FY27.pdf#page=5",
+  "co": [
+   {
+    "t": "SENORES",
+    "name": "Senores Pharmaceuticals",
+    "role": "US regulated formulations",
+    "h": [
+     [
+      103,
+      26
+     ],
+     [
+      114,
+      19
+     ],
+     [
+      138,
+      34
+     ],
+     [
+      162,
+      50
+     ],
+     [
+      171,
+      50
+     ],
+     [
+      175,
+      47
+     ],
+     [
+      180,
+      54
+     ],
+     [
+      192,
+      58
+     ]
+    ],
+    "url": "https://www.screener.in/company/SENORES/consolidated/",
+    "rank": 1
+   },
+   {
+    "t": "APLLTD",
+    "name": "Alembic Pharmaceuticals",
+    "role": "US generic launches",
+    "h": [
+     [
+      1693,
+      260
+     ],
+     [
+      1770,
+      271
+     ],
+     [
+      1711,
+      281
+     ],
+     [
+      1910,
+      316
+     ],
+     [
+      1876,
+      292
+     ],
+     [
+      1848,
+      228
+     ],
+     [
+      2150,
+      332
+     ],
+     [
+      2603,
+      562
+     ]
+    ],
+    "url": "https://www.screener.in/company/APLLTD/consolidated/",
+    "rank": 7
+   },
+   {
+    "t": "SUNPHARMA",
+    "name": "Sun Pharmaceutical Industries",
+    "role": "Specialty and generic portfolio",
+    "h": [
+     [
+      13675,
+      4009
+     ],
+     [
+      12959,
+      3716
+     ],
+     [
+      13851,
+      4302
+     ],
+     [
+      14478,
+      4527
+     ],
+     [
+      15521,
+      4948
+     ],
+     [
+      14612,
+      3954
+     ],
+     [
+      15300,
+      4418
+     ],
+     [
+      16199,
+      4744
+     ]
+    ],
+    "url": "https://www.screener.in/company/SUNPHARMA/consolidated/",
+    "rank": 10
+   },
+   {
+    "t": "RUBICON",
+    "name": "Rubicon Research",
+    "role": "Formulation development",
+    "h": [
+     [
+      313,
+      70
+     ],
+     [
+      358,
+      72
+     ],
+     [
+      352,
+      79
+     ],
+     [
+      412,
+      94
+     ],
+     [
+      476,
+      108
+     ],
+     [
+      514,
+      119
+     ],
+     [
+      534,
+      129
+     ],
+     [
+      576,
+      144
+     ]
+    ],
+    "url": "https://www.screener.in/company/RUBICON/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "AUROPHARMA",
+    1913.2,
+    -0.49,
+    -0.79,
+    0.61,
+    759136,
+    1247104
+   ],
+   [
+    "ZYDUSLIFE",
+    1303,
+    0.54,
+    -0.55,
+    0.66,
+    804888,
+    1227251
+   ],
+   [
+    "DRREDDY",
+    1313.8,
+    -0.08,
+    -1.18,
+    0.36,
+    1038240,
+    2847107
+   ],
+   [
+    "GLENMARK",
+    3374.7,
+    0.4,
+    2.49,
+    0.38,
+    413153,
+    1083285
+   ],
+   [
+    "LUPIN",
+    2111.2,
+    -0.14,
+    -0.55,
+    0.57,
+    515892,
+    911486
+   ],
+   [
+    "SUNPHARMA",
+    2139,
+    0.14,
+    0.4,
+    0.5,
+    1401605,
+    2822240
+   ],
+   [
+    "CAPLIPOINT",
+    1994.2,
+    -0.82,
+    1.54,
+    0.31,
+    25646,
+    82524
+   ],
+   [
+    "NATCOPHARM",
+    881,
+    1.02,
+    2.06,
+    0.42,
+    380898,
+    906674
+   ],
+   [
+    "MARKSANS",
+    273,
+    0.37,
+    -3.41,
+    0.58,
+    478627,
+    823234
+   ],
+   [
+    "APLLTD",
+    1182.3,
+    3.48,
+    0.54,
+    0.7,
+    387873,
+    558006
+   ],
+   [
+    "SENORES",
+    1260,
+    7.64,
+    10.87,
+    3.31,
+    453133,
+    136842
+   ],
+   [
+    "RUBICON",
+    2146,
+    0.82,
+    2.25,
+    0.42,
+    102271,
+    245853
+   ],
+   [
+    "UNICHEMLAB",
+    495,
+    0.79,
+    -3.97,
+    0.02,
+    31556,
+    1524770
+   ],
+   [
+    "WOCKPHARMA",
+    2222,
+    -0.98,
+    -2.75,
+    0.35,
+    396606,
+    1146097
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Pharma CDMO · Custom synthesis",
+   "Pharma CDMO",
+   "3",
+   "Custom synthesis contributed 62% of Divi’s standalone H1 FY27 sales. Q2 capitalisation reached ₹772 crore.",
+   "Sai Life Sciences describes the continued importance of small molecules. Production demand depends on each client’s clinical progress.",
+   "Watch qualification-to-production conversion and returns on new plants.",
+   "GAGGGG",
+   "44243",
+   "Process transfers and validation slow switching. Sponsors retain bargaining power."
+  ],
+  "pulse": [
+   19,
+   26,
+   22
+  ],
+  "score": 21.7,
+  "up": 6,
+  "n": 14,
+  "hits": 1,
+  "doc": "https://www.bseindia.com/corporates/download/320163/Sai%20Life%20Sciences%20Ltd%20-%20DRHP%20dated%2029.07.24_20240730131216.pdf#page=21",
+  "src": "https://www.divislabs.com/wp-content/uploads/2026/11/Transcript-of-Q2FY27-Earnings-Conference-Call-held-on-07.11.2026.pdf#page=6",
+  "co": [
+   {
+    "t": "PPLPHARMA",
+    "name": "Piramal Pharma",
+    "role": "Contract development and manufacturing",
+    "h": [
+     [
+      2204.22,
+      337.74
+     ],
+     [
+      2754.07,
+      560.99
+     ],
+     [
+      1933.71,
+      106.7
+     ],
+     [
+      2043.72,
+      158.69
+     ],
+     [
+      2139.87,
+      195.73
+     ],
+     [
+      2751.77,
+      460.51
+     ],
+     [
+      2269.92,
+      195.2
+     ],
+     [
+      2617.06,
+      348.74
+     ]
+    ],
+    "url": "https://www.screener.in/company/PPLPHARMA/consolidated/",
+    "rank": 5
+   },
+   {
+    "t": "CONCORDBIO",
+    "name": "Concord Biotech",
+    "role": "Fermentation and CDMO",
+    "h": [
+     [
+      244,
+      98
+     ],
+     [
+      430,
+      189
+     ],
+     [
+      204,
+      61
+     ],
+     [
+      247,
+      88
+     ],
+     [
+      278,
+      98
+     ],
+     [
+      326,
+      118
+     ],
+     [
+      257,
+      82
+     ],
+     [
+      309,
+      104
+     ]
+    ],
+    "url": "https://www.screener.in/company/CONCORDBIO/consolidated/",
+    "rank": 6
+   },
+   {
+    "t": "DIVISLAB",
+    "name": "Divi's Laboratories",
+    "role": "Custom synthesis",
+    "h": [
+     [
+      2319,
+      743
+     ],
+     [
+      2585,
+      886
+     ],
+     [
+      2410,
+      729
+     ],
+     [
+      2715,
+      888
+     ],
+     [
+      2604,
+      890
+     ],
+     [
+      2831,
+      934
+     ],
+     [
+      3080,
+      1255
+     ],
+     [
+      3676,
+      1566
+     ]
+    ],
+    "url": "https://www.screener.in/company/DIVISLAB/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "SAILIFE",
+    "name": "Sai Life Sciences",
+    "role": "Discovery to commercial manufacturing",
+    "h": [
+     [
+      440,
+      120
+     ],
+     [
+      580,
+      158
+     ],
+     [
+      496,
+      121
+     ],
+     [
+      537,
+      146
+     ],
+     [
+      556,
+      188
+     ],
+     [
+      602,
+      177
+     ],
+     [
+      554,
+      148
+     ],
+     [
+      659,
+      186
+     ]
+    ],
+    "url": "https://www.screener.in/company/SAILIFE/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "DIVISLAB",
+    13097,
+    0.13,
+    1.3,
+    0.38,
+    229572,
+    606379
+   ],
+   [
+    "NEULANDLAB",
+    23350,
+    1.3,
+    -1.37,
+    0.32,
+    13504,
+    42524
+   ],
+   [
+    "SAILIFE",
+    2120,
+    -3.03,
+    -5.8,
+    0.54,
+    502133,
+    921890
+   ],
+   [
+    "ANTHEM",
+    1038.4,
+    -2.36,
+    -2.79,
+    0.46,
+    532787,
+    1154111
+   ],
+   [
+    "BLUEJET",
+    492.8,
+    2.92,
+    2.02,
+    0.34,
+    164632,
+    485958
+   ],
+   [
+    "GLAND",
+    3369.2,
+    -0.23,
+    0.21,
+    0.57,
+    180214,
+    314461
+   ],
+   [
+    "CONCORDBIO",
+    571,
+    4.48,
+    1.44,
+    0.92,
+    310358,
+    336471
+   ],
+   [
+    "PPLPHARMA",
+    275.55,
+    1.9,
+    1.6,
+    1.24,
+    4918306,
+    3962356
+   ],
+   [
+    "ONESOURCE",
+    1386,
+    0.57,
+    4.58,
+    0.21,
+    80721,
+    381239
+   ],
+   [
+    "AKUMS",
+    888.55,
+    -2.02,
+    -7.52,
+    0.24,
+    110262,
+    462755
+   ],
+   [
+    "HIKAL",
+    233.5,
+    3.4,
+    -0.91,
+    0.07,
+    175252,
+    2485577
+   ],
+   [
+    "WINDLAS",
+    900.3,
+    0.26,
+    -2.6,
+    0.29,
+    9859,
+    33603
+   ],
+   [
+    "AARTIPHARM",
+    1176.9,
+    0.7,
+    -3.18,
+    0.53,
+    279922,
+    526943
+   ],
+   [
+    "COHANCE",
+    590.05,
+    -1.29,
+    -1.85,
+    0.11,
+    285789,
+    2623940
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Hospitals · Specialty capacity",
+   "Hospitals",
+   "4",
+   "KIMS operational beds rose from 4,560 to 5,605 YoY in Q2 FY27. New beds need patients and specialist teams.",
+   "KIMS flagged hospital occupancy certificates in an earlier filing. Verify current permits for each expansion.",
+   "Track occupied beds, payer mix and profit per mature bed.",
+   "GAAAGG",
+   "42343",
+   "Site permits and referral networks take time. Scarce clinicians and insurers influence pricing."
+  ],
+  "pulse": [
+   20,
+   19,
+   15
+  ],
+  "score": 18.7,
+  "up": 6,
+  "n": 12,
+  "hits": 0,
+  "doc": "https://www.axiscapital.co.in/contents/20180404173933_krishna_institute_of_medical_sciences_limited__drhp.pdf#page=19",
+  "src": "https://nsearchives.nseindia.in/corporate/KIMS_04112026200444_Investorpresentationfinal.pdf#page=20",
+  "co": [
+   {
+    "t": "APOLLOHOSP",
+    "name": "Apollo Hospitals Enterprise",
+    "role": "Integrated hospital network",
+    "h": [
+     [
+      5527,
+      762
+     ],
+     [
+      5592,
+      770
+     ],
+     [
+      5842,
+      852
+     ],
+     [
+      6189,
+      924
+     ],
+     [
+      6477,
+      965
+     ],
+     [
+      6606,
+      1011
+     ],
+     [
+      6932,
+      1077
+     ],
+     [
+      7615,
+      1191
+     ]
+    ],
+    "url": "https://www.screener.in/company/APOLLOHOSP/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "FORTIS",
+    "name": "Fortis Healthcare",
+    "role": "Multi-specialty hospitals",
+    "h": [
+     [
+      1928,
+      375
+     ],
+     [
+      2007,
+      435
+     ],
+     [
+      2167,
+      491
+     ],
+     [
+      2331,
+      556
+     ],
+     [
+      2265,
+      506
+     ],
+     [
+      2365,
+      532
+     ],
+     [
+      2545,
+      537
+     ],
+     [
+      2735,
+      623
+     ]
+    ],
+    "url": "https://www.screener.in/company/FORTIS/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "KIMS",
+    "name": "Krishna Institute of Medical Sciences",
+    "role": "Regional hospital expansion",
+    "h": [
+     [
+      772,
+      187
+     ],
+     [
+      797,
+      198
+     ],
+     [
+      872,
+      193
+     ],
+     [
+      961,
+      204
+     ],
+     [
+      998,
+      199
+     ],
+     [
+      1075,
+      206
+     ],
+     [
+      1180,
+      223
+     ],
+     [
+      1344,
+      260
+     ]
+    ],
+    "url": "https://www.screener.in/company/KIMS/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "MAXHEALTH",
+    "name": "Max Healthcare Institute",
+    "role": "Hospital network",
+    "h": [
+     [
+      697,
+      236
+     ],
+     [
+      659,
+      175
+     ],
+     [
+      694,
+      188
+     ],
+     [
+      737,
+      214
+     ],
+     [
+      711,
+      204
+     ],
+     [
+      733,
+      215
+     ],
+     [
+      783,
+      182
+     ],
+     [
+      842,
+      230
+     ]
+    ],
+    "url": "https://www.screener.in/company/MAXHEALTH/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "APOLLOHOSP",
+    9628.5,
+    0.11,
+    1.81,
+    0.24,
+    67891,
+    287688
+   ],
+   [
+    "FORTIS",
+    913.2,
+    0.32,
+    0.62,
+    0.18,
+    362829,
+    2023918
+   ],
+   [
+    "MAXHEALTH",
+    1100,
+    -1.42,
+    0.44,
+    0.23,
+    412218,
+    1800572
+   ],
+   [
+    "MEDANTA",
+    1585,
+    -0.96,
+    1.36,
+    0.4,
+    160001,
+    396165
+   ],
+   [
+    "KIMS",
+    780,
+    -1.53,
+    4.5,
+    0.95,
+    323738,
+    339531
+   ],
+   [
+    "NH",
+    1965,
+    -1.93,
+    -0.11,
+    0.45,
+    152669,
+    336629
+   ],
+   [
+    "YATHARTH",
+    1065,
+    0.24,
+    -1.12,
+    0.38,
+    74087,
+    196877
+   ],
+   [
+    "ASTERDM",
+    844.9,
+    -1.49,
+    -3.45,
+    0.16,
+    236105,
+    1465966
+   ],
+   [
+    "HCG",
+    620.1,
+    -1.32,
+    -5.55,
+    0.68,
+    74683,
+    109723
+   ],
+   [
+    "JLHL",
+    311,
+    -1.11,
+    -0.02,
+    0.3,
+    51230,
+    169250
+   ],
+   [
+    "AGARWALEYE",
+    588.4,
+    0.9,
+    1.43,
+    0.19,
+    48654,
+    256062
+   ],
+   [
+    "ARTEMISMED",
+    327.05,
+    2.08,
+    -1.85,
+    0.62,
+    82107,
+    133023
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Pharma APIs · Qualified supply",
+   "Pharma API",
+   "2",
+   "Solara’s Q2 EBITDA margin rose from about 11.2% to 18.4% YoY. Narrowing ibuprofen losses contributed. This could be recovery.",
+   "Anlon illustrates the distinction between intermediates and finished APIs. Check each plant’s qualified products.",
+   "Require sustained volume growth and gross profit per kg across suppliers.",
+   "GAAGAG",
+   "33232",
+   "Qualification protects individual molecules. Alternate sources and input swings erode pricing."
+  ],
+  "pulse": [
+   12,
+   22,
+   20
+  ],
+  "score": 16.6,
+  "up": 5,
+  "n": 15,
+  "hits": 1,
+  "doc": "https://www.bseindia.com/corporates/download/390147/IPO%20Prior/DRHP_20250419224452.pdf#page=189",
+  "src": "https://www.solara.co.in/uploads/2026/10/Press_Release_SE.pdf?v=1792140220#page=9",
+  "co": [
+   {
+    "t": "SOLARA",
+    "name": "Solara Active Pharma Sciences",
+    "role": "API manufacturing",
+    "h": [
+     [
+      300,
+      58
+     ],
+     [
+      273,
+      45
+     ],
+     [
+      319,
+      57
+     ],
+     [
+      314,
+      35
+     ],
+     [
+      349,
+      37
+     ],
+     [
+      387,
+      58
+     ],
+     [
+      382,
+      62
+     ],
+     [
+      417,
+      77
+     ]
+    ],
+    "url": "https://www.screener.in/company/SOLARA/consolidated/",
+    "rank": 3
+   },
+   {
+    "t": "LAURUSLABS",
+    "name": "Laurus Labs",
+    "role": "APIs and contract manufacturing",
+    "h": [
+     [
+      1415,
+      285
+     ],
+     [
+      1720,
+      421
+     ],
+     [
+      1570,
+      382
+     ],
+     [
+      1653,
+      403
+     ],
+     [
+      1778,
+      480
+     ],
+     [
+      1812,
+      512
+     ],
+     [
+      2026,
+      638
+     ],
+     [
+      2206,
+      750
+     ]
+    ],
+    "url": "https://www.screener.in/company/LAURUSLABS/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "BAJAJHCARE",
+    "name": "Bajaj HealthCare",
+    "role": "APIs and intermediates",
+    "h": [
+     [
+      123,
+      22
+     ],
+     [
+      154,
+      12
+     ],
+     [
+      149,
+      25
+     ],
+     [
+      148,
+      27
+     ],
+     [
+      161,
+      31
+     ],
+     [
+      153,
+      23
+     ],
+     [
+      166,
+      29
+     ],
+     [
+      176,
+      31
+     ]
+    ],
+    "url": "https://www.screener.in/company/BAJAJHCARE/",
+    "rank": 0
+   },
+   {
+    "t": "ALIVUS",
+    "name": "Alivus Life Sciences",
+    "role": "Merchant APIs",
+    "h": [
+     [
+      642,
+      190
+     ],
+     [
+      650,
+      198
+     ],
+     [
+      602,
+      172
+     ],
+     [
+      588,
+      179
+     ],
+     [
+      673,
+      231
+     ],
+     [
+      689,
+      215
+     ],
+     [
+      640,
+      212
+     ],
+     [
+      682,
+      265
+     ]
+    ],
+    "url": "https://www.screener.in/company/ALIVUS/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "LAURUSLABS",
+    2701.9,
+    0.55,
+    -7.34,
+    0.44,
+    1130059,
+    2544486
+   ],
+   [
+    "GRANULES",
+    820,
+    1,
+    -2.91,
+    0.52,
+    558399,
+    1068224
+   ],
+   [
+    "SUPRIYA",
+    641,
+    0.09,
+    -2.75,
+    0.56,
+    156521,
+    279625
+   ],
+   [
+    "AARTIDRUGS",
+    525.9,
+    3.66,
+    -2.52,
+    0.38,
+    195538,
+    517264
+   ],
+   [
+    "SHILPAMED",
+    937,
+    -0.34,
+    -1.91,
+    0.24,
+    178152,
+    735708
+   ],
+   [
+    "IOLCP",
+    153.9,
+    2,
+    -0.74,
+    0.6,
+    808594,
+    1358023
+   ],
+   [
+    "SOLARA",
+    796,
+    7.98,
+    4.61,
+    2.02,
+    763527,
+    378023
+   ],
+   [
+    "SMSPHARMA",
+    455.7,
+    -0.88,
+    -9.89,
+    0.47,
+    114483,
+    243421
+   ],
+   [
+    "BAJAJHCARE",
+    512,
+    4.65,
+    8.86,
+    0.47,
+    1842331,
+    3954558
+   ],
+   [
+    "ORCHPHARMA",
+    1000.1,
+    -1.34,
+    -7.62,
+    0.23,
+    37816,
+    166107
+   ],
+   [
+    "ALIVUS",
+    1552,
+    -0.83,
+    3.47,
+    0.38,
+    75233,
+    196462
+   ],
+   [
+    "JUBLPHARMA",
+    1162,
+    0.89,
+    -0.97,
+    0.22,
+    65213,
+    290221
+   ],
+   [
+    "AAREYDRUGS",
+    119,
+    2.95,
+    5.34,
+    0.62,
+    136977,
+    219896
+   ],
+   [
+    "AHCL",
+    27.1,
+    2.69,
+    1.76,
+    0.91,
+    2415674,
+    2662018
+   ],
+   [
+    "KOPRAN",
+    259,
+    2.01,
+    -6.85,
+    0.35,
+    248847,
+    707062
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Domestic formulations · Distribution",
+   "Domestic formulations",
+   "4",
+   "Zota’s Davaindia network grew from 2,825 to 2,840 stores during Q2. Sales grew but operating profit fell YoY.",
+   "Mankind describes chronic disease demand. Repeat prescriptions and store productivity must be checked separately.",
+   "Monitor same-store sales, chronic mix and operating profit per outlet.",
+   "GGAGGA",
+   "33332",
+   "Distribution and physician relationships take time to build. Alternative brands limit pricing."
+  ],
+  "pulse": [
+   14,
+   14,
+   17
+  ],
+  "score": 14.6,
+  "up": 12,
+  "n": 24,
+  "hits": 2,
+  "doc": "https://www.axiscapital.co.in/contents/Mankind-Pharma-Limited-DRHP-1741168619.pdf#page=191",
+  "src": "https://nsearchives.nseindia.com/corporate/ZOTA_01102026183751_StoreUpdate01072026.pdf#page=1",
+  "co": [
+   {
+    "t": "ZOTA",
+    "name": "Zota Health Care",
+    "role": "Generic pharmacy network",
+    "h": [
+     [
+      72,
+      -6
+     ],
+     [
+      97,
+      2
+     ],
+     [
+      104,
+      4
+     ],
+     [
+      129,
+      6
+     ],
+     [
+      143,
+      0
+     ],
+     [
+      163,
+      9
+     ],
+     [
+      174,
+      -12
+     ],
+     [
+      199,
+      3
+     ]
+    ],
+    "url": "https://www.screener.in/company/ZOTA/consolidated/",
+    "rank": 2
+   },
+   {
+    "t": "SYNCOMF",
+    "name": "Syncom Formulations (India)",
+    "role": "Generic formulations",
+    "h": [
+     [
+      128,
+      15
+     ],
+     [
+      149,
+      18
+     ],
+     [
+      117,
+      16
+     ],
+     [
+      122,
+      18
+     ],
+     [
+      115,
+      21
+     ],
+     [
+      135,
+      22
+     ],
+     [
+      126,
+      26
+     ],
+     [
+      142,
+      32
+     ]
+    ],
+    "url": "https://www.screener.in/company/SYNCOMF/consolidated/",
+    "rank": 4
+   },
+   {
+    "t": "MANKIND",
+    "name": "Mankind Pharma",
+    "role": "Branded domestic medicines",
+    "h": [
+     [
+      3199,
+      816
+     ],
+     [
+      3079,
+      683
+     ],
+     [
+      3570,
+      847
+     ],
+     [
+      3697,
+      921
+     ],
+     [
+      3567,
+      919
+     ],
+     [
+      3443,
+      930
+     ],
+     [
+      4031,
+      1056
+     ],
+     [
+      4338,
+      1171
+     ]
+    ],
+    "url": "https://www.screener.in/company/MANKIND/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "TORNTPHARM",
+    "name": "Torrent Pharmaceuticals",
+    "role": "Chronic therapies",
+    "h": [
+     [
+      2809,
+      914
+     ],
+     [
+      2959,
+      964
+     ],
+     [
+      3178,
+      1032
+     ],
+     [
+      3302,
+      1083
+     ],
+     [
+      3303,
+      1088
+     ],
+     [
+      4197,
+      1356
+     ],
+     [
+      4921,
+      1664
+     ],
+     [
+      4979,
+      1666
+     ]
+    ],
+    "url": "https://www.screener.in/company/TORNTPHARM/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "AJANTPHARM",
+    3260,
+    -1.94,
+    -1.59,
+    0.61,
+    54575,
+    89341
+   ],
+   [
+    "MANKIND",
+    2835,
+    -0.4,
+    0.89,
+    0.41,
+    150662,
+    371610
+   ],
+   [
+    "ALKEM",
+    5275,
+    -0.56,
+    -0.01,
+    0.27,
+    29939,
+    111703
+   ],
+   [
+    "TORNTPHARM",
+    5130,
+    -1.06,
+    0.29,
+    0.73,
+    214699,
+    295227
+   ],
+   [
+    "CIPLA",
+    1482.1,
+    -1.74,
+    -3.55,
+    0.41,
+    794805,
+    1936151
+   ],
+   [
+    "IPCALAB",
+    1800.6,
+    -0.65,
+    0.46,
+    0.17,
+    47155,
+    277196
+   ],
+   [
+    "RPGLIFE",
+    2439,
+    -2.51,
+    -2.63,
+    0.68,
+    2631,
+    3875
+   ],
+   [
+    "EMCURE",
+    2221.5,
+    0.89,
+    -0.64,
+    0.27,
+    58775,
+    215911
+   ],
+   [
+    "FDC",
+    347.7,
+    -0.49,
+    -0.76,
+    0.24,
+    25732,
+    105985
+   ],
+   [
+    "ZOTA",
+    1452.7,
+    3.47,
+    5.28,
+    2.82,
+    132397,
+    46991
+   ],
+   [
+    "MOREPENLAB",
+    73.25,
+    4.99,
+    -5.37,
+    0.83,
+    1643246,
+    1985654
+   ],
+   [
+    "STAR",
+    991,
+    -0.12,
+    2.91,
+    0.36,
+    93290,
+    257878
+   ],
+   [
+    "LINCOLN",
+    634,
+    -0.44,
+    -3.59,
+    0.29,
+    39895,
+    135688
+   ],
+   [
+    "BAFNAPH",
+    672.7,
+    1.99,
+    6.04,
+    0.32,
+    3012,
+    9560
+   ],
+   [
+    "INDOCO",
+    264.8,
+    2.01,
+    5.76,
+    0.29,
+    392996,
+    1349278
+   ],
+   [
+    "AMANTA",
+    181.6,
+    -2.91,
+    -0.39,
+    0.78,
+    234494,
+    298828
+   ],
+   [
+    "BALPHARMA",
+    81.99,
+    1.23,
+    2.72,
+    0.46,
+    4168,
+    8975
+   ],
+   [
+    "BLISSGVS",
+    681,
+    -4.88,
+    -8.9,
+    0.48,
+    71466,
+    147667
+   ],
+   [
+    "GUFICBIO",
+    404,
+    2.59,
+    -1.34,
+    0.34,
+    15046,
+    43935
+   ],
+   [
+    "JAGSNPHARM",
+    223.5,
+    0.08,
+    3.11,
+    0.32,
+    39041,
+    123057
+   ],
+   [
+    "SAKAR",
+    984,
+    -0.06,
+    0.38,
+    0.45,
+    31811,
+    69988
+   ],
+   [
+    "SYNCOMF",
+    31.03,
+    7.41,
+    2.34,
+    1.29,
+    60455732,
+    46696726
+   ],
+   [
+    "VINEETLAB",
+    39.5,
+    6.01,
+    4.33,
+    0.39,
+    120538,
+    305643
+   ],
+   [
+    "ZIMLAB",
+    166.22,
+    -0.78,
+    -3.8,
+    1.16,
+    543063,
+    466182
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Biotech · Biosimilars and vaccines",
+   "Biotech",
+   "3",
+   "Biocon disclosed a $400m ten-year pertuzumab agreement in Brazil. This contract value is not current revenue.",
+   "Infinion’s industry discussion documents biologic approvals. The stage applies to biosimilars only. Other platforms are comparisons.",
+   "Check contracted shipments, tender prices and cash margins after R&D.",
+   "GAAGGG",
+   "53243",
+   "Clinical comparability and manufacturing know-how restrict entry. Tenders concentrate buyer power."
+  ],
+  "pulse": [
+   15,
+   14,
+   8
+  ],
+  "score": 13.3,
+  "up": 1,
+  "n": 4,
+  "hits": 0,
+  "doc": "https://www.bseindia.com/corporates/download/313603/Infinion%20Biopharma%20Limited%20-%20DRHP_20210831135951.pdf#page=103",
+  "src": "https://www.biocon.com/docs/Investor-Calls-Presentation-Q2FY27.pdf#page=11",
+  "co": [
+   {
+    "t": "BIOCON",
+    "name": "Biocon",
+    "role": "Biosimilars",
+    "h": [
+     [
+      3821,
+      752
+     ],
+     [
+      4417,
+      1078
+     ],
+     [
+      3942,
+      766
+     ],
+     [
+      4296,
+      835
+     ],
+     [
+      4173,
+      834
+     ],
+     [
+      4517,
+      1020
+     ],
+     [
+      4336,
+      847
+     ],
+     [
+      4389,
+      831
+     ]
+    ],
+    "url": "https://www.screener.in/company/BIOCON/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "PANACEABIO",
+    "name": "Panacea Biotec",
+    "role": "Vaccines · adjacent",
+    "h": [
+     [
+      163,
+      8
+     ],
+     [
+      133,
+      -27
+     ],
+     [
+      167,
+      -1
+     ],
+     [
+      141,
+      -18
+     ],
+     [
+      165,
+      12
+     ],
+     [
+      167,
+      3
+     ],
+     [
+      200,
+      6
+     ],
+     [
+      190,
+      16
+     ]
+    ],
+    "url": "https://www.screener.in/company/PANACEABIO/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "SUVEN",
+    "name": "Suven Life Sciences",
+    "role": "Clinical drug research · adjacent",
+    "h": [
+     [
+      2,
+      -39
+     ],
+     [
+      1,
+      -44
+     ],
+     [
+      2,
+      -51
+     ],
+     [
+      1,
+      -80
+     ],
+     [
+      3,
+      -103
+     ],
+     [
+      2,
+      -51
+     ],
+     [
+      4,
+      -132
+     ],
+     [
+      1,
+      -111
+     ]
+    ],
+    "url": "https://www.screener.in/company/SUVEN/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "BIOCON",
+    427.45,
+    -0.85,
+    2.04,
+    0.36,
+    1968026,
+    5447826
+   ],
+   [
+    "PANACEABIO",
+    357,
+    -0.14,
+    -3.63,
+    0.03,
+    11066,
+    358483
+   ],
+   [
+    "SPARC",
+    155.5,
+    0.18,
+    -5.27,
+    0.35,
+    253484,
+    730424
+   ],
+   [
+    "SUVEN",
+    276.8,
+    -0.68,
+    -5.43,
+    0.19,
+    154976,
+    795868
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Pharma inputs · Excipients and capsules",
+   "Pharma Pkg",
+   "3",
+   "Sudeep reported Q2 sales of ₹196.7 crore, up 21% YoY across its businesses. The source packaging tile includes ingredient suppliers.",
+   "Sudeep’s filing distinguishes pharmaceutical excipients from other ingredients. Track the qualified product mix.",
+   "Check pharma-specific volumes, repeat orders and margins excluding food ingredients.",
+   "GAAGGA",
+   "43333",
+   "Changing a qualified input can require revalidation. Standard grades face competitive pricing."
+  ],
+  "pulse": [
+   4,
+   20,
+   17
+  ],
+  "score": 11.4,
+  "up": 2,
+  "n": 4,
+  "hits": 0,
+  "doc": "https://www.bseindia.com/corporates/download/367471/IPO%20Prior/Sudeep_Pharma_Limited_DRHP_20250624230813.pdf#page=1",
+  "src": "https://nsearchives.nseindia.com/corporate/SUDEEPPHARMALIMITED_28102026200739_Intimation_with_presentation.pdf#page=6",
+  "co": [
+   {
+    "t": "SUDEEPPHRM",
+    "name": "Sudeep Pharma",
+    "role": "Mineral excipients",
+    "h": [
+     [
+      116,
+      39
+     ],
+     [
+      158,
+      59
+     ],
+     [
+      125,
+      44
+     ],
+     [
+      163,
+      55
+     ],
+     [
+      172,
+      60
+     ],
+     [
+      182,
+      63
+     ],
+     [
+      158,
+      55
+     ],
+     [
+      197,
+      73
+     ]
+    ],
+    "url": "https://www.screener.in/company/SUDEEPPHRM/consolidated/",
+    "rank": 8
+   },
+   {
+    "t": "SIGACHI",
+    "name": "Sigachi Industries",
+    "role": "Cellulose excipients",
+    "h": [
+     [
+      139.42,
+      33.17
+     ],
+     [
+      128.2,
+      28.55
+     ],
+     [
+      128.25,
+      24.11
+     ],
+     [
+      110.48,
+      7.52
+     ],
+     [
+      117.21,
+      5.72
+     ],
+     [
+      121.9,
+      16.41
+     ],
+     [
+      121.27,
+      16.51
+     ],
+     [
+      130.46,
+      18.12
+     ]
+    ],
+    "url": "https://www.screener.in/company/SIGACHI/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "NATCAPSUQ",
+    "name": "Natural Capsules",
+    "role": "Empty capsules",
+    "h": [
+     [
+      43.83,
+      4.27
+     ],
+     [
+      44.97,
+      4.39
+     ],
+     [
+      45.2,
+      0.32
+     ],
+     [
+      45.8,
+      -0.89
+     ],
+     [
+      37.75,
+      -2.32
+     ],
+     [
+      58.45,
+      1.33
+     ],
+     [
+      48.71,
+      1.12
+     ],
+     [
+      51.15,
+      3.01
+     ]
+    ],
+    "url": "https://www.screener.in/company/NATCAPSUQ/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "SIGACHI",
+    27.38,
+    2.66,
+    -4.17,
+    0.09,
+    378363,
+    4010185
+   ],
+   [
+    "SUDEEPPHRM",
+    1599.9,
+    3.29,
+    7.33,
+    0.59,
+    195279,
+    333704
+   ],
+   [
+    "BI",
+    91.82,
+    0.55,
+    -9.34,
+    0.06,
+    4722,
+    77496
+   ],
+   [
+    "NATCAPSUQ",
+    146,
+    -1.25,
+    1.39,
+    0.04,
+    64,
+    1569
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Medical devices · Consumables",
+   "Medical devices",
+   "3",
+   "Poly Medicure standalone export growth moved from 10.1% YoY in Q1 to 14.7% in Q2. Focus on repeat consumables.",
+   "Laxmi Dental illustrates access through a dental network. Dental labs and home devices are adjacent comparisons.",
+   "Track export approvals, repeat orders and gross margin per unit.",
+   "GAAGGG",
+   "43333",
+   "Approvals and hospital distribution restrict entry. Procurement tenders limit margins."
+  ],
+  "pulse": [
+   11,
+   9,
+   6
+  ],
+  "score": 9.4,
+  "up": 3,
+  "n": 7,
+  "hits": 0,
+  "doc": "https://www.bseindia.com/corporates/download/381245/IPO%20Prior/01DRHP_20240913145431.pdf#page=1",
+  "src": "https://nsearchives.nseindia.com/corporate/POLYMED_05112026145136_INVESTOR_PRESENTATION_SIGNED.pdf#page=22",
+  "co": [
+   {
+    "t": "POLYMED",
+    "name": "Poly Medicure",
+    "role": "Hospital consumables",
+    "h": [
+     [
+      424,
+      114
+     ],
+     [
+      441,
+      119
+     ],
+     [
+      403,
+      106
+     ],
+     [
+      444,
+      115
+     ],
+     [
+      494,
+      111
+     ],
+     [
+      535,
+      110
+     ],
+     [
+      525,
+      125
+     ],
+     [
+      581,
+      138
+     ]
+    ],
+    "url": "https://www.screener.in/company/POLYMED/consolidated/",
+    "rank": 9
+   },
+   {
+    "t": "LAXMIDENTL",
+    "name": "Laxmi Dental",
+    "role": "Dental products · adjacent",
+    "h": [
+     [
+      62,
+      10
+     ],
+     [
+      61,
+      10
+     ],
+     [
+      66,
+      12
+     ],
+     [
+      72,
+      11
+     ],
+     [
+      66,
+      7
+     ],
+     [
+      74,
+      14
+     ],
+     [
+      75,
+      14
+     ],
+     [
+      80,
+      15
+     ]
+    ],
+    "url": "https://www.screener.in/company/LAXMIDENTL/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "NURECA",
+    "name": "Nureca",
+    "role": "Home devices · adjacent",
+    "h": [
+     [
+      26.46,
+      -4.01
+     ],
+     [
+      31.74,
+      1.2
+     ],
+     [
+      34.18,
+      -0.56
+     ],
+     [
+      37.74,
+      3.27
+     ],
+     [
+      39.64,
+      3.25
+     ],
+     [
+      35.41,
+      -5.78
+     ],
+     [
+      40.34,
+      3.42
+     ],
+     [
+      58.53,
+      5.23
+     ]
+    ],
+    "url": "https://www.screener.in/company/NURECA/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "POLYMED",
+    2006,
+    3.64,
+    1.81,
+    0.52,
+    141900,
+    270622
+   ],
+   [
+    "LAXMIDENTL",
+    195,
+    -0.06,
+    -5.28,
+    0.06,
+    27084,
+    491432
+   ],
+   [
+    "TARSONS",
+    255.9,
+    -0.52,
+    -2.44,
+    0.16,
+    6630,
+    41134
+   ],
+   [
+    "NURECA",
+    275.15,
+    0.53,
+    0.73,
+    0.25,
+    1473,
+    5935
+   ],
+   [
+    "CUPID",
+    210.21,
+    6.09,
+    -48.14,
+    9.98,
+    196642831,
+    19713384
+   ],
+   [
+    "BOROSCI",
+    111,
+    1.28,
+    -3.35,
+    0.21,
+    14778,
+    69548
+   ],
+   [
+    "QMSMEDI",
+    143,
+    -1.85,
+    0.4,
+    0.24,
+    5444,
+    23101
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Healthcare services · Dialysis networks",
+   "HC services",
+   "3",
+   "NephroPlus reached 570 clinics across six countries. The stage applies to dialysis. Distribution and elder care are adjacent.",
+   "Nephrocare’s filing describes the dialysis model. Reimbursement and collection times matter as clinics expand.",
+   "Check treatments per machine, mature clinic contribution and receivable days.",
+   "GAAGGG",
+   "33243",
+   "Clinical delivery is local and recurring. Large payers and alternative centres constrain pricing."
+  ],
+  "pulse": [
+   5,
+   13,
+   15
+  ],
+  "score": 9.4,
+  "up": 0,
+  "n": 4,
+  "hits": 0,
+  "doc": "https://www.bseindia.com/corporates/download/348102/IPO%20Prior/Nephrocare_Health_Services_Limited_DRHP_20250726081144.pdf#page=23",
+  "src": "https://nsearchives.nseindia.com/corporate/NEPHROCARE1_03112026180852_finalpressrelease.pdf#page=2",
+  "co": [
+   {
+    "t": "NEPHROPLUS",
+    "name": "Nephrocare Health Services",
+    "role": "Dialysis clinics",
+    "h": [
+     [
+      197,
+      44
+     ],
+     [
+      219,
+      51
+     ],
+     [
+      228,
+      48
+     ],
+     [
+      246,
+      64
+     ],
+     [
+      260,
+      61
+     ],
+     [
+      266,
+      51
+     ],
+     [
+      282,
+      60
+     ],
+     [
+      303,
+      63
+     ]
+    ],
+    "url": "https://www.screener.in/company/NEPHROPLUS/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "ENTERO",
+    "name": "Entero Healthcare Solutions",
+    "role": "Medical distribution · adjacent",
+    "h": [
+     [
+      1359,
+      50
+     ],
+     [
+      1339,
+      49
+     ],
+     [
+      1404,
+      50
+     ],
+     [
+      1571,
+      62
+     ],
+     [
+      1707,
+      68
+     ],
+     [
+      1910,
+      86
+     ],
+     [
+      1940,
+      97
+     ],
+     [
+      2087,
+      111
+     ]
+    ],
+    "url": "https://www.screener.in/company/ENTERO/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "MAXIND",
+    "name": "Max India",
+    "role": "Elder care · adjacent",
+    "h": [
+     [
+      35,
+      -30
+     ],
+     [
+      42,
+      -41
+     ],
+     [
+      37,
+      -28
+     ],
+     [
+      45,
+      -31
+     ],
+     [
+      43,
+      -36
+     ],
+     [
+      66,
+      -15
+     ],
+     [
+      60,
+      -34
+     ],
+     [
+      87,
+      -20
+     ]
+    ],
+    "url": "https://www.screener.in/company/MAXIND/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "ENTERO",
+    1727,
+    3.42,
+    -1.1,
+    0.99,
+    98819,
+    100307
+   ],
+   [
+    "NEPHROPLUS",
+    684.95,
+    -0.55,
+    -1.36,
+    0.88,
+    56342,
+    64306
+   ],
+   [
+    "MAXIND",
+    140,
+    3.59,
+    -2.95,
+    0.63,
+    19711,
+    31193
+   ],
+   [
+    "BALAXI",
+    28.12,
+    -0.64,
+    -7.47,
+    0.55,
+    18216,
+    33112
+   ]
+  ]
+ },
+ {
+  "meta": [
+   "Diagnostics · Integrated networks",
+   "Diagnostics",
+   "4",
+   "Vijaya reported 16.5% Q2 volume growth and approximately 20% growth at existing centres. Five of six sampled shares rose over five sessions.",
+   "Vijaya identifies radiology equipment and trained operators as constraints. Pathology-only networks have different economics.",
+   "Track same-centre volumes, scan utilisation and returns on new sites.",
+   "GGAGGG",
+   "43332",
+   "Specialist imaging and local density raise barriers. Routine tests face price competition."
+  ],
+  "pulse": [
+   6,
+   8,
+   12
+  ],
+  "score": 7.8,
+  "up": 5,
+  "n": 6,
+  "hits": 0,
+  "doc": "https://investmentbank.kotak.com/downloads/vijaya-diagnostic-centre-limited-DRHP.pdf#page=111",
+  "src": "https://nsearchives.nseindia.com/corporate/VIJAYA_03112026203436_VDCL_Investor_Pres_03112026.pdf#page=7",
+  "co": [
+   {
+    "t": "THYROCARE",
+    "name": "Thyrocare Technologies",
+    "role": "Centralised pathology",
+    "h": [
+     [
+      166,
+      42
+     ],
+     [
+      187,
+      57
+     ],
+     [
+      193,
+      58
+     ],
+     [
+      217,
+      71
+     ],
+     [
+      196,
+      58
+     ],
+     [
+      224,
+      75
+     ],
+     [
+      240,
+      77
+     ],
+     [
+      271,
+      89
+     ]
+    ],
+    "url": "https://www.screener.in/company/THYROCARE/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "METROPOLIS",
+    "name": "Metropolis Healthcare",
+    "role": "Pathology network",
+    "h": [
+     [
+      323,
+      72
+     ],
+     [
+      345,
+      62
+     ],
+     [
+      386,
+      90
+     ],
+     [
+      429,
+      108
+     ],
+     [
+      406,
+      95
+     ],
+     [
+      425,
+      108
+     ],
+     [
+      450,
+      111
+     ],
+     [
+      497,
+      134
+     ]
+    ],
+    "url": "https://www.screener.in/company/METROPOLIS/consolidated/",
+    "rank": 0
+   },
+   {
+    "t": "VIJAYA",
+    "name": "Vijaya Diagnostic Centre",
+    "role": "Integrated imaging and pathology",
+    "h": [
+     [
+      156,
+      62
+     ],
+     [
+      162,
+      65
+     ],
+     [
+      177,
+      71
+     ],
+     [
+      189,
+      79
+     ],
+     [
+      193,
+      83
+     ],
+     [
+      207,
+      92
+     ],
+     [
+      219,
+      95
+     ],
+     [
+      242,
+      107
+     ]
+    ],
+    "url": "https://www.screener.in/company/VIJAYA/",
+    "rank": 0
+   },
+   {
+    "t": "LALPATHLAB",
+    "name": "Dr. Lal PathLabs",
+    "role": "Pathology network",
+    "h": [
+     [
+      597,
+      154
+     ],
+     [
+      603,
+      169
+     ],
+     [
+      670,
+      192
+     ],
+     [
+      731,
+      224
+     ],
+     [
+      660,
+      179
+     ],
+     [
+      703,
+      187
+     ],
+     [
+      798,
+      248
+     ],
+     [
+      874,
+      280
+     ]
+    ],
+    "url": "https://www.screener.in/company/LALPATHLAB/consolidated/",
+    "rank": 0
+   }
+  ],
+  "quotes": [
+   [
+    "LALPATHLAB",
+    1967.9,
+    -0.62,
+    1.38,
+    0.29,
+    90861,
+    316303
+   ],
+   [
+    "METROPOLIS",
+    663.45,
+    -0.48,
+    5.01,
+    0.24,
+    82682,
+    345508
+   ],
+   [
+    "VIJAYA",
+    1577.9,
+    -1.08,
+    -1.88,
+    0.4,
+    45056,
+    113919
+   ],
+   [
+    "THYROCARE",
+    497.5,
+    1.12,
+    3.58,
+    0.44,
+    126400,
+    285225
+   ],
+   [
+    "KRSNAA",
+    569,
+    3.62,
+    0.59,
+    0.07,
+    52792,
+    729264
+   ],
+   [
+    "SURAKSHA",
+    320,
+    2.56,
+    2.04,
+    0.23,
+    286660,
+    1233127
+   ]
+  ]
+ }
+];
+function withHealth(b){
+ if(b.id!=='2027Q4'||b.rows.some(r=>r[0]===2))return b;
+ const rows=[],reviews={},proof={},codes={},history={},sources=b.sources.slice(),facts={};
+ for(const [index,a] of healthcare.entries()){
+  const [title,short,j,why,filing,watch,markers,forces]=a.meta;
+  reviews[title]=[Number(j)-1,short,why,watch,a.src];
+  const members=a.co.map(c=>{
+   const t=c.t,quote=a.quotes.find(r=>r[0]===t);
+   if(!quote||history[t])throw Error('Invalid healthcare record '+t);
+   codes[t]=t;history[t]=c.h;
+   facts[t]={quote,rank:c.rank,url:c.url};
+   proof[t]=[c.role.includes('adjacent')?'Adjacent':'Mapped',c.role+'. Whole-company results may include other activities.',c.url+'#quarters'];
+   return [t,c.name,c.role,c.role,watch,String(sources.push(c.url+'#quarters')-1)];
+  });
+  rows.push([2,title,why,watch,members,[...forces].reduce((s,v)=>s+Number(v),0),index]);
+ }
+ const results=analyse({rows,reviews,codes,history});
+ const hcCompanies=results.all.map(x=>({...x,i:b.rows.length+x.i,...facts[x.ticker]}));
+ return {...b,rows:b.rows.concat(rows),sources,hcCompanies,healthcare,
+  reviews:{...b.reviews,...reviews},history:{...b.history,...history},
+  earnings:{...b.earnings,...results.earnings},codes:{...b.codes,...codes},proof:{...b.proof,...proof}};
+}
 function page(settings,history,weeks) {
   const name = escapeText(settings.name);
   const tagline = escapeText(settings.tagline);
@@ -3223,7 +5941,7 @@ main{max-width:1120px;margin:auto;padding:32px 24px}header{z-index:2}h1,h2,h3,p{
 .jcBox,#evidence{background:white;border:1px solid #dbe5f0;border-radius:16px;padding:18px;margin:15px 0}.jcBox h2,#evidence h2{margin:5px 0}.jcScroll{overflow-x:auto;margin:12px 0}.jcBody{min-width:790px}.jcBody svg{display:block;width:100%}.jcColumns{display:grid;grid-template-columns:repeat(5,1fr)}.jcColumns>div{padding:8px 5px}.jcColumns>div:nth-child(3){background:#e4f7f0;border-radius:0 0 10px 10px}.jcColumns h3{text-align:center;font-size:14px;margin-bottom:8px}.jcItem{display:block;width:100%;font-size:13px;padding:8px 4px;margin:4px 0;background:#f6f9ff;border:1px solid #e2eaf5}.jcItem:hover,.jcItem[aria-pressed=true],#focusToggle[aria-pressed=true]{color:white;background:#007661}.jcShort{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin:14px 0}.jcFacts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}.jcFacts b{display:block;color:#10396c}#evidence{scroll-margin:100px;border-left:4px solid #007661}#evidence a{color:#195ba1;font-size:14px}.jcBox summary{cursor:pointer;font-weight:600}.jcBox p{margin-top:8px}.jcTools{display:flex;gap:8px;flex-wrap:wrap}#jcMode{background:#10396c;color:white}.tabs[hidden]{display:none}@media(max-width:650px){.jcFacts{grid-template-columns:1fr}.jcBox,#evidence{padding:12px}.jcTools{width:100%}.jcTools select{flex:1;min-width:0}}
 .sections,.switch{display:flex;gap:6px;flex-wrap:wrap}.sections{margin-bottom:22px;border-bottom:1px solid #dce6f4;padding-bottom:10px}.sections a{font-size:14px;text-align:center;font-weight:600;text-decoration:none;color:#365781;padding:9px 14px;border-radius:9px}.sections a[aria-current=page],.switch button[aria-pressed=true]{background:#10396c;color:white}.sections a:hover{box-shadow:inset 0 0 0 1px #9bb9dc}.intro{margin:14px 0}.stocklist{border-radius:15px;overflow:hidden;background:white;border:1px solid #dbe5f0}.stock+.stock{border-top:1px solid #e5edf6}.stock summary{display:grid;grid-template-columns:30px 2.4fr 42px 1fr 1fr 1.3fr;align-items:center;gap:10px;cursor:pointer;padding:13px 18px;font-size:14px}.stock summary:hover,.stock[open] summary{background:#edf5ff}.stock small{display:block;font-weight:400}.num{color:#2267ab;font-size:16px}.stat{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.stat:last-child:before{content:'＋ ';color:#137761}.stock[open] .stat:last-child:before{content:'− '}.notes{padding:0 20px 20px}.notes p{margin-bottom:8px}.notes a,.jcBox a{font-size:13px;color:#18528e}.notes .row{margin-top:14px}@media(max-width:760px){.sections{display:grid;grid-template-columns:1fr 1fr}.sections a,.switch button{font-size:13px;padding:9px 6px}.stock summary{grid-template-columns:1fr 1fr 1.3fr;padding:12px;gap:6px;font-size:13px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock .pill{justify-self:end}.num{display:none}.stat{text-align:left}.stock small{font-size:11px}}
 .switch a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid #dae5f6;padding:9px 14px;border-radius:10px;background:white;color:#16457b}.switch a[aria-current=true]{background:#10396c;color:white}.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:15px 0}.legend div{padding:10px;background:white;border-radius:10px;border-top:3px solid #88a8d3;font-size:13px}.legend small{display:block}.legend div:nth-child(3),.j3{background:#dcf6ec;color:#00624a;border-color:#118262}.j5{background:#fdf1de;color:#92500c}.pickrow{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start}.pickrow+.pickrow{border-top:1px solid #e0e9f5}.star{border:0;font-size:24px;padding:13px 0}.star[aria-pressed=true]{color:#ae6700}.stock summary{grid-template-columns:24px 2fr .64fr 1.15fr 1fr .6fr;padding:14px 10px}.stock summary span:nth-child(2){grid-column:auto;grid-row:auto}.stock summary span{min-width:0}.stock summary small{margin-top:3px}.notes{min-width:0;overflow-wrap:anywhere}.notes table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}.notes td,.notes th{text-align:right;padding:8px;border-bottom:1px solid #deebf6}.notes td:first-child,.notes th:first-child{text-align:left}.notes .jcScroll{max-width:100%}#notice{margin:12px;color:#8a4a00}.stock summary::-webkit-details-marker{display:none}@media(max-width:780px){.legend{grid-template-columns:repeat(2,1fr)}.legend div:nth-child(3){grid-column:1/-1}.pickrow{grid-template-columns:33px minmax(0,1fr)}.stock summary{grid-template-columns:.7fr 1.25fr 1fr;gap:11px 4px}.stock summary span:nth-child(2){grid-column:1/3;grid-row:1}.stock summary span:last-child{grid-row:1;grid-column:3;text-align:right}.num{display:none}.notes{padding:0 8px 15px}.stock summary .pill{padding:3px 5px}.switch a{font-size:12px;padding:8px}.jcBody{min-width:730px}.jcColumns h3{font-size:12px}}.jcItem.companyLabel{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.3;padding:9px 4px;overflow-wrap:anywhere}.companyLabel small{font-size:11px;letter-spacing:.55px;color:inherit;opacity:.85}.companyLabel strong{font-size:13px}#evidence h2 .pill{display:inline-block;vertical-align:middle}
-.wv,.wmetrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.wv button,.wv select,.wscroll input,#wtime{font:inherit;border:1px solid #cadbec;border-radius:9px;padding:8px;background:white;color:#163b68}.wv button[aria-pressed=true],.wv button:last-child:nth-child(3){background:#143f70;color:white}.wlist article{border:1px solid #dae6ef;border-radius:14px;background:white;margin:10px 0;padding:16px}.wlist small{display:block;color:#516784;margin:6px 0}.wlist summary,.wv button,.wstar,.lead summary{cursor:pointer}.wstar{float:right;border:0;background:none;font-size:23px;color:#a06700}.wmetrics{font-size:14px;gap:8px 20px;font-variant-numeric:tabular-nums;margin-bottom:0}.wmetrics strong{background:#e7efff;color:#214c88;border-radius:8px;padding:5px 9px}.wlist p,.lead details p{font-size:14px;line-height:1.6}.wscroll{overflow:auto;margin:16px 0}.wscroll td,.wscroll th{padding:6px;text-align:left}.wscroll input{width:98px}.sd{display:grid;gap:16px;font-variant-numeric:tabular-nums}.sd section,.sh{background:white;border:1px solid #dae4f1;padding:18px;border-radius:16px;min-width:0}.sd .sh{background:#102e55;color:white;padding:24px}.sd .sh p,.sh .key,.sh small{color:#c0d6ef}.sh h2{font-size:clamp(23px,4vw,33px);color:white;margin:10px 0}.sd p{font-size:14px;line-height:1.55;margin:8px 0}.sd progress{width:100%;height:9px;accent-color:#169887}.sm{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}.sd small{display:block;font-size:12px;margin:4px 0}.sm b{font-size:19px}.se,.sb{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}.sb{align-items:center;font-size:14px}.sb b{min-width:165px}.sb progress{flex:1;min-width:55px}.se label{font-size:12px;flex:1;min-width:118px}.sd select,.sd input{display:block;max-width:100%;margin-top:5px;padding:9px;border:1px solid #cfddeb;border-radius:8px;background:#f8fbff;color:#183758;font:inherit;font-size:14px}.sd input[type=checkbox]{width:auto;display:inline;margin-right:6px}.sd button{border:0;background:#174879;color:white;border-radius:8px;cursor:pointer;padding:11px}.sd [data-op=exit]{background:#9a3f39}.sd strong{color:#95411f}.sd details{border-top:1px solid #e4ebf4;margin-top:12px}.sd summary{display:grid;grid-template-columns:2fr .85fr 1fr 1fr 1fr 1fr;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:12px 0 4px}.sd summary b:only-child{grid-column:1/-1}.sd em{background:#edf4fc;border-radius:8px;color:#254979;padding:8px;font-style:normal;text-align:center}.sd summary span small{color:#5c7089}@media(max-width:820px){.sd summary,.sm{grid-template-columns:1fr 1fr}.sd section,.sd .sh{padding:12px}.sd summary span{overflow-wrap:anywhere}}.sd select{width:auto}.sd .se input[type=number]{width:100%}.sd .se label{min-width:120px}.sd summary{list-style:none}.sd details>summary:only-child{display:block}.sd .se select{width:100%}</style></head>
+.wv,.wmetrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.wv button,.wv select,.wscroll input,#wtime{font:inherit;border:1px solid #cadbec;border-radius:9px;padding:8px;background:white;color:#163b68}.wv button[aria-pressed=true],.wv button:last-child:nth-child(3){background:#143f70;color:white}.wlist article{border:1px solid #dae6ef;border-radius:14px;background:white;margin:10px 0;padding:16px}.wlist small{display:block;color:#516784;margin:6px 0}.wlist summary,.wv button,.wstar,.lead summary{cursor:pointer}.wstar{float:right;border:0;background:none;font-size:23px;color:#a06700}.wmetrics{font-size:14px;gap:8px 20px;font-variant-numeric:tabular-nums;margin-bottom:0}.wmetrics strong{background:#e7efff;color:#214c88;border-radius:8px;padding:5px 9px}.wlist p,.lead details p{font-size:14px;line-height:1.6}.wscroll{overflow:auto;margin:16px 0}.wscroll td,.wscroll th{padding:6px;text-align:left}.wscroll input{width:98px}.sd{display:grid;gap:16px;font-variant-numeric:tabular-nums}.sd section,.sh{background:white;border:1px solid #dae4f1;padding:18px;border-radius:16px;min-width:0}.sd .sh{background:#102e55;color:white;padding:24px}.sd .sh p,.sh .key,.sh small{color:#c0d6ef}.sh h2{font-size:clamp(23px,4vw,33px);color:white;margin:10px 0}.sd p{font-size:14px;line-height:1.55;margin:8px 0}.sd progress{width:100%;height:9px;accent-color:#169887}.sm{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}.sd small{display:block;font-size:12px;margin:4px 0}.sm b{font-size:19px}.se,.sb{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}.sb{align-items:center;font-size:14px}.sb b{min-width:165px}.sb progress{flex:1;min-width:55px}.se label{font-size:12px;flex:1;min-width:118px}.sd select,.sd input{display:block;max-width:100%;margin-top:5px;padding:9px;border:1px solid #cfddeb;border-radius:8px;background:#f8fbff;color:#183758;font:inherit;font-size:14px}.sd input[type=checkbox]{width:auto;display:inline;margin-right:6px}.sd button{border:0;background:#174879;color:white;border-radius:8px;cursor:pointer;padding:11px}.sd [data-op=exit]{background:#9a3f39}.sd strong{color:#95411f}.sd details{border-top:1px solid #e4ebf4;margin-top:12px}.sd summary{display:grid;grid-template-columns:2fr .85fr 1fr 1fr 1fr 1fr;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:12px 0 4px}.sd summary b:only-child{grid-column:1/-1}.sd em{background:#edf4fc;border-radius:8px;color:#254979;padding:8px;font-style:normal;text-align:center}.sd summary span small{color:#5c7089}@media(max-width:820px){.sd summary,.sm{grid-template-columns:1fr 1fr}.sd section,.sd .sh{padding:12px}.sd summary span{overflow-wrap:anywhere}}.sd select{width:auto}.sd .se input[type=number]{width:100%}.sd .se label{min-width:120px}.sd summary{list-style:none}.sd details>summary:only-child{display:block}.sd .se select{width:100%}.hct{width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}.hct td,.hct th{padding:7px;text-align:right}.hct td:first-child,.hct th:first-child{text-align:left}.hcTag{margin:10px 0 5px;padding:9px 12px;border-radius:9px;font-weight:650;font-size:14px}.hcChecks{display:flex;flex-wrap:wrap;gap:6px}.hcChecks span{border-radius:7px;padding:7px;font-size:13px}.hcUp{background:#daf6ea;color:#09593a}.hcWatch{background:#fff0cf;color:#805200}.jcBox summary{cursor:pointer}.jcBox .jcScroll{max-width:100%;overflow:auto}</style></head>
 <body>
 <header><nav aria-label="Main">
 <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect fill="#0d3677" width="36" height="36" rx="10"/><path d="M18 7Q22.5 11 18 15Q13.5 11 18 7Z" fill="white"/><path d="M18 29Q13.5 25 18 21Q22.5 25 18 29Z" fill="white"/><path d="M7 18Q11 13.5 15 18Q11 22.5 7 18Z" fill="white"/><path d="M29 18Q25 22.5 21 18Q25 13.5 29 18Z" fill="white"/><circle cx="18" cy="18" r="3.2" fill="white"/></svg>
@@ -3250,7 +5968,7 @@ function drawIPO(){
  const list=(pipeline[q.selectedIndex]||[]).slice(0,10);
  const cards=list.filter(r=>matches(r.slice(0,5).join(' '))).map(([name,sector,status,fact,next,label,url])=>
  '<article class="card"><div class="row"><span class="pill">'+status+'</span><small>'+sector+'</small></div><h2>'+name+'</h2><p>'+fact+'</p><p><b>Next milestone</b>'+next+'</p><div class="foot">'+link(url,label)+'</div></article>').join('');
- panel.innerHTML='<div class="lead"><div class="key">Future opportunities · '+list.length+' / 10</div><p>'+(list.length?'' + (only?'2 Jan 2027':current().review) + ' review · Private watch means no public issue has been confirmed.':'No IPO research saved for this quarter.')+'</p></div><div class="grid">'+(cards|| (list.length?'<p>No matches in this watchlist.</p>':''))+'</div>';
+ panel.innerHTML='<div class="lead"><div class="key">Future opportunities · '+list.length+' / 10</div><p>'+(list.length?'' + current().review + ' review · Private watch means no public issue has been confirmed.':'No IPO research saved for this quarter.')+'</p></div><div class="grid">'+(cards|| (list.length?'<p>No matches in this watchlist.</p>':''))+'</div>';
 }
 
 const signed=n=>(n>0?'+':'')+n.toFixed(1);
@@ -3262,7 +5980,7 @@ function route(target){
  draw();window.scrollTo(0,0);
 }
 window.onhashchange=()=>route(paths.includes(location.hash.slice(1))?location.hash.slice(1):'');
-function openTheme(i){group=quarters[q.selectedIndex][i][0];input.value='';view(i)}
+function openTheme(i){group=quarters[q.selectedIndex][i][0];scope=[2,3].includes(group)?group:0;input.value='';view(i)}
 const groups=['Industrials','Financials','Healthcare','IT','Consumption'];
 const quarters=book.map(x=>x?.rows||[]),reviews=book.map(x=>x?.reviews||{}),pipeline=book.map(x=>x?.ipos||[]);
 const current=()=>book[q.selectedIndex];
@@ -3270,7 +5988,7 @@ let sources=[],starOnly=false,companyPick='',storageMessage='';
 const labels=[['Formation','Approaching','Inflection','Scaling','Maturity'],['Investment','Conversion','Inflection','Sustained','Cooling']];
 const notes=[['Capacity takes shape','Orders start','Adoption accelerates','Demand expands','Growth normalises'],['Loss or break-even','First gain or recovery','Profit growth accelerates','Repeated growth','Growth slows or stalls']];
 const stages=labels[0];
-const modeNav=co=>(current()?.itCompanies?'<div class="row"><button aria-pressed="'+(!itOnly)+'" onclick="scopeIT(false)">All categories</button><button aria-pressed="'+itOnly+'" onclick="scopeIT(true)">IT · 5 themes</button></div>':'')+'<div class="switch"><a href="#jcurve" aria-current="'+(!co)+'">Sector J-curve</a><a href="#company" aria-current="'+co+'">Company J-curve</a></div>';
+const modeNav=co=>(current()?.itCompanies?'<div class="row"><button aria-pressed="'+(!scope)+'" onclick="switchScope(0)">All categories</button><button aria-pressed="'+(scope===2)+'" onclick="switchScope(2)">Healthcare · 10 themes</button><button aria-pressed="'+(scope===3)+'" onclick="switchScope(3)">IT · 5 themes</button></div>':'')+'<div class="switch"><a href="#jcurve" aria-current="'+(!co)+'">Sector J-curve</a><a href="#company" aria-current="'+co+'">Company J-curve</a></div>';
 const legend=co=>'<div class="legend">'+labels[co].map((l,i)=>'<div><b>J'+(i+1)+' · '+l+'</b><small>'+notes[co][i]+'</small></div>').join('')+'</div>';
 const badge=n=>n?'<span class="pill j'+n+'">J'+n+'</span>':'—';
 const pct=n=>n==null?'—':signed(n)+'%';
@@ -3294,13 +6012,13 @@ function transition(x){
 }
 function detailHTML(x){
  const b=current(),t=x.ticker,r=b.earnings[t],p=b.proof[t],m=x.m;
- const url='https://www.screener.in/company/'+encodeURIComponent(b.codes[t]||t)+'/'+(['MACPOWER','INVPRECQ','INDNIPPON','TATAELXSI','E2E'].includes(t)?'':'consolidated/')+'#quarters';
+ const url=x.url?x.url+'#quarters':'https://www.screener.in/company/'+encodeURIComponent(b.codes[t]||t)+'/'+(['MACPOWER','INVPRECQ','INDNIPPON','TATAELXSI','E2E'].includes(t)?'':'consolidated/')+'#quarters';
  const body=r?r.changes.map((c,j)=>{
   const old=b.history[t][j],now=b.history[t][j+4];
   const pair=k=>(old?.[k]??'—')+' → '+(now?.[k]??'—');
   return '<tr><td>'+b.months[j]+' → '+b.months[j+4]+'</td><td>'+pair(0)+'</td><td>'+pair(1)+'</td><td>'+pct(c?.sales)+'</td><td>'+(c&&c.op===null?'Loss base':pct(c?.op))+'</td><td>'+(c?signed(c.margin)+' pp':'—')+'</td><td>'+badge(r.marks[j][0])+'</td></tr>';
  }).join(''):'';
- return '<div class="notes"><div class="jcFacts"><p><b>'+x.theme+' · Sector J'+x.stage+'</b>'+x.scope+'</p><p><b>Participation · '+(p?.[0]||'Awaiting review')+'</b>'+(p?.[1]||'No company disclosure attached for this theme.')+' '+(p?link(p[2],'Evidence'):'')+'</p></div>'+
+ return '<div class="notes"><div class="jcFacts"><p><b>'+x.theme+' · Sector J'+x.stage+'</b>'+x.scope+(x.quote?'<br>1 Jan · '+pct(x.quote[2])+' day · '+pct(x.quote[3])+' over 5 sessions · '+x.quote[4].toFixed(2)+'× volume · '+link('https://stockanalysis.com/quote/nse/'+t+'/history/','Price history'):'')+'</p><p><b>Participation · '+(p?.[0]||'Awaiting review')+'</b>'+(p?.[1]||'No company disclosure attached for this theme.')+' '+(p?link(p[2],'Evidence'):'')+'</p></div>'+
  (r?'<div class="row"><h2>'+transition(x)+' &nbsp; '+r.marks[3][1]+'</h2><small>'+b.history[t].filter(Boolean).length+' / 8 quarters · ₹ crore</small></div><div class="jcScroll"><table><thead><tr><th>Same quarter</th><th>Sales</th><th>Operating profit</th><th>Sales YoY</th><th>Profit YoY</th><th>Margin Δ</th><th>Stage</th></tr></thead><tbody>'+body+'</tbody></table></div>':'')+
  (m?'<p>'+m.pass+' / 4 earnings checks · '+m.checks.map((ok,j)=>(ok?'✓ ':'× ')+['Sales','Operating profit','Margin','Two-quarter profit'][j]).join(' · ')+'</p>':'')+
  '<p>Company results may include other segments. Participation confirms exposure only. '+(r?.marks[3][0]===5?'Review weakening performance before considering an entry.':'')+'</p>'+
@@ -3533,9 +6251,9 @@ function companyName(x){
 function drawCompanies(){
  const b=current(),head=modeNav(true)+legend(1);
  if(!b){panel.innerHTML=head+'<p>No snapshot for this quarter.</p>';return}
- const only=itOnly&&b.itCompanies;
- const pool=b.all.concat(b.itCompanies||[]);
- const list=pool.filter(x=>(only?b.itCompanies.includes(x):x.timing)&&matches([x.ticker,x.name,companyName(x),x.theme].join(' ')));
+ const only=scope===2?b.hcCompanies:scope===3?b.itCompanies:null;
+ const pool=researchPool(b);
+ const list=pool.filter(x=>(only?only.includes(x):x.timing)&&matches([x.ticker,x.name,companyName(x),x.theme].join(' ')));
  const sets=labels[1].map((_,k)=>list.filter(x=>b.earnings[x.ticker]?.marks[3][0]===k+1));
  const remaining=list.filter(x=>!b.earnings[x.ticker]?.marks[3][0]);
  const active=list.find(x=>x.ticker===companyPick)||sets[2][0]||list.find(x=>x.m)||list[0];
@@ -3546,15 +6264,15 @@ function drawCompanies(){
   return '<line x1="'+x+'" x2="'+x+'" y1="'+y[k]+'" y2="191" stroke="#9cb1c8" stroke-dasharray="4 5"/><circle cx="'+x+'" cy="'+y[k]+'" r="18" fill="'+(k===2?'#007661':'#143d78')+'" stroke="white" stroke-width="3"/><text x="'+x+'" y="'+(y[k]+6)+'" font-size="17" text-anchor="middle" fill="white" font-weight="700">'+set.length+'</text>'
  }).join('');
  const chart='<div class="jcScroll"><div class="jcBody"><svg viewBox="0 0 1000 194" role="img" aria-label="Earnings stages. Counts and companies are listed below."><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#b7d7ff" stop-opacity=".6"/><stop offset="1" stop-color="#edf6ff" stop-opacity=".15"/></linearGradient></defs><rect x="402" width="196" height="194" fill="#e4f7f0" rx="12"/><path d="M20 47 Q60 71 100 88 C190 126 220 144 300 153 Q400 165 500 144 C575 129 641 104 700 83 S834 33 900 22 Q938 15 981 12 V194 H20Z" fill="url(#fade)"/><path d="M20 47 Q60 71 100 88 C190 126 220 144 300 153 Q400 165 500 144 C575 129 641 104 700 83 S834 33 900 22 Q938 15 981 12" fill="none" stroke="#275fa7" stroke-width="5" stroke-linecap="round"/><path d="M405 157 Q453 154 500 144 Q548 134 595 119" fill="none" stroke="#007661" stroke-width="6"/><text x="500" y="35" text-anchor="middle" fill="#006b55" font-size="14" font-weight="700">REVIEW FIRST</text>'+marks+'</svg><div class="jcColumns">'+sets.map((set,k)=>'<div><h3>J'+(k+1)+' · '+labels[1][k]+'</h3>'+set.map(item).join('')+'</div>').join('')+'</div></div></div>';
- panel.innerHTML=head+'<div class="jcBox"><div class="key">'+(only?'IT · All five themes':'J2 and J3 sectors')+' · '+list.length+' companies · '+b.months[7]+'</div><h2>Operating profit acceleration</h2><p>Select a company to see its quarterly results and microsector.</p>'+(only?'<p>Rounded ₹ crore figures. ESDS has five quarters. Private participants are shown separately.</p>':'')+''+chart+(remaining.length?'<p>Unstaged · Private or missing comparisons</p><div class="grid">'+remaining.map(item).join('')+'</div>':'')+'</div>'+(active?'<article id="evidence"><h2>'+companyName(active)+' <span class="pill">'+active.ticker+'</span></h2>'+detailHTML(active)+'</article>':'')+rules;
+ panel.innerHTML=head+'<div class="jcBox"><div class="key">'+(only?(scope===2?'Healthcare · All ten themes':'IT · All five themes'):'J2 and J3 sectors')+' · '+list.length+' companies · '+b.months[7]+'</div><h2>Operating profit acceleration</h2><p>Select a company to see its quarterly results and microsector.</p>'+(only&&scope===2?'<p>36 representatives · Results through Sep 2026. MAXHEALTH, BAJAJHCARE, ALIVUS and VIJAYA use standalone figures. Others use consolidated results. Open a name for quarterly comparisons.</p>':only?'<p>Rounded ₹ crore figures. ESDS has five quarters. Private participants are shown separately.</p>':'')+''+chart+(remaining.length?'<p>Unstaged · Private or missing comparisons</p><div class="grid">'+remaining.map(item).join('')+'</div>':'')+'</div>'+(active?'<article id="evidence"><h2>'+companyName(active)+' <span class="pill">'+active.ticker+'</span></h2>'+detailHTML(active)+'</article>':'')+rules;
 }
-function chooseCompany(i){companyPick=current().all.concat(current().itCompanies||[])[i].ticker;draw();$('#evidence').scrollIntoView({block:'start'})}
+function chooseCompany(i){companyPick=researchPool(current())[i].ticker;draw();$('#evidence').scrollIntoView({block:'start'})}
 function inspectTheme(i){
  pick=i;draw();document.getElementById('evidence').scrollIntoView({block:'nearest'});
 }
 function drawCurve(rows){
  const period=reviews[q.selectedIndex]||{};
- const only=itOnly&&current()?.itCompanies;const all=rows.filter(r=>!only||r.g===3).map(r=>({...r,v:period[r.a[0]]}));
+ const only=scope&&current()?.itCompanies;const all=rows.filter(r=>!only||r.g===scope).map(r=>({...r,v:period[r.a[0]]}));
  if(!all.length){panel.innerHTML=modeNav(false)+legend(0)+'<div class="lead">No research added for this quarter yet.</div>';return}
  const query=input.value.trim().toLowerCase();
  const visible=all.filter(r=>!query||r.a.flat(3).join(' ').toLowerCase().includes(query));
@@ -3574,30 +6292,51 @@ function drawCurve(rows){
   const {a,i,g,v}=active;
   evidence='<article id="evidence"><div class="key">'+groups[g]+' · '+(v?stages[v[0]]:'Awaiting review')+' · '+a[3].length+' companies</div><h2>'+a[0]+'</h2><div class="jcFacts"><p><b>Why here</b>'+(v?v[2]:'No dated evidence yet.')+'</p><p><b>What to verify</b>'+(v?v[3]:a[2])+'</p></div><div class="row">'+(v?'<a href="'+v[4]+'" target="_blank" rel="noopener noreferrer">Source disclosure ↗</a>':'')+'<button onclick="view('+i+')">Explore companies →</button></div></article>'
  }
- panel.innerHTML=modeNav(false)+legend(0)+'<div class="jcBox"><div class="row"><div><div class="key">'+(only?'IT':'All categories')+' · '+visible.length+' themes</div><h2>Commercial J-curve</h2></div><button id="focusToggle" aria-pressed="'+focusOnly+'" onclick="focusOnly=!focusOnly;pick=-1;draw()">'+(focusOnly?'Show all stages':'Inflection only · '+sets[2].length)+'</button></div><p>' + current().review + ' review · Indicative stages based on company disclosures. Select a theme to see the evidence.</p>'+
+ panel.innerHTML=modeNav(false)+legend(0)+'<div class="jcBox"><div class="row"><div><div class="key">'+(only?groups[scope]:'All categories')+' · '+visible.length+' themes</div><h2>Commercial J-curve</h2></div><button id="focusToggle" aria-pressed="'+focusOnly+'" onclick="focusOnly=!focusOnly;pick=-1;draw()">'+(focusOnly?'Show all stages':'Inflection only · '+sets[2].length)+'</button></div><p>' + (only?'2 Jan 2027':current().review) + ' review · Indicative stages based on company disclosures. Select a theme to see the evidence.</p>'+
  (!options.length?'<div class="lead">No matching themes in this view.</div>':focusOnly?'<div class="jcShort">'+sets[2].map(item).join('')+'</div>':chart)+
  (!focusOnly&&missing.length?'<h3>Awaiting review</h3>'+missing.map(item).join(''):'')+
  '<small>Left to right · Commercial progress. Height illustrates the investment and payback cycle. Numbers count themes, not scores.</small></div>'+evidence+
  '<details class="jcBox"><summary>How we place a theme</summary><p>Build-out covers new investment and testing. Approaching means trials, orders or capacity with delivery still to prove. Inflection flags early conversion into shipments, earnings or a new contracted programme. Scaling reflects substantial realised business. Established means a large existing commercial base.</p><p>These are research judgements, often based on one company. Review other suppliers, repeat demand and cash margins before shortlisting. An inflection is a candidate for investigation, not a buy signal. Research priorities on the cards stay independent.</p></details>'
 }
 
-let group=new URLSearchParams(location.search).get('sector')==='IT'?3:0,detail=-1;
-let itOnly=group===3;
-function scopeIT(on){itOnly=on;pick=-1;companyPick='';focusOnly=false;input.value='';group=on?3:0;draw()}
-function seeIT(target,t=''){itOnly=true;group=3;companyPick=t;pick=-1;if(location.hash==='#'+target)route(target);else location.hash=target}
-function itLinks(){return '<div class="switch"><a href="#jcurve" onclick="seeIT(&quot;jcurve&quot;);return false">Sector J-curve</a><a href="#company" onclick="seeIT(&quot;company&quot;);return false">Company J-curve</a></div>'}
-function itStage(t){
- const b=current(),x=b.itCompanies.find(c=>c.ticker===t);
- if(x.privateCompany)return '<p>Private · Earnings stage unavailable</p>';
- return '<button onclick="seeIT(&quot;company&quot;,&quot;'+t+'&quot;)">Company '+transition(x)+' →</button>'
+let group=Math.max(0,groups.indexOf(new URLSearchParams(location.search).get('sector'))),detail=-1;
+let scope=[2,3].includes(group)?group:0;
+function switchScope(n){scope=n;pick=-1;companyPick='';focusOnly=false;input.value='';group=n;draw()}
+function seeResearch(target,t='',n=group){scope=group=n;companyPick=t;pick=-1;if(location.hash==='#'+target)route(target);else location.hash=target}
+function itLinks(){return '<div class="switch"><a href="#jcurve" onclick="seeResearch(&quot;jcurve&quot;);return false">Sector J-curve</a><a href="#company" onclick="seeResearch(&quot;company&quot;);return false">Company J-curve</a></div>'}
+function researchPool(b){return b.all.concat(b.itCompanies||[],b.hcCompanies||[])}
+function healthTable(quotes){
+ const b=current();
+ return '<div class="jcScroll"><table class="hct"><thead><tr><th>Company</th><th>Close ₹</th><th>1D</th><th>5D</th><th>RVOL</th><th>Company J</th><th>Source</th></tr></thead><tbody>'+quotes.map(([t,price,day,five,rv,vol,avg])=>{
+  const x=b.hcCompanies.find(z=>z.ticker===t);
+  return '<tr><td>'+(x?'<button onclick="seeResearch(&quot;company&quot;,&quot;'+t+'&quot;,2)">'+(x.rank?'#'+x.rank+' ':'')+t+'</button>':t)+'</td><td>'+price.toFixed(2)+'</td><td>'+pct(day)+'</td><td>'+pct(five)+'</td><td class="'+(rv>=1&&day>0&&five>0?'hcUp':'')+'" title="'+vol+' shares vs '+avg+' average">'+rv.toFixed(2)+'×</td><td>'+(x?transition(x):'—')+'</td><td>'+link('https://stockanalysis.com/quote/nse/'+t+'/history/','NSE history')+'</td></tr>'
+ }).join('')+'</tbody></table></div>'
 }
-function go(i){itOnly=i===3;companyPick='';group=i;detail=-1;input.value='';draw();window.scrollTo(0,0)}
-function view(i){detail=i;draw();window.scrollTo(0,0)}
+function healthHead(){
+ const top=current().hcCompanies.filter(x=>x.rank).sort((a,b)=>a.rank-b.rank);
+ return '<div class="jcBox"><div class="key">1 Jan 2027 · NSE close</div><h2>Healthcare · Top 10 by price and volume</h2><p>Five of these ten traded above average volume. Three reached 1.5×. Select a ticker for its earnings history.</p>'+healthTable(top.map(x=>x.quote))+'<details><summary>How the rankings work</summary><p>RideWinners All Cap through the 2 Jan snapshot. The weekly list covers 28–31 Dec. The score weights 1W, 1M and 1Q Pulse at 50%, 30% and 20%. Five-session breadth breaks ties. Darker green shows stronger relative Pulse. All ten are screening candidates. A single operating example does not establish a sector-wide inflection. The two lower scores were Animal Health (5.3) and Pharma MNC (4.2).</p><p>104 sampled NSE shares across the ten selected tiles. Require positive 1-day and 5-session returns and at least ₹10 crore in closing price × volume. Rank by 1 Jan volume divided by the preceding 20 sessions’ average. Five-session returns use 24 Dec closes. Below 1× is watch only. This is a separate screen from the archived quarterly Top 10.</p><p>37 representative companies have earnings curves through Sep 2026. J stages use the portal’s five-stage scale. Pulse is attention, not a return or a measure of profitability.</p>'+link('https://ridewinners.com/pulse?startDate=2026-12-26&endDate=2027-01-02&timeTab=1wk&view=grid','Weekly Pulse')+'</details></div>'
+}
+function healthTag(a){
+ const c=a.score>=18?'#08563f':a.score>=13?'#157457':'#d9f1e6';
+ return '<div class="hcTag" style="background:'+c+';color:'+(a.score>=13?'white':'#104531')+'">#'+(current().healthcare.indexOf(a)+1)+' · '+a.meta[1]+' · Pulse '+a.score.toFixed(1)+' · '+a.up+'/'+a.n+' up in 5 sessions</div><small>1W / 1M / 1Q · '+a.pulse.join(' / ')+'</small>'
+}
+function healthStudy(a){
+ const [title,short,j,why,filing,watch,m,f,force]=a.meta;
+ const notes=['Technology','Cost economics','Regulation','Capability','Paid adoption','Productive investment'];
+ return '<div class="jcBox">'+healthTag(a)+'<h2>'+short+' · Sector J'+j+'</h2><p>'+why+' '+link(a.src,'Operating evidence')+'</p><p>'+filing+' '+link(a.doc,'IPO filing')+'</p><h3>Six inflection markers</h3><div class="hcChecks">'+notes.map((s,i)=>'<span class="'+(m[i]==='G'?'hcUp':'hcWatch')+'">'+s+' · '+(m[i]==='G'?'Favourable':'Developing')+'</span>').join('')+'</div><h3>Porter’s five forces · 5 is most defensible</h3><p>'+['Entry barriers','Supplier leverage defence','Buyer leverage defence','Substitute defence','Rivalry defence'].map((s,i)=>s+' '+f[i]+'/5').join(' · ')+'</p><p>'+force+' Ratings are research judgements for the focus activity.</p><details><summary>Price and volume · '+a.n+' sampled shares · 1 Jan 2027</summary>'+healthTable(a.quotes)+'</details></div>'
+}
+function itStage(t){
+ const b=current(),x=researchPool(b).find(c=>c.ticker===t);
+ if(x.privateCompany)return '<p>Private · Earnings stage unavailable</p>';
+ return '<button onclick="seeResearch(&quot;company&quot;,&quot;'+t+'&quot;)">Company '+transition(x)+' →</button>'
+}
+function go(i){scope=[2,3].includes(i)?i:0;companyPick='';group=i;detail=-1;input.value='';draw();window.scrollTo(0,0)}
+function view(i){if(i>=0&&[2,3].includes(current().rows[i][0]))scope=group=current().rows[i][0];detail=i;draw();window.scrollTo(0,0)}
 function closeSearch(){input.value='';form.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();draw()}
 toggle.onclick=()=>{if(!form.hidden)return closeSearch();form.hidden=false;toggle.setAttribute('aria-expanded','true');input.focus()};
 document.onkeydown=e=>{if(e.key==='Escape'&&!form.hidden){e.preventDefault();closeSearch()}};
 form.onsubmit=e=>e.preventDefault();input.oninput=()=>{detail=-1;draw()};q.onchange=()=>{pick=-1;companyPick='';starOnly=false;focusOnly=false;go(group)};
-$('.brand').onclick=e=>{group=0;route('')};
+$('.brand').onclick=e=>{scope=group=0;route('')};
 function draw(){
  sources=current()?.sources||[];
  const rows=quarters[q.selectedIndex].map(([g,...a],i)=>({a,i,g}));
@@ -3614,10 +6353,10 @@ function draw(){
  const term=input.value.trim().toLowerCase();
  if(detail>=0){
  const [name,desc,question,companies]=rows[detail].a;
- panel.innerHTML='<button class="back" onclick="view(-1)">← Back to '+(dvPage==='sunrise'?'watchlist':curve?'J-curve':'themes')+'</button><div class="key">'+groups[rows[detail].g]+' · '+companies.length+' companies'+(detail<2?' · Priority 0'+(detail+1):'')+'</div><h1>'+name+'</h1>'+(rows[detail].g===3&&current().itCompanies?itLinks()+'<p>Sector '+badge(current().reviews[name][0]+1)+' · Porter '+rows[detail].a[4]+'/25 · Company results through Sep 2026</p>':'')+'<div class="lead"><span class="key">Research question</span><p>'+question+'</p></div><div class="grid">'+companies.map(([ticker,n,model,scope,role,ref])=>'<article class="card"><div class="row"><span class="pill">'+ticker+'</span><small>'+model+'</small></div><h2>'+n+'</h2><p><b>Business model</b>'+(role?scope:model)+'</p><p><b>'+(role?'How it participates':'Exposure to verify')+'</b>'+(role||scope)+'</p>'+(rows[detail].g===3&&current().itCompanies?itStage(ticker):'')+(ref?'<div class="foot"><a href="'+sources[ref]+'" target="_blank" rel="noopener noreferrer">Company disclosure ↗</a></div>':'')+'</article>').join('')+'</div>';return}
+ panel.innerHTML='<button class="back" onclick="view(-1)">← Back to '+(dvPage==='sunrise'?'watchlist':curve?'J-curve':'themes')+'</button><div class="key">'+groups[rows[detail].g]+' · '+companies.length+' companies'+(detail<2?' · Priority 0'+(detail+1):'')+'</div><h1>'+name+'</h1>'+([2,3].includes(rows[detail].g)&&current().itCompanies?itLinks()+'<p>Sector '+badge(current().reviews[name][0]+1)+' · Porter '+rows[detail].a[4]+'/25 · Company results through Sep 2026</p>':'')+'<div class="lead"><span class="key">Research question</span><p>'+question+'</p></div>'+(rows[detail].g===2&&current().hcCompanies?healthStudy(current().healthcare[rows[detail].a[5]]):'')+'<div class="grid">'+companies.map(([ticker,n,model,scope,role,ref])=>'<article class="card"><div class="row"><span class="pill">'+ticker+'</span><small>'+model+'</small></div><h2>'+n+'</h2><p><b>Business model</b>'+(role?scope:model)+'</p><p><b>'+(role?'How it participates':'Exposure to verify')+'</b>'+(role||scope)+'</p>'+([2,3].includes(rows[detail].g)&&current().itCompanies?itStage(ticker):'')+(ref?'<div class="foot"><a href="'+sources[ref]+'" target="_blank" rel="noopener noreferrer">'+(rows[detail].g===2?'Quarterly results':'Company disclosure')+' ↗</a></div>':'')+'</article>').join('')+'</div>';return}
  const list=rows.filter(r=>term?r.a.flat(3).join(" ").toLowerCase().includes(term):r.g===group);
  const count=new Set(list.flatMap(r=>r.a[3].map(c=>c[0]))).size;
- panel.innerHTML=(group===3&&current()?.itCompanies?itLinks()+'<p>2 Jan 2027 · Select a theme or compare all five. Earnings use rounded ₹ crore figures through Sep 2026.</p>':'')+'<div class="top"><p>'+(term?'Across categories':groups[group])+' · '+list.length+' themes · '+count+' distinct companies</p><small>'+(current()?(group===3&&current().itCompanies?'2 Jan 2027':current().review)+' review':'')+'</small></div>'+(list.length?'<div class="grid">'+list.map(({a:[name,desc,question,c],i,g})=>'<button class="card '+(i===0?'primary':'')+'" onclick="view('+i+')"><div class="row"><span class="pill">'+(i<2?'PRIORITY 0'+(i+1):groups[g].toUpperCase())+'</span><small>'+c.length+' companies</small></div><h2>'+name+'</h2>'+(g===3&&current().itCompanies?badge(current().reviews[name][0]+1):'')+'<p>'+desc+'</p><div class="foot"><span>Explore companies</span><span>→</span></div></button>').join('')+'</div>':'<div class="lead">'+(term?'No matching themes.':'No research added for this selection yet.')+'</div>');
+ panel.innerHTML=(group===2&&current()?.hcCompanies?itLinks()+healthHead():group===3&&current()?.itCompanies?itLinks()+'<p>2 Jan 2027 · Select a theme or compare all five. Earnings use rounded ₹ crore figures through Sep 2026.</p>':'')+'<div class="top"><p>'+(term?'Across categories':groups[group])+' · '+list.length+' themes · '+count+' distinct companies</p><small>'+(current()?([2,3].includes(group)&&current().itCompanies?'2 Jan 2027':current().review)+' review':'')+'</small></div>'+(list.length?'<div class="grid">'+list.map(({a:[name,desc,question,c],i,g})=>'<button class="card '+(i===0?'primary':'')+'" onclick="view('+i+')"><div class="row"><span class="pill">'+(i<2?'PRIORITY 0'+(i+1):groups[g].toUpperCase())+'</span><small>'+c.length+' companies</small></div><h2>'+name+'</h2>'+([2,3].includes(g)&&current().itCompanies?badge(current().reviews[name][0]+1):'')+'<p>'+desc+'</p>'+(g===2&&current().hcCompanies?healthTag(current().healthcare[rows[i].a[5]]):'')+'<div class="foot"><span>Explore companies</span><span>→</span></div></button>').join('')+'</div>':'<div class="lead">'+(term?'No matching themes.':'No research added for this selection yet.')+'</div>');
 }
 draw();
 </script></body></html>`;
@@ -3629,7 +6368,7 @@ export default {
     const settings = await env.DB.prepare('SELECT name, tagline FROM site_settings WHERE id = 1').first();
     if (!settings) return new Response('Setup incomplete',{status:503});
     const history=await archive(env.DB);const weeks=await weeklyArchive(env.DB,history);
-    return new Response(request.method === 'HEAD' ? null : page(settings,history.map(withIT),weeks),{headers:{
+    return new Response(request.method === 'HEAD' ? null : page(settings,history.map(withIT).map(withHealth),weeks),{headers:{
       'Content-Type':'text/html; charset=utf-8',
       'Cache-Control':'no-store',
       'X-Robots-Tag':'noindex, nofollow',
