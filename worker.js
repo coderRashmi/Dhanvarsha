@@ -2530,6 +2530,668 @@ async function weeklyArchive(db,history){
  if(!rows.some(r=>r.week===w.date))throw Error('Weekly snapshot missing');
  return rows.map(r=>JSON.parse(r.snapshot));
 }
+
+// Add IT to the research views only. Keep frozen D1 rankings and weekly inputs intact.
+const itResearch={
+ "data": [
+  [
+   "AI GPU Cloud Infrastructure",
+   "GPU cloud",
+   "4",
+   "On-demand computing for AI training and inference",
+   "E2E revenue rose 411% YoY in Q2 FY27. Installed capacity alone cannot establish returns.",
+   "Track billed hours and cash returns after hardware replacement.",
+   "14",
+   [
+    [
+     "E2E",
+     "E2E Networks",
+     "GPU cloud",
+     "Rents accelerated computing capacity.",
+     "Check revenue per GPU and renewal pricing. Standalone results.",
+     "g"
+    ],
+    [
+     "ESDS",
+     "ESDS Software Solution",
+     "Cloud operator",
+     "Sells managed cloud services.",
+     "Sydney GPU service began 1 Jan 2027, after the earnings window. Only five quarters available.",
+     "ee"
+    ],
+    [
+     "YOTTA",
+     "Yotta Data Services",
+     "Private",
+     "Provides data centres and GPU services.",
+     "Compare contract duration with hardware replacement cycles.",
+     "yo"
+    ],
+    [
+     "NXTGEN",
+     "NxtGen",
+     "Private",
+     "Provides enterprise cloud computing.",
+     "IndiaAI provider. Verify billed usage and contract economics.",
+     "ney"
+    ]
+   ]
+  ],
+  [
+   "Alternative Investment Fund Technology & Administration",
+   "AIF administration",
+   "4",
+   "Fund accounting, investor records and reporting",
+   "CAMS Alternatives grew revenue 22% YoY with 54 new mandates in Q2 FY27.",
+   "Track administration revenue per active fund.",
+   "20",
+   [
+    [
+     "KFINTECH",
+     "KFin Technologies",
+     "Fund services",
+     "Runs investor administration platforms.",
+     "Check conversion of new AIF mandates into recurring fees.",
+     "k"
+    ],
+    [
+     "CAMS",
+     "CAMS",
+     "Fund services",
+     "Processes investment records for fund managers.",
+     "Monitor alternatives separately from mutual fund servicing.",
+     "cam"
+    ],
+    [
+     "ORBIS",
+     "Orbis Financial",
+     "Private",
+     "Provides fund administration and custody.",
+     "AIF accounting is part of a wider securities services business.",
+     "orb"
+    ]
+   ]
+  ],
+  [
+   "AI-enabled Healthcare Revenue Cycle Management",
+   "Healthcare RCM",
+   "3",
+   "Eligibility, claims, billing and collections",
+   "Firstsource is adding voice automation to patient access. IKS growth includes TruBridge.",
+   "Check denial rates, collections and organic profit per employee.",
+   "18",
+   [
+    [
+     "IKS",
+     "IKS Health",
+     "Provider workflows",
+     "Provides healthcare administration technology.",
+     "Separate TruBridge acquisition effects from organic adoption.",
+     "ik"
+    ],
+    [
+     "FSL",
+     "Firstsource Solutions",
+     "Revenue cycle services",
+     "Manages patient access and billing.",
+     "Track voice AI deployment and cost per claim.",
+     "fs"
+    ],
+    [
+     "SAGILITY",
+     "Sagility India",
+     "Adjacent exposure",
+     "Serves healthcare payers and providers.",
+     "Provider services are a minority of sales. AI revenue remains unverified.",
+     "sg"
+    ]
+   ]
+  ],
+  [
+   "Enterprise AI & Decision Intelligence",
+   "Enterprise AI",
+   "3",
+   "Predictive models in enterprise workflows",
+   "Fractal reported 19.8% revenue growth and 10.3% at constant currency in Q2 FY27.",
+   "Check paid production deployments and repeat revenue beyond pilots.",
+   "16",
+   [
+    [
+     "FRACTAL",
+     "Fractal Analytics",
+     "Decision intelligence",
+     "Builds enterprise AI applications.",
+     "Track recurring platform sales and client expansion.",
+     "f"
+    ],
+    [
+     "PERSISTENT",
+     "Persistent Systems",
+     "AI engineering",
+     "Integrates cloud and AI into enterprise systems.",
+     "Look for reusable software and operating leverage.",
+     "pers"
+    ],
+    [
+     "COFORGE",
+     "Coforge",
+     "AI implementation",
+     "Builds governed AI platforms.",
+     "Separate deployment wins from acquisition effects.",
+     "co"
+    ]
+   ]
+  ],
+  [
+   "Software-Defined Vehicle Engineering",
+   "Vehicle software",
+   "3",
+   "Embedded software and safety-critical validation",
+   "KPIT won $213m in engagements in Q2 FY27 while constant-currency revenue grew 0.2% YoY.",
+   "Track production launches and conversion of contracts into revenue.",
+   "17",
+   [
+    [
+     "KPITTECH",
+     "KPIT Technologies",
+     "Mobility engineering",
+     "Integrates vehicle software.",
+     "Monitor order conversion and constant-currency sales.",
+     "kp"
+    ],
+    [
+     "TATAELXSI",
+     "Tata Elxsi",
+     "Validation systems",
+     "Offers embedded engineering and product design.",
+     "AVENIR supports vehicle software development and testing. Standalone results.",
+     "ved"
+    ],
+    [
+     "TATATECH",
+     "Tata Technologies",
+     "Automotive engineering",
+     "Provides vehicle product development.",
+     "Track deployments of safety-critical embedded software.",
+     "te"
+    ]
+   ]
+  ]
+ ],
+ "urls": {
+  "g": "https://e2e-mainsite-ui.objectstore.e2enetworks.net/Company-Information/press-release/2026/Press_Release_16-10-2026.pdf#page=2",
+  "ee": "https://nsearchives.nseindia.in/corporate/ESDS_01012027084657_ESDS_Commencement_Commercial_Operations_BSE_NSE.pdf#page=1",
+  "yo": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/YottaAICloudAndDataCentresPrivateLimited_July%2029_%202026_RR_400745.html",
+  "ney": "https://www.compute.indiaai.gov.in/login",
+  "k": "https://nsearchives.nseindia.in/corporate/KFINTECHNSE_26102026203237_Intimation.pdf#page=8",
+  "cam": "https://digital.camsonline.com/cams/documents/analyst_meet/CAMS%20Earnings%20Presentation%20Q2%20FY%2727_opt.pdf#page=7",
+  "orb": "https://orbisfinancial.in/fund-accounting/",
+  "ik": "https://nsearchives.nseindia.com/corporate/IKS2006_05112026221504_20261105PressReleaseSEUpload.pdf#page=2",
+  "fs": "https://www.firstsource.com/newsroom/press-releases/firstsource-and-prosper-ai-partner-to-enhance-healthcare-rcm-with-voice-ai",
+  "sg": "https://nsearchives.nseindia.in/corporate/SAGILITY_22102026182936_IntimationInvestorPresentationsigned.pdf#page=5",
+  "f": "https://fractal.ai/docs/Investor-Relations/Financial-Statements-and-Annual-Reports/2027/Q2/Fractal-Financial-Handbook-Q2-27.pdf#page=2",
+  "pers": "https://www.persistent.com/wp-content/uploads/2026/12/160-FS-Consolidated-Financial-Data-for-quarter-and-half-year-ended-15-Oct-2026.pdf#page=23",
+  "co": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q2FY27-October-23-2026.pdf#page=7",
+  "kp": "https://www.kpit.com/investor-overview/",
+  "ved": "https://www.tataelxsi.com/platforms/tata-elxsi-avenir-sdv-product-suite",
+  "te": "https://ttlwebassets.tatatechnologies.com/app/uploads/2024/01/Press-Release-TTL-and-WITTENSTEIN-High-Integrity-Systems-announce-strategic-partnership-to-advance-SDV-development.pdf#page=2"
+ },
+ "history": {
+  "E2E": [
+   [
+    42,
+    25
+   ],
+   [
+    33,
+    13
+   ],
+   [
+    36,
+    11
+   ],
+   [
+    44,
+    18
+   ],
+   [
+    70,
+    40
+   ],
+   [
+    96,
+    58
+   ],
+   [
+    157,
+    118
+   ],
+   [
+    224,
+    171
+   ]
+  ],
+  "ESDS": [
+   null,
+   null,
+   [
+    125,
+    52
+   ],
+   [
+    94,
+    49
+   ],
+   null,
+   [
+    168,
+    103
+   ],
+   [
+    134,
+    56
+   ],
+   [
+    138,
+    58
+   ]
+  ],
+  "KFINTECH": [
+   [
+    290,
+    131
+   ],
+   [
+    283,
+    122
+   ],
+   [
+    274,
+    114
+   ],
+   [
+    309,
+    136
+   ],
+   [
+    371,
+    152
+   ],
+   [
+    347,
+    128
+   ],
+   [
+    357,
+    122
+   ],
+   [
+    402,
+    161
+   ]
+  ],
+  "CAMS": [
+   [
+    370,
+    173
+   ],
+   [
+    356,
+    159
+   ],
+   [
+    354,
+    154
+   ],
+   [
+    377,
+    168
+   ],
+   [
+    390,
+    179
+   ],
+   [
+    395,
+    183
+   ],
+   [
+    395,
+    182
+   ],
+   [
+    414,
+    190
+   ]
+  ],
+  "IKS": [
+   [
+    657,
+    181
+   ],
+   [
+    724,
+    226
+   ],
+   [
+    740,
+    238
+   ],
+   [
+    781,
+    270
+   ],
+   [
+    815,
+    279
+   ],
+   [
+    858,
+    295
+   ],
+   [
+    894,
+    290
+   ],
+   [
+    1592,
+    442
+   ]
+  ],
+  "FSL": [
+   [
+    2102,
+    318
+   ],
+   [
+    2161,
+    333
+   ],
+   [
+    2218,
+    347
+   ],
+   [
+    2312,
+    376
+   ],
+   [
+    2443,
+    403
+   ],
+   [
+    2583,
+    430
+   ],
+   [
+    2725,
+    451
+   ],
+   [
+    2826,
+    471
+   ]
+  ],
+  "SAGILITY": [
+   [
+    1453,
+    392
+   ],
+   [
+    1568,
+    373
+   ],
+   [
+    1539,
+    346
+   ],
+   [
+    1658,
+    415
+   ],
+   [
+    1971,
+    511
+   ],
+   [
+    2024,
+    485
+   ],
+   [
+    1963,
+    438
+   ],
+   [
+    2032,
+    512
+   ]
+  ],
+  "FRACTAL": [
+   [
+    707,
+    86
+   ],
+   [
+    758,
+    122
+   ],
+   [
+    760,
+    80
+   ],
+   [
+    798,
+    75
+   ],
+   [
+    854,
+    110
+   ],
+   [
+    886,
+    173
+   ],
+   [
+    912,
+    120
+   ],
+   [
+    956,
+    127
+   ]
+  ],
+  "PERSISTENT": [
+   [
+    3062,
+    538
+   ],
+   [
+    3242,
+    584
+   ],
+   [
+    3334,
+    612
+   ],
+   [
+    3581,
+    683
+   ],
+   [
+    3778,
+    733
+   ],
+   [
+    4056,
+    768
+   ],
+   [
+    4303,
+    697
+   ],
+   [
+    4664,
+    633
+   ]
+  ],
+  "COFORGE": [
+   [
+    3258,
+    435
+   ],
+   [
+    3422,
+    527
+   ],
+   [
+    3704,
+    577
+   ],
+   [
+    4016,
+    759
+   ],
+   [
+    4232,
+    723
+   ],
+   [
+    4450,
+    876
+   ],
+   [
+    5528,
+    1058
+   ],
+   [
+    6171,
+    1223
+   ]
+  ],
+  "KPITTECH": [
+   [
+    1478,
+    306
+   ],
+   [
+    1528,
+    323
+   ],
+   [
+    1539,
+    295
+   ],
+   [
+    1588,
+    298
+   ],
+   [
+    1617,
+    311
+   ],
+   [
+    1711,
+    317
+   ],
+   [
+    1675,
+    257
+   ],
+   [
+    1691,
+    267
+   ]
+  ],
+  "TATAELXSI": [
+   [
+    939,
+    247
+   ],
+   [
+    908,
+    208
+   ],
+   [
+    892,
+    187
+   ],
+   [
+    918,
+    193
+   ],
+   [
+    953,
+    222
+   ],
+   [
+    994,
+    245
+   ],
+   [
+    1021,
+    216
+   ],
+   [
+    1056,
+    231
+   ]
+  ],
+  "TATATECH": [
+   [
+    1317,
+    234
+   ],
+   [
+    1286,
+    233
+   ],
+   [
+    1244,
+    200
+   ],
+   [
+    1323,
+    208
+   ],
+   [
+    1366,
+    193
+   ],
+   [
+    1572,
+    252
+   ],
+   [
+    1665,
+    267
+   ],
+   [
+    1699,
+    273
+   ]
+  ]
+ }
+};
+function withIT(b){
+ if(b.id!=='2027Q4'||b.rows.some(r=>r[0]===3))return b;
+ const rows=[],reviews={},proof={},codes={},sources=b.sources.slice();
+ for(const [title,short,stage,desc,why,watch,porter,companies] of itResearch.data){
+  const key=title.startsWith('AI-enabled')?'fs':title.startsWith('Alternative')?'cam':companies[0][5];
+  reviews[title]=[Number(stage)-1,short,why,watch,itResearch.urls[key]];
+  const members=companies.map(([t,name,model,business,role,k])=>{
+   const url=itResearch.urls[k];
+   codes[t]=t;
+   proof[t]=[model==='Private'?'Private participant':model==='Adjacent exposure'?'Adjacent':'Confirmed',role,url];
+   return [t,name,model,business,role,String(sources.push(url)-1)];
+  });
+  rows.push([3,title,desc,watch,members,porter]);
+ }
+ const it=analyse({rows,reviews,codes,history:itResearch.history});
+ const itCompanies=it.all.map(x=>({...x,i:b.rows.length+x.i,privateCompany:!it.history[x.ticker]}));
+ return {...b,rows:b.rows.concat(rows),sources,itCompanies,
+  reviews:{...b.reviews,...reviews},history:{...b.history,...it.history},
+  earnings:{...b.earnings,...it.earnings},codes:{...b.codes,...codes},proof:{...b.proof,...proof}};
+}
 function page(settings,history,weeks) {
   const name = escapeText(settings.name);
   const tagline = escapeText(settings.tagline);
@@ -2587,7 +3249,7 @@ function drawIPO(){
  const list=(pipeline[q.selectedIndex]||[]).slice(0,10);
  const cards=list.filter(r=>matches(r.slice(0,5).join(' '))).map(([name,sector,status,fact,next,label,url])=>
  '<article class="card"><div class="row"><span class="pill">'+status+'</span><small>'+sector+'</small></div><h2>'+name+'</h2><p>'+fact+'</p><p><b>Next milestone</b>'+next+'</p><div class="foot">'+link(url,label)+'</div></article>').join('');
- panel.innerHTML='<div class="lead"><div class="key">Future opportunities · '+list.length+' / 10</div><p>'+(list.length?'' + current().review + ' review · Private watch means no public issue has been confirmed.':'No IPO research saved for this quarter.')+'</p></div><div class="grid">'+(cards|| (list.length?'<p>No matches in this watchlist.</p>':''))+'</div>';
+ panel.innerHTML='<div class="lead"><div class="key">Future opportunities · '+list.length+' / 10</div><p>'+(list.length?'' + (only?'2 Jan 2027':current().review) + ' review · Private watch means no public issue has been confirmed.':'No IPO research saved for this quarter.')+'</p></div><div class="grid">'+(cards|| (list.length?'<p>No matches in this watchlist.</p>':''))+'</div>';
 }
 
 const signed=n=>(n>0?'+':'')+n.toFixed(1);
@@ -2607,7 +3269,7 @@ let sources=[],starOnly=false,companyPick='',storageMessage='';
 const labels=[['Formation','Approaching','Inflection','Scaling','Maturity'],['Investment','Conversion','Inflection','Sustained','Cooling']];
 const notes=[['Capacity takes shape','Orders start','Adoption accelerates','Demand expands','Growth normalises'],['Loss or break-even','First gain or recovery','Profit growth accelerates','Repeated growth','Growth slows or stalls']];
 const stages=labels[0];
-const modeNav=co=>'<div class="switch"><a href="#jcurve" aria-current="'+(!co)+'">Sector J-curve</a><a href="#company" aria-current="'+co+'">Company J-curve</a></div>';
+const modeNav=co=>(current()?.itCompanies?'<div class="row"><button aria-pressed="'+(!itOnly)+'" onclick="scopeIT(false)">All categories</button><button aria-pressed="'+itOnly+'" onclick="scopeIT(true)">IT · 5 themes</button></div>':'')+'<div class="switch"><a href="#jcurve" aria-current="'+(!co)+'">Sector J-curve</a><a href="#company" aria-current="'+co+'">Company J-curve</a></div>';
 const legend=co=>'<div class="legend">'+labels[co].map((l,i)=>'<div><b>J'+(i+1)+' · '+l+'</b><small>'+notes[co][i]+'</small></div>').join('')+'</div>';
 const badge=n=>n?'<span class="pill j'+n+'">J'+n+'</span>':'—';
 const pct=n=>n==null?'—':signed(n)+'%';
@@ -2631,7 +3293,7 @@ function transition(x){
 }
 function detailHTML(x){
  const b=current(),t=x.ticker,r=b.earnings[t],p=b.proof[t],m=x.m;
- const url='https://www.screener.in/company/'+encodeURIComponent(b.codes[t]||t)+'/'+(['MACPOWER','INVPRECQ','INDNIPPON'].includes(t)?'':'consolidated/')+'#quarters';
+ const url='https://www.screener.in/company/'+encodeURIComponent(b.codes[t]||t)+'/'+(['MACPOWER','INVPRECQ','INDNIPPON','TATAELXSI','E2E'].includes(t)?'':'consolidated/')+'#quarters';
  const body=r?r.changes.map((c,j)=>{
   const old=b.history[t][j],now=b.history[t][j+4];
   const pair=k=>(old?.[k]??'—')+' → '+(now?.[k]??'—');
@@ -2641,7 +3303,7 @@ function detailHTML(x){
  (r?'<div class="row"><h2>'+transition(x)+' &nbsp; '+r.marks[3][1]+'</h2><small>'+b.history[t].filter(Boolean).length+' / 8 quarters · ₹ crore</small></div><div class="jcScroll"><table><thead><tr><th>Same quarter</th><th>Sales</th><th>Operating profit</th><th>Sales YoY</th><th>Profit YoY</th><th>Margin Δ</th><th>Stage</th></tr></thead><tbody>'+body+'</tbody></table></div>':'')+
  (m?'<p>'+m.pass+' / 4 earnings checks · '+m.checks.map((ok,j)=>(ok?'✓ ':'× ')+['Sales','Operating profit','Margin','Two-quarter profit'][j]).join(' · ')+'</p>':'')+
  '<p>Company results may include other segments. Participation confirms exposure only. '+(r?.marks[3][0]===5?'Review weakening performance before considering an entry.':'')+'</p>'+
- '<div class="row"><button onclick="openTheme('+x.i+')">Explore sector →</button>'+link(url,'Quarterly results')+(t==='MTARTECH'?link('https://mtar.in/wp-content/uploads/2026/10/MTAR-Presentation-Q2FY27.pdf#page=12','Issuer EBITDA'):'')+'</div></div>';
+ '<div class="row"><button onclick="openTheme('+x.i+')">Explore sector →</button>'+(x.privateCompany?'Private · No comparable quarterly series':link(url,'Quarterly results'))+(t==='MTARTECH'?link('https://mtar.in/wp-content/uploads/2026/10/MTAR-Presentation-Q2FY27.pdf#page=12','Issuer EBITDA'):'')+'</div></div>';
 }
 const rules='<details class="jcBox"><summary>How eight quarters separate a jump from acceleration</summary><p>Compare four quarters with the same periods a year earlier. The arrows show the previous and latest report stages. Earlier marks are reconstructed from the available window. Profit growth is omitted when the base is zero or negative.</p><p>J1 is a proxy for investment and means non-positive operating profit. J2 flags a recovery or first gain. J3 requires a full window, three consecutive year-on-year gains in both sales and positive operating profit, two successive increases in the profit growth rate and expanding margins in both recent comparisons, latest by at least 0.5 percentage points. The previous stage uses the comparisons available at the time. J4 is repeated growth without that acceleration. J5 flags two slowdowns or stalled sales or profit. These are earnings signals, not proof of investment or maturity.</p><p>Confirmed means a direct product or service. Emerging means an order or qualification. Watch means current exposure is uncertain. Neither the earnings stage nor the evidence label changes the six-point ranking.</p></details>';
 function pvmSignal(d,price,rv){
@@ -2870,26 +3532,28 @@ function companyName(x){
 function drawCompanies(){
  const b=current(),head=modeNav(true)+legend(1);
  if(!b){panel.innerHTML=head+'<p>No snapshot for this quarter.</p>';return}
- const list=b.all.filter(x=>x.timing&&matches([x.ticker,x.name,companyName(x),x.theme].join(' ')));
+ const only=itOnly&&b.itCompanies;
+ const pool=b.all.concat(b.itCompanies||[]);
+ const list=pool.filter(x=>(only?b.itCompanies.includes(x):x.timing)&&matches([x.ticker,x.name,companyName(x),x.theme].join(' ')));
  const sets=labels[1].map((_,k)=>list.filter(x=>b.earnings[x.ticker]?.marks[3][0]===k+1));
  const remaining=list.filter(x=>!b.earnings[x.ticker]?.marks[3][0]);
- const active=list.find(x=>x.ticker===companyPick)||sets[2][0]||list.find(x=>x.m);
- const item=x=>'<button class="jcItem companyLabel" aria-pressed="'+(active===x)+'" onclick="chooseCompany('+b.all.indexOf(x)+')"><strong>'+companyName(x)+'</strong><small>'+x.ticker+'</small></button>';
+ const active=list.find(x=>x.ticker===companyPick)||sets[2][0]||list.find(x=>x.m)||list[0];
+ const item=x=>'<button class="jcItem companyLabel" aria-pressed="'+(active===x)+'" onclick="chooseCompany('+pool.indexOf(x)+')"><strong>'+companyName(x)+'</strong><small>'+x.ticker+'</small></button>';
  const y=[88,153,144,83,22];
  const marks=sets.map((set,k)=>{
   const x=100+200*k;
   return '<line x1="'+x+'" x2="'+x+'" y1="'+y[k]+'" y2="191" stroke="#9cb1c8" stroke-dasharray="4 5"/><circle cx="'+x+'" cy="'+y[k]+'" r="18" fill="'+(k===2?'#007661':'#143d78')+'" stroke="white" stroke-width="3"/><text x="'+x+'" y="'+(y[k]+6)+'" font-size="17" text-anchor="middle" fill="white" font-weight="700">'+set.length+'</text>'
  }).join('');
  const chart='<div class="jcScroll"><div class="jcBody"><svg viewBox="0 0 1000 194" role="img" aria-label="Earnings stages. Counts and companies are listed below."><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#b7d7ff" stop-opacity=".6"/><stop offset="1" stop-color="#edf6ff" stop-opacity=".15"/></linearGradient></defs><rect x="402" width="196" height="194" fill="#e4f7f0" rx="12"/><path d="M20 47 Q60 71 100 88 C190 126 220 144 300 153 Q400 165 500 144 C575 129 641 104 700 83 S834 33 900 22 Q938 15 981 12 V194 H20Z" fill="url(#fade)"/><path d="M20 47 Q60 71 100 88 C190 126 220 144 300 153 Q400 165 500 144 C575 129 641 104 700 83 S834 33 900 22 Q938 15 981 12" fill="none" stroke="#275fa7" stroke-width="5" stroke-linecap="round"/><path d="M405 157 Q453 154 500 144 Q548 134 595 119" fill="none" stroke="#007661" stroke-width="6"/><text x="500" y="35" text-anchor="middle" fill="#006b55" font-size="14" font-weight="700">REVIEW FIRST</text>'+marks+'</svg><div class="jcColumns">'+sets.map((set,k)=>'<div><h3>J'+(k+1)+' · '+labels[1][k]+'</h3>'+set.map(item).join('')+'</div>').join('')+'</div></div></div>';
- panel.innerHTML=head+'<div class="jcBox"><div class="key">J2 and J3 sectors · '+list.length+' companies · '+b.months[7]+'</div><h2>Operating profit acceleration</h2><p>Select a company to see its quarterly results and microsector.</p>'+chart+(remaining.length?'<small>Missing comparisons · '+remaining.map(x=>companyName(x)+' ('+x.ticker+')').join(', ')+'</small>':'')+'</div>'+(active?'<article id="evidence"><h2>'+companyName(active)+' <span class="pill">'+active.ticker+'</span></h2>'+detailHTML(active)+'</article>':'')+rules;
+ panel.innerHTML=head+'<div class="jcBox"><div class="key">'+(only?'IT · All five themes':'J2 and J3 sectors')+' · '+list.length+' companies · '+b.months[7]+'</div><h2>Operating profit acceleration</h2><p>Select a company to see its quarterly results and microsector.</p>'+(only?'<p>Rounded ₹ crore figures. ESDS has five quarters. Private participants are shown separately.</p>':'')+''+chart+(remaining.length?'<p>Unstaged · Private or missing comparisons</p><div class="grid">'+remaining.map(item).join('')+'</div>':'')+'</div>'+(active?'<article id="evidence"><h2>'+companyName(active)+' <span class="pill">'+active.ticker+'</span></h2>'+detailHTML(active)+'</article>':'')+rules;
 }
-function chooseCompany(i){companyPick=current().all[i].ticker;draw();$('#evidence').scrollIntoView({block:'start'})}
+function chooseCompany(i){companyPick=current().all.concat(current().itCompanies||[])[i].ticker;draw();$('#evidence').scrollIntoView({block:'start'})}
 function inspectTheme(i){
  pick=i;draw();document.getElementById('evidence').scrollIntoView({block:'nearest'});
 }
 function drawCurve(rows){
  const period=reviews[q.selectedIndex]||{};
- const all=rows.map(r=>({...r,v:period[r.a[0]]}));
+ const only=itOnly&&current()?.itCompanies;const all=rows.filter(r=>!only||r.g===3).map(r=>({...r,v:period[r.a[0]]}));
  if(!all.length){panel.innerHTML=modeNav(false)+legend(0)+'<div class="lead">No research added for this quarter yet.</div>';return}
  const query=input.value.trim().toLowerCase();
  const visible=all.filter(r=>!query||r.a.flat(3).join(' ').toLowerCase().includes(query));
@@ -2909,15 +3573,24 @@ function drawCurve(rows){
   const {a,i,g,v}=active;
   evidence='<article id="evidence"><div class="key">'+groups[g]+' · '+(v?stages[v[0]]:'Awaiting review')+' · '+a[3].length+' companies</div><h2>'+a[0]+'</h2><div class="jcFacts"><p><b>Why here</b>'+(v?v[2]:'No dated evidence yet.')+'</p><p><b>What to verify</b>'+(v?v[3]:a[2])+'</p></div><div class="row">'+(v?'<a href="'+v[4]+'" target="_blank" rel="noopener noreferrer">Source disclosure ↗</a>':'')+'<button onclick="view('+i+')">Explore companies →</button></div></article>'
  }
- panel.innerHTML=modeNav(false)+legend(0)+'<div class="jcBox"><div class="row"><div><div class="key">All categories · '+visible.length+' themes</div><h2>Commercial J-curve</h2></div><button id="focusToggle" aria-pressed="'+focusOnly+'" onclick="focusOnly=!focusOnly;pick=-1;draw()">'+(focusOnly?'Show all stages':'Inflection only · '+sets[2].length)+'</button></div><p>' + current().review + ' review · Indicative stages based on company disclosures. Select a theme to see the evidence.</p>'+
+ panel.innerHTML=modeNav(false)+legend(0)+'<div class="jcBox"><div class="row"><div><div class="key">'+(only?'IT':'All categories')+' · '+visible.length+' themes</div><h2>Commercial J-curve</h2></div><button id="focusToggle" aria-pressed="'+focusOnly+'" onclick="focusOnly=!focusOnly;pick=-1;draw()">'+(focusOnly?'Show all stages':'Inflection only · '+sets[2].length)+'</button></div><p>' + current().review + ' review · Indicative stages based on company disclosures. Select a theme to see the evidence.</p>'+
  (!options.length?'<div class="lead">No matching themes in this view.</div>':focusOnly?'<div class="jcShort">'+sets[2].map(item).join('')+'</div>':chart)+
  (!focusOnly&&missing.length?'<h3>Awaiting review</h3>'+missing.map(item).join(''):'')+
  '<small>Left to right · Commercial progress. Height illustrates the investment and payback cycle. Numbers count themes, not scores.</small></div>'+evidence+
  '<details class="jcBox"><summary>How we place a theme</summary><p>Build-out covers new investment and testing. Approaching means trials, orders or capacity with delivery still to prove. Inflection flags early conversion into shipments, earnings or a new contracted programme. Scaling reflects substantial realised business. Established means a large existing commercial base.</p><p>These are research judgements, often based on one company. Review other suppliers, repeat demand and cash margins before shortlisting. An inflection is a candidate for investigation, not a buy signal. Research priorities on the cards stay independent.</p></details>'
 }
 
-let group=0,detail=-1;
-function go(i){group=i;detail=-1;input.value='';draw();window.scrollTo(0,0)}
+let group=new URLSearchParams(location.search).get('sector')==='IT'?3:0,detail=-1;
+let itOnly=group===3;
+function scopeIT(on){itOnly=on;pick=-1;companyPick='';focusOnly=false;input.value='';group=on?3:0;draw()}
+function seeIT(target,t=''){itOnly=true;group=3;companyPick=t;pick=-1;if(location.hash==='#'+target)route(target);else location.hash=target}
+function itLinks(){return '<div class="switch"><a href="#jcurve" onclick="seeIT(&quot;jcurve&quot;);return false">Sector J-curve</a><a href="#company" onclick="seeIT(&quot;company&quot;);return false">Company J-curve</a></div>'}
+function itStage(t){
+ const b=current(),x=b.itCompanies.find(c=>c.ticker===t);
+ if(x.privateCompany)return '<p>Private · Earnings stage unavailable</p>';
+ return '<button onclick="seeIT(&quot;company&quot;,&quot;'+t+'&quot;)">Company '+transition(x)+' →</button>'
+}
+function go(i){itOnly=i===3;companyPick='';group=i;detail=-1;input.value='';draw();window.scrollTo(0,0)}
 function view(i){detail=i;draw();window.scrollTo(0,0)}
 function closeSearch(){input.value='';form.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();draw()}
 toggle.onclick=()=>{if(!form.hidden)return closeSearch();form.hidden=false;toggle.setAttribute('aria-expanded','true');input.focus()};
@@ -2940,10 +3613,10 @@ function draw(){
  const term=input.value.trim().toLowerCase();
  if(detail>=0){
  const [name,desc,question,companies]=rows[detail].a;
- panel.innerHTML='<button class="back" onclick="view(-1)">← Back to '+(dvPage==='sunrise'?'watchlist':curve?'J-curve':'themes')+'</button><div class="key">'+groups[rows[detail].g]+' · '+companies.length+' companies'+(detail<2?' · Priority 0'+(detail+1):'')+'</div><h1>'+name+'</h1><div class="lead"><span class="key">Research question</span><p>'+question+'</p></div><div class="grid">'+companies.map(([ticker,n,model,scope,role,ref])=>'<article class="card"><div class="row"><span class="pill">'+ticker+'</span><small>'+model+'</small></div><h2>'+n+'</h2><p><b>Business model</b>'+(role?scope:model)+'</p><p><b>'+(role?'How it participates':'Exposure to verify')+'</b>'+(role||scope)+'</p>'+(ref?'<div class="foot"><a href="'+sources[ref]+'" target="_blank" rel="noopener noreferrer">Company disclosure ↗</a></div>':'')+'</article>').join('')+'</div>';return}
+ panel.innerHTML='<button class="back" onclick="view(-1)">← Back to '+(dvPage==='sunrise'?'watchlist':curve?'J-curve':'themes')+'</button><div class="key">'+groups[rows[detail].g]+' · '+companies.length+' companies'+(detail<2?' · Priority 0'+(detail+1):'')+'</div><h1>'+name+'</h1>'+(rows[detail].g===3&&current().itCompanies?itLinks()+'<p>Sector '+badge(current().reviews[name][0]+1)+' · Porter '+rows[detail].a[4]+'/25 · Company results through Sep 2026</p>':'')+'<div class="lead"><span class="key">Research question</span><p>'+question+'</p></div><div class="grid">'+companies.map(([ticker,n,model,scope,role,ref])=>'<article class="card"><div class="row"><span class="pill">'+ticker+'</span><small>'+model+'</small></div><h2>'+n+'</h2><p><b>Business model</b>'+(role?scope:model)+'</p><p><b>'+(role?'How it participates':'Exposure to verify')+'</b>'+(role||scope)+'</p>'+(rows[detail].g===3&&current().itCompanies?itStage(ticker):'')+(ref?'<div class="foot"><a href="'+sources[ref]+'" target="_blank" rel="noopener noreferrer">Company disclosure ↗</a></div>':'')+'</article>').join('')+'</div>';return}
  const list=rows.filter(r=>term?r.a.flat(3).join(" ").toLowerCase().includes(term):r.g===group);
  const count=new Set(list.flatMap(r=>r.a[3].map(c=>c[0]))).size;
- panel.innerHTML='<div class="top"><p>'+(term?'Across categories':groups[group])+' · '+list.length+' themes · '+count+' distinct companies</p><small>'+(current()?current().review+' review':'')+'</small></div>'+(list.length?'<div class="grid">'+list.map(({a:[name,desc,question,c],i,g})=>'<button class="card '+(i===0?'primary':'')+'" onclick="view('+i+')"><div class="row"><span class="pill">'+(i<2?'PRIORITY 0'+(i+1):groups[g].toUpperCase())+'</span><small>'+c.length+' companies</small></div><h2>'+name+'</h2><p>'+desc+'</p><div class="foot"><span>Explore companies</span><span>→</span></div></button>').join('')+'</div>':'<div class="lead">'+(term?'No matching themes.':'No research added for this selection yet.')+'</div>');
+ panel.innerHTML=(group===3&&current()?.itCompanies?itLinks()+'<p>2 Jan 2027 · Select a theme or compare all five. Earnings use rounded ₹ crore figures through Sep 2026.</p>':'')+'<div class="top"><p>'+(term?'Across categories':groups[group])+' · '+list.length+' themes · '+count+' distinct companies</p><small>'+(current()?(group===3&&current().itCompanies?'2 Jan 2027':current().review)+' review':'')+'</small></div>'+(list.length?'<div class="grid">'+list.map(({a:[name,desc,question,c],i,g})=>'<button class="card '+(i===0?'primary':'')+'" onclick="view('+i+')"><div class="row"><span class="pill">'+(i<2?'PRIORITY 0'+(i+1):groups[g].toUpperCase())+'</span><small>'+c.length+' companies</small></div><h2>'+name+'</h2>'+(g===3&&current().itCompanies?badge(current().reviews[name][0]+1):'')+'<p>'+desc+'</p><div class="foot"><span>Explore companies</span><span>→</span></div></button>').join('')+'</div>':'<div class="lead">'+(term?'No matching themes.':'No research added for this selection yet.')+'</div>');
 }
 draw();
 </script></body></html>`;
@@ -2955,7 +3628,7 @@ export default {
     const settings = await env.DB.prepare('SELECT name, tagline FROM site_settings WHERE id = 1').first();
     if (!settings) return new Response('Setup incomplete',{status:503});
     const history=await archive(env.DB);const weeks=await weeklyArchive(env.DB,history);
-    return new Response(request.method === 'HEAD' ? null : page(settings,history,weeks),{headers:{
+    return new Response(request.method === 'HEAD' ? null : page(settings,history.map(withIT),weeks),{headers:{
       'Content-Type':'text/html; charset=utf-8',
       'Cache-Control':'no-store',
       'X-Robots-Tag':'noindex, nofollow',
