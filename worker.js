@@ -3176,6 +3176,7 @@ function withIT(b){
  if(b.id!=='2027Q4'||b.rows.some(r=>r[0]===3))return b;
  const rows=[],reviews={},proof={},codes={},sources=b.sources.slice();
  for(const [title,short,stage,desc,why,watch,porter,companies] of itResearch.data){
+  if(typeof title!=='string'||!Array.isArray(companies))throw Error('Invalid IT theme');
   const key=title.startsWith('AI-enabled')?'fs':title.startsWith('Alternative')?'cam':companies[0][5];
   reviews[title]=[Number(stage)-1,short,why,watch,itResearch.urls[key]];
   const members=companies.map(([t,name,model,business,role,k])=>{
