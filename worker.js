@@ -6535,7 +6535,7 @@ $('.brand').onclick=e=>{scope=-1;group=0;route('')};
 function draw(){
  sources=current()?.sources||[];
  const rows=quarters[q.selectedIndex].map(([g,...a],i)=>({a,i,g}));
- document.querySelectorAll('.sections a').forEach((a,i)=>a.setAttribute('aria-current',paths[i]===(dvPage==='company'?'jcurve':dvPage)?'page':'false'));
+ document.querySelectorAll('.sections a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(dvPage==='company'?'jcurve':dvPage)?'page':'false'));
  const watch=dvPage==='satellite'||dvPage==='ipo'||dvPage==='sunrise';
  tabs.hidden=curve||watch;
 
